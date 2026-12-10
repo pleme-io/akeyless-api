@@ -44,6 +44,9 @@ pub struct ActiveDirectoryPayload {
     pub domain_server_targets_path_template: Option<String>,
     #[serde(rename = "domain_users_rotated_secrets_path_template", skip_serializing_if = "Option::is_none")]
     pub domain_users_rotated_secrets_path_template: Option<String>,
+    /// EnablePasswordPolicy enables applying PasswordPolicy to newly created domain/local user rotated secrets. Pointer so omitted values are preserved on partial update (nil = not provided).
+    #[serde(rename = "enable_password_policy", skip_serializing_if = "Option::is_none")]
+    pub enable_password_policy: Option<bool>,
     #[serde(rename = "enable_rdp_sra", skip_serializing_if = "Option::is_none")]
     pub enable_rdp_sra: Option<bool>,
     #[serde(rename = "local_users_ignore_list", skip_serializing_if = "Option::is_none")]
@@ -52,6 +55,11 @@ pub struct ActiveDirectoryPayload {
     pub local_users_rotated_secrets_path_template: Option<String>,
     #[serde(rename = "os_filter", skip_serializing_if = "Option::is_none")]
     pub os_filter: Option<String>,
+    #[serde(rename = "password_policy", skip_serializing_if = "Option::is_none")]
+    pub password_policy: Option<Box<models::PasswordPolicyInfo>>,
+    /// SkipDryRun enables skip_dry_run on newly created domain/local user rotated secrets. Pointer so omitted values are preserved on partial update (nil = not provided). When false/unset, existing rotated-secret SkipDryRun values are left unchanged on sync.
+    #[serde(rename = "skip_dry_run", skip_serializing_if = "Option::is_none")]
+    pub skip_dry_run: Option<bool>,
     #[serde(rename = "ssh_port", skip_serializing_if = "Option::is_none")]
     pub ssh_port: Option<String>,
     #[serde(rename = "target_format", skip_serializing_if = "Option::is_none")]
@@ -86,10 +94,13 @@ impl ActiveDirectoryPayload {
             domain_name: None,
             domain_server_targets_path_template: None,
             domain_users_rotated_secrets_path_template: None,
+            enable_password_policy: None,
             enable_rdp_sra: None,
             local_users_ignore_list: None,
             local_users_rotated_secrets_path_template: None,
             os_filter: None,
+            password_policy: None,
+            skip_dry_run: None,
             ssh_port: None,
             target_format: None,
             targets_type: None,

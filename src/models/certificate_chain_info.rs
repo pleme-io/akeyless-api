@@ -48,10 +48,19 @@ pub struct CertificateChainInfo {
     pub external_ca_id: Option<Box<models::NullString>>,
     #[serde(rename = "issuance_status", skip_serializing_if = "Option::is_none")]
     pub issuance_status: Option<String>,
+    /// LeafCertificatePem contains only the leaf certificate, derived from CertificatePem. Populated only when the certificate was issued with SplitCertificateChain enabled.
+    #[serde(rename = "leaf_certificate_pem", skip_serializing_if = "Option::is_none")]
+    pub leaf_certificate_pem: Option<String>,
+    /// NextAutoRenewalDate is when auto-renewal will next renew the certificate. It is worked out when the certificate is described and never stored, and it is empty when the certificate will not be auto-renewed.
+    #[serde(rename = "next_auto_renewal_date", skip_serializing_if = "Option::is_none")]
+    pub next_auto_renewal_date: Option<String>,
     #[serde(rename = "not_before", skip_serializing_if = "Option::is_none")]
     pub not_before: Option<String>,
     #[serde(rename = "renew_before_expiration_in_days", skip_serializing_if = "Option::is_none")]
     pub renew_before_expiration_in_days: Option<i64>,
+    /// SplitCertificateChain reflects whether this certificate was issued while its PKI Cert Issuer had split-certificate-chain enabled. When true, LeafCertificatePem is populated in addition to CertificatePem (which always holds the full chain).
+    #[serde(rename = "split_certificate_chain", skip_serializing_if = "Option::is_none")]
+    pub split_certificate_chain: Option<bool>,
 }
 
 impl CertificateChainInfo {
@@ -74,8 +83,11 @@ impl CertificateChainInfo {
             expiration_events: None,
             external_ca_id: None,
             issuance_status: None,
+            leaf_certificate_pem: None,
+            next_auto_renewal_date: None,
             not_before: None,
             renew_before_expiration_in_days: None,
+            split_certificate_chain: None,
         }
     }
 }

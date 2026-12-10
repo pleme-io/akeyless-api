@@ -127,6 +127,15 @@ pub struct GatewayUpdateMigration {
     /// Conjur username used to authenticate (relevant only for Conjur migration).
     #[serde(rename = "conjur-username", skip_serializing_if = "Option::is_none")]
     pub conjur_username: Option<String>,
+    /// Delete the secret from the remote target as well, relevant only when usc-name is not empty (relevant only for HasiCorp Vault migration)
+    #[serde(rename = "delete-remote", skip_serializing_if = "Option::is_none")]
+    pub delete_remote: Option<bool>,
+    /// Enable password policy for rotated secrets created for Local and Domain users (Relevant only for Active Directory migration)
+    #[serde(rename = "enable-password-policy", skip_serializing_if = "Option::is_none")]
+    pub enable_password_policy: Option<String>,
+    /// A comma separated list of IPs, CIDR ranges, or DNS names to exclude from the scan
+    #[serde(rename = "exclude-hosts", skip_serializing_if = "Option::is_none")]
+    pub exclude_hosts: Option<String>,
     /// How many days before the expiration of the certificate would you like to be notified.
     #[serde(rename = "expiration-event-in", skip_serializing_if = "Option::is_none")]
     pub expiration_event_in: Option<Vec<String>>,
@@ -139,6 +148,9 @@ pub struct GatewayUpdateMigration {
     /// Import secret key as json value or independent secrets (relevant only for HasiCorp Vault migration) [true/false]
     #[serde(rename = "hashi-json", skip_serializing_if = "Option::is_none")]
     pub hashi_json: Option<String>,
+    /// Controls the amount of HashiCorp Vault secret metadata migrated with each secret value. Options: none|minimal|full
+    #[serde(rename = "hashi-metadata-mode", skip_serializing_if = "Option::is_none")]
+    pub hashi_metadata_mode: Option<String>,
     /// HashiCorp Vault Namespaces is a comma-separated list of namespaces which need to be imported into Akeyless Vault. For every provided namespace, all its child namespaces are imported as well, e.g. nmsp/subnmsp1/subnmsp2,nmsp/anothernmsp. By default, import all namespaces (relevant only for HasiCorp Vault migration)
     #[serde(rename = "hashi-ns", skip_serializing_if = "Option::is_none")]
     pub hashi_ns: Option<Vec<String>>,
@@ -190,12 +202,18 @@ pub struct GatewayUpdateMigration {
     /// New migration name
     #[serde(rename = "new-name", skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
+    /// The length of the password to be generated (between 8 and 50). Relevant only for Active Directory migration when enable-password-policy is true.
+    #[serde(rename = "password-length", skip_serializing_if = "Option::is_none")]
+    pub password_length: Option<String>,
     /// A comma separated list of port ranges Examples: \"80,443\" or \"80,443,8080-8090\" or \"443\"
     #[serde(rename = "port-ranges", skip_serializing_if = "Option::is_none")]
     pub port_ranges: Option<String>,
     /// The name of the key that protects the classic key value (if empty, the account default key will be used)
     #[serde(rename = "protection-key", skip_serializing_if = "Option::is_none")]
     pub protection_key: Option<String>,
+    /// Runs the migration automatically on the specified schedule in UTC. Accepts standard cron syntax. Limited to at most once every 24 hours.
+    #[serde(rename = "schedule-sync", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub schedule_sync: Option<Option<String>>,
     /// Enable/Disable automatic/recurrent rotation for migrated secrets. Default is false: only manual rotation is allowed for migrated secrets. If set to true, this command should be combined with --si-rotation-interval and --si-rotation-hour parameters (Relevant only for Server Inventory migration)
     #[serde(rename = "si-auto-rotate", skip_serializing_if = "Option::is_none")]
     pub si_auto_rotate: Option<String>,
@@ -220,15 +238,24 @@ pub struct GatewayUpdateMigration {
     /// Path location template for migrating users as Rotated Secrets e.g.: .../Users/{{COMPUTER_NAME}}/{{USERNAME}} (Relevant only for Server Inventory migration)
     #[serde(rename = "si-users-path-template")]
     pub si_users_path_template: String,
+    /// Skip dry-run validation for rotated secrets created for Local and Domain users (Relevant only for Active Directory migration)
+    #[serde(rename = "skip-dry-run", skip_serializing_if = "Option::is_none")]
+    pub skip_dry_run: Option<String>,
     /// Target location in Akeyless for imported secrets
     #[serde(rename = "target-location")]
     pub target_location: String,
+    /// Name of existing target to use to create the migration
+    #[serde(rename = "target-name", skip_serializing_if = "Option::is_none")]
+    pub target_name: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
     /// The universal identity token, Required only for universal_identity authentication
     #[serde(rename = "uid-token", skip_serializing_if = "Option::is_none")]
     pub uid_token: Option<String>,
+    /// Universal Secret Connector name
+    #[serde(rename = "usc-name", skip_serializing_if = "Option::is_none")]
+    pub usc_name: Option<String>,
     /// Use the GW's Cloud IAM
     #[serde(rename = "use-gw-cloud-identity", skip_serializing_if = "Option::is_none")]
     pub use_gw_cloud_identity: Option<bool>,
@@ -276,10 +303,14 @@ impl GatewayUpdateMigration {
             conjur_api_key: None,
             conjur_url: None,
             conjur_username: None,
+            delete_remote: None,
+            enable_password_policy: None,
+            exclude_hosts: None,
             expiration_event_in: None,
             gcp_key: None,
             gcp_project_id: None,
             hashi_json: None,
+            hashi_metadata_mode: None,
             hashi_ns: None,
             hashi_token: None,
             hashi_url: None,
@@ -297,8 +328,10 @@ impl GatewayUpdateMigration {
             k8s_username: None,
             name: None,
             new_name: None,
+            password_length: None,
             port_ranges: None,
             protection_key: None,
+            schedule_sync: None,
             si_auto_rotate: None,
             si_rotation_hour: None,
             si_rotation_interval: None,
@@ -307,9 +340,12 @@ impl GatewayUpdateMigration {
             si_user_groups: None,
             si_users_ignore: None,
             si_users_path_template,
+            skip_dry_run: None,
             target_location,
+            target_name: None,
             token: None,
             uid_token: None,
+            usc_name: None,
             use_gw_cloud_identity: None,
         }
     }

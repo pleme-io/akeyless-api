@@ -16,15 +16,33 @@ use serde::{Deserialize, Serialize};
 pub struct TargetUpdateLetsEncrypt {
     #[serde(rename = "acme-challenge", skip_serializing_if = "Option::is_none")]
     pub acme_challenge: Option<String>,
+    /// Protection from accidental deletion of this object [true/false]
+    #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
+    pub delete_protection: Option<String>,
     /// Description of the object
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Name of existing cloud target for DNS credentials. Required when acme-challenge=dns. Supported: AWS, Azure, GCP targets
+    /// Fixed wait after TXT publish (e.g. 30s, 2m). If omitted with pre-check on, no extra sleep (polling only). If omitted with --dns-skip-precheck, gateway uses 30s. DNS challenge only
+    #[serde(rename = "dns-propagation-wait", skip_serializing_if = "Option::is_none")]
+    pub dns_propagation_wait: Option<String>,
+    /// Custom DNS resolvers (ip:port) for DNS-01. Repeat for multiple. If omitted, Lego uses /etc/resolv.conf or Google Public DNS. DNS challenge only
+    #[serde(rename = "dns-resolvers", skip_serializing_if = "Option::is_none")]
+    pub dns_resolvers: Option<Vec<String>>,
+    /// Skip DNS TXT pre-check before CA validation. If --dns-propagation-wait is omitted and this flag is set, gateway waits 30s before CA validation. DNS challenge only
+    #[serde(rename = "dns-skip-precheck", skip_serializing_if = "Option::is_none")]
+    pub dns_skip_precheck: Option<bool>,
+    /// Name of existing cloud target for DNS credentials. Required when acme-challenge=dns. Supported: AWS, Azure, GCP, Cloudflare targets
     #[serde(rename = "dns-target-creds", skip_serializing_if = "Option::is_none")]
     pub dns_target_creds: Option<String>,
+    /// Per-query DNS lookup timeout during pre-check (e.g. 10s), not total poll time. If omitted with pre-check on, Lego library default applies (10s per query on Linux). Ignored when --dns-skip-precheck is set. DNS challenge only
+    #[serde(rename = "dns-timeout", skip_serializing_if = "Option::is_none")]
+    pub dns_timeout: Option<String>,
+    /// Cloudflare DNS zone identifier. Required when dns-target-creds points to Cloudflare target
+    #[serde(rename = "dns-zone", skip_serializing_if = "Option::is_none")]
+    pub dns_zone: Option<String>,
     /// Email address for ACME account registration
-    #[serde(rename = "email", skip_serializing_if = "Option::is_none")]
-    pub email: Option<String>,
+    #[serde(rename = "email")]
+    pub email: String,
     /// GCP Cloud DNS: Project ID. Optional - can be derived from service account
     #[serde(rename = "gcp-project", skip_serializing_if = "Option::is_none")]
     pub gcp_project: Option<String>,
@@ -42,6 +60,12 @@ pub struct TargetUpdateLetsEncrypt {
     pub key: Option<String>,
     #[serde(rename = "lets-encrypt-url", skip_serializing_if = "Option::is_none")]
     pub lets_encrypt_url: Option<String>,
+    /// Lock this secret after each successful value read
+    #[serde(rename = "lock-on-read", skip_serializing_if = "Option::is_none")]
+    pub lock_on_read: Option<String>,
+    /// Lock TTL in minutes
+    #[serde(rename = "lock-ttl", skip_serializing_if = "Option::is_none")]
+    pub lock_ttl: Option<String>,
     /// Set the maximum number of versions, limited by the account settings defaults.
     #[serde(rename = "max-versions", skip_serializing_if = "Option::is_none")]
     pub max_versions: Option<String>,
@@ -54,6 +78,9 @@ pub struct TargetUpdateLetsEncrypt {
     /// Azure resource group name. Required when dns-target-creds points to Azure target
     #[serde(rename = "resource-group", skip_serializing_if = "Option::is_none")]
     pub resource_group: Option<String>,
+    /// Rotate this secret after it is unlocked
+    #[serde(rename = "rotate-on-unlock", skip_serializing_if = "Option::is_none")]
+    pub rotate_on_unlock: Option<String>,
     #[serde(rename = "timeout", skip_serializing_if = "Option::is_none")]
     pub timeout: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
@@ -66,22 +93,31 @@ pub struct TargetUpdateLetsEncrypt {
 
 impl TargetUpdateLetsEncrypt {
     /// targetUpdateLetsEncrypt is a command that updates an existing Let's Encrypt target
-    pub fn new(name: String) -> TargetUpdateLetsEncrypt {
+    pub fn new(email: String, name: String) -> TargetUpdateLetsEncrypt {
         TargetUpdateLetsEncrypt {
             acme_challenge: None,
+            delete_protection: None,
             description: None,
+            dns_propagation_wait: None,
+            dns_resolvers: None,
+            dns_skip_precheck: None,
             dns_target_creds: None,
-            email: None,
+            dns_timeout: None,
+            dns_zone: None,
+            email,
             gcp_project: None,
             hosted_zone: None,
             json: None,
             keep_prev_version: None,
             key: None,
             lets_encrypt_url: None,
+            lock_on_read: None,
+            lock_ttl: None,
             max_versions: None,
             name,
             new_name: None,
             resource_group: None,
+            rotate_on_unlock: None,
             timeout: None,
             token: None,
             uid_token: None,

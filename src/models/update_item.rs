@@ -21,6 +21,9 @@ pub struct UpdateItem {
     /// List of the new tags that will be attached to this item
     #[serde(rename = "add-tag", skip_serializing_if = "Option::is_none")]
     pub add_tag: Option<Vec<String>>,
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.
+    #[serde(rename = "ara-enabled", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub ara_enabled: Option<Option<bool>>,
     /// PEM Certificate in a Base64 format. Used for updating RSA keys' certificates.
     #[serde(rename = "cert-file-data", skip_serializing_if = "Option::is_none")]
     pub cert_file_data: Option<String>,
@@ -35,21 +38,39 @@ pub struct UpdateItem {
     /// Description of the object
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.
+    #[serde(rename = "enable-agentic-runtime-authority", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub enable_agentic_runtime_authority: Option<Option<bool>>,
+    /// Turns on AI Quorum checks for this item.
+    #[serde(rename = "enable-ai-quorum", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub enable_ai_quorum: Option<Option<bool>>,
     /// How many days before the expiration of the certificate would you like to be notified.
     #[serde(rename = "expiration-event-in", skip_serializing_if = "Option::is_none")]
     pub expiration_event_in: Option<Vec<String>>,
     /// GCP Secret Manager regions to query for regional secrets (comma-separated, e.g., us-east1,us-west1). Max 12 regions. USC with GCP targets only.
     #[serde(rename = "gcp-sm-regions", skip_serializing_if = "Option::is_none")]
     pub gcp_sm_regions: Option<String>,
-    /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for Secure Remote Access of ssh cert issuer, ldap rotated secret and ldap dynamic secret
+    /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(rename = "host-provider", skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    #[serde(rename = "input-rule", skip_serializing_if = "Option::is_none")]
+    pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
     #[serde(rename = "item-custom-fields", skip_serializing_if = "Option::is_none")]
     pub item_custom_fields: Option<std::collections::HashMap<String, String>>,
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
+    /// Lock this secret for read/update while an SRA session is active
+    #[serde(rename = "lock-during-sra-session", skip_serializing_if = "Option::is_none")]
+    pub lock_during_sra_session: Option<String>,
+    /// Lock this secret after each successful value read
+    #[serde(rename = "lock-on-read", skip_serializing_if = "Option::is_none")]
+    pub lock_on_read: Option<String>,
+    /// Lock TTL in minutes
+    #[serde(rename = "lock-ttl", skip_serializing_if = "Option::is_none")]
+    pub lock_ttl: Option<String>,
     /// Set the maximum number of versions, limited by the account settings defaults.
     #[serde(rename = "max-versions", skip_serializing_if = "Option::is_none")]
     pub max_versions: Option<String>,
@@ -62,21 +83,30 @@ pub struct UpdateItem {
     /// New item name
     #[serde(rename = "new-name", skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    #[serde(rename = "output-rule", skip_serializing_if = "Option::is_none")]
+    pub output_rule: Option<Vec<String>>,
     /// List of the existent tags that will be removed from this item
     #[serde(rename = "rm-tag", skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// Rotate the value of the secret after SRA session ends [true/false]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.
     #[serde(rename = "rotate-after-disconnect", skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
+    /// Rotate this secret after it is unlocked
+    #[serde(rename = "rotate-on-unlock", skip_serializing_if = "Option::is_none")]
+    pub rotate_on_unlock: Option<String>,
     /// List of the new hosts that will be attached to SRA servers host
     #[serde(rename = "secure-access-add-host", skip_serializing_if = "Option::is_none")]
     pub secure_access_add_host: Option<Vec<String>>,
     /// Allow providing external user for a domain users [true/false]
     #[serde(rename = "secure-access-allow-external-user", skip_serializing_if = "Option::is_none")]
     pub secure_access_allow_external_user: Option<String>,
+    /// Deprecated: old misspelled param, kept for backwards-compatibility. Hidden from help; use secure-access-allow-port-forwarding instead.
+    #[serde(rename = "secure-access-allow-port-forwading", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_allow_port_forwading: Option<Option<bool>>,
     /// Enable Port forwarding while using CLI access (relevant only for EKS/GKE/K8s Dynamic-Secret)
-    #[serde(rename = "secure-access-allow-port-forwading", skip_serializing_if = "Option::is_none")]
-    pub secure_access_allow_port_forwading: Option<bool>,
+    #[serde(rename = "secure-access-allow-port-forwarding", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_allow_port_forwarding: Option<Option<bool>>,
     /// Bastion's SSH control API endpoint. E.g. https://my.sra-server:9900 (relevant only for ssh cert issuer)
     #[serde(rename = "secure-access-api", skip_serializing_if = "Option::is_none")]
     pub secure_access_api: Option<String>,
@@ -84,8 +114,8 @@ pub struct UpdateItem {
     #[serde(rename = "secure-access-aws-account-id", skip_serializing_if = "Option::is_none")]
     pub secure_access_aws_account_id: Option<String>,
     /// The AWS native cli (relevant only for aws)
-    #[serde(rename = "secure-access-aws-native-cli", skip_serializing_if = "Option::is_none")]
-    pub secure_access_aws_native_cli: Option<bool>,
+    #[serde(rename = "secure-access-aws-native-cli", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_aws_native_cli: Option<Option<bool>>,
     /// The AWS region (relevant only for aws)
     #[serde(rename = "secure-access-aws-region", skip_serializing_if = "Option::is_none")]
     pub secure_access_aws_region: Option<String>,
@@ -116,6 +146,9 @@ pub struct UpdateItem {
     /// Enable/Disable secure remote access [true/false]
     #[serde(rename = "secure-access-enable", skip_serializing_if = "Option::is_none")]
     pub secure_access_enable: Option<String>,
+    /// Enforce connections only to allowed SRA hosts
+    #[serde(rename = "secure-access-enforce-hosts-restriction", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_enforce_hosts_restriction: Option<Option<bool>>,
     #[serde(rename = "secure-access-gateway", skip_serializing_if = "Option::is_none")]
     pub secure_access_gateway: Option<String>,
     /// Target servers for connections (In case of Linked Target association, host(s) will inherit Linked Target hosts - Relevant only for Dynamic Secrets/producers)
@@ -146,23 +179,32 @@ pub struct UpdateItem {
     #[serde(rename = "secure-access-url", skip_serializing_if = "Option::is_none")]
     pub secure_access_url: Option<String>,
     /// Deprecated. Use secure-access-use-internal-ssh-access
-    #[serde(rename = "secure-access-use-internal-bastion", skip_serializing_if = "Option::is_none")]
-    pub secure_access_use_internal_bastion: Option<bool>,
+    #[serde(rename = "secure-access-use-internal-bastion", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_use_internal_bastion: Option<Option<bool>>,
     /// Use internal SSH Access
-    #[serde(rename = "secure-access-use-internal-ssh-access", skip_serializing_if = "Option::is_none")]
-    pub secure_access_use_internal_ssh_access: Option<bool>,
+    #[serde(rename = "secure-access-use-internal-ssh-access", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_use_internal_ssh_access: Option<Option<bool>>,
     /// Secure browser via Akeyless's Secure Remote Access (SRA)
-    #[serde(rename = "secure-access-web-browsing", skip_serializing_if = "Option::is_none")]
-    pub secure_access_web_browsing: Option<bool>,
+    #[serde(rename = "secure-access-web-browsing", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_web_browsing: Option<Option<bool>>,
     /// Web-Proxy via Akeyless's Secure Remote Access (SRA)
-    #[serde(rename = "secure-access-web-proxy", skip_serializing_if = "Option::is_none")]
-    pub secure_access_web_proxy: Option<bool>,
+    #[serde(rename = "secure-access-web-proxy", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_web_proxy: Option<Option<bool>>,
+    /// A list of targets to be associated with an SRA item, To specify multiple targets use argument multiple times
+    #[serde(rename = "target", skip_serializing_if = "Option::is_none")]
+    pub target: Option<Vec<String>>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
     /// The universal identity token, Required only for universal_identity authentication
     #[serde(rename = "uid-token", skip_serializing_if = "Option::is_none")]
     pub uid_token: Option<String>,
+    /// Comma-separated list of tags to apply to all secrets created/synced on the remote USC  USC items only.
+    #[serde(rename = "usc-tags", skip_serializing_if = "Option::is_none")]
+    pub usc_tags: Option<String>,
+    /// Whether to filter the USC secret list using the specified usc-tags [true/false]  USC items only.
+    #[serde(rename = "use-tags-as-filter", skip_serializing_if = "Option::is_none")]
+    pub use_tags_as_filter: Option<String>,
 }
 
 impl UpdateItem {
@@ -171,25 +213,35 @@ impl UpdateItem {
             provider_type: None,
             accessibility: None,
             add_tag: None,
+            ara_enabled: None,
             cert_file_data: None,
             certificate_format: None,
             change_event: None,
             delete_protection: None,
             description: None,
+            enable_agentic_runtime_authority: None,
+            enable_ai_quorum: None,
             expiration_event_in: None,
             gcp_sm_regions: None,
             host_provider: None,
+            input_rule: None,
             item_custom_fields: None,
             json: None,
+            lock_during_sra_session: None,
+            lock_on_read: None,
+            lock_ttl: None,
             max_versions: None,
             name,
             new_metadata: None,
             new_name: None,
+            output_rule: None,
             rm_tag: None,
             rotate_after_disconnect: None,
+            rotate_on_unlock: None,
             secure_access_add_host: None,
             secure_access_allow_external_user: None,
             secure_access_allow_port_forwading: None,
+            secure_access_allow_port_forwarding: None,
             secure_access_api: None,
             secure_access_aws_account_id: None,
             secure_access_aws_native_cli: None,
@@ -203,6 +255,7 @@ impl UpdateItem {
             secure_access_db_name: None,
             secure_access_db_schema: None,
             secure_access_enable: None,
+            secure_access_enforce_hosts_restriction: None,
             secure_access_gateway: None,
             secure_access_host: None,
             secure_access_rd_gateway_server: None,
@@ -217,8 +270,11 @@ impl UpdateItem {
             secure_access_use_internal_ssh_access: None,
             secure_access_web_browsing: None,
             secure_access_web_proxy: None,
+            target: None,
             token: None,
             uid_token: None,
+            usc_tags: None,
+            use_tags_as_filter: None,
         }
     }
 }

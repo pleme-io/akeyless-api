@@ -50,6 +50,9 @@ pub struct AuthMethodUpdateOidc {
     /// if true: enforce role-association must include sub claims
     #[serde(rename = "force-sub-claims", skip_serializing_if = "Option::is_none")]
     pub force_sub_claims: Option<bool>,
+    /// Akeyless Gateway URL (Configuration Management port). Relevant only when working with Gateway mode
+    #[serde(rename = "gateway-url", skip_serializing_if = "Option::is_none")]
+    pub gateway_url: Option<String>,
     /// A CIDR whitelist with the GW IPs that the access is restricted to
     #[serde(rename = "gw-bound-ips", skip_serializing_if = "Option::is_none")]
     pub gw_bound_ips: Option<Vec<String>>,
@@ -68,7 +71,10 @@ pub struct AuthMethodUpdateOidc {
     /// Auth Method new name
     #[serde(rename = "new-name", skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca]
+    /// Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner and pass an empty value to clear it
+    #[serde(rename = "owner", skip_serializing_if = "Option::is_none")]
+    pub owner: Option<String>,
+    /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]
     #[serde(rename = "product-type", skip_serializing_if = "Option::is_none")]
     pub product_type: Option<Vec<String>>,
     /// RequiredScopes is a list of required scopes that the oidc method will request from the oidc provider and the user must approve
@@ -77,6 +83,18 @@ pub struct AuthMethodUpdateOidc {
     /// RequiredScopesPrefix is a a prefix to add to all required-scopes when requesting them from the oidc server (for example, azures' Application ID URI)
     #[serde(rename = "required-scopes-prefix", skip_serializing_if = "Option::is_none")]
     pub required_scopes_prefix: Option<String>,
+    /// Access ID of the API Key auth method the IdP uses as the SCIM bearer
+    #[serde(rename = "scim-bearer-access-id", skip_serializing_if = "Option::is_none")]
+    pub scim_bearer_access_id: Option<String>,
+    /// Enable SCIM provisioning for this auth method [true/false]
+    #[serde(rename = "scim-enabled", skip_serializing_if = "Option::is_none")]
+    pub scim_enabled: Option<String>,
+    /// Where the IdP reaches the SCIM endpoint [public/private]. public is served by Akeyless, private by your own Akeyless Gateway
+    #[serde(rename = "scim-endpoint", skip_serializing_if = "Option::is_none")]
+    pub scim_endpoint: Option<String>,
+    /// URL of the Akeyless Gateway that serves the SCIM endpoint to the IdP, for example https://gateway.example.com:8000. Required for the private endpoint
+    #[serde(rename = "scim-gateway-url", skip_serializing_if = "Option::is_none")]
+    pub scim_gateway_url: Option<String>,
     /// A list of additional sub claims delimiters (relevant only for SAML, OIDC, OAuth2/JWT)
     #[serde(rename = "subclaims-delimiters", skip_serializing_if = "Option::is_none")]
     pub subclaims_delimiters: Option<Vec<String>>,
@@ -107,15 +125,21 @@ impl AuthMethodUpdateOidc {
             description: None,
             expiration_event_in: None,
             force_sub_claims: None,
+            gateway_url: None,
             gw_bound_ips: None,
             issuer: None,
             json: None,
             jwt_ttl: None,
             name,
             new_name: None,
+            owner: None,
             product_type: None,
             required_scopes: None,
             required_scopes_prefix: None,
+            scim_bearer_access_id: None,
+            scim_enabled: None,
+            scim_endpoint: None,
+            scim_gateway_url: None,
             subclaims_delimiters: None,
             token: None,
             uid_token: None,

@@ -16,6 +16,9 @@ pub struct RotatedSecretDeleteSync {
     /// Delete the secret from the remote target USC as well
     #[serde(rename = "delete-from-usc", skip_serializing_if = "Option::is_none")]
     pub delete_from_usc: Option<bool>,
+    /// GitHub environments to sync to. Relevant only for GitHub targets. Syncs to all environments defined on the selected USC by default, or to one or more specific repositories associated with that USC item when specified (e.g. --environments repo1/env1,repo2/env2).
+    #[serde(rename = "environments", skip_serializing_if = "Option::is_none")]
+    pub environments: Option<String>,
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
@@ -25,6 +28,9 @@ pub struct RotatedSecretDeleteSync {
     /// Remote Secret Name to disambiguate when multiple syncs exist under the same USC
     #[serde(rename = "remote-secret-name", skip_serializing_if = "Option::is_none")]
     pub remote_secret_name: Option<String>,
+    /// GitHub repositories to delete from. Defaults to all repositories available on the selected USC. GitHub repositories to sync to. Relevant only for GitHub targets. Syncs to all repositories defined on the selected USC by default, or to one or more specific repositories associated with that USC item when specified (e.g. --repositories repo1,repo2).
+    #[serde(rename = "repositories", skip_serializing_if = "Option::is_none")]
+    pub repositories: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -40,9 +46,11 @@ impl RotatedSecretDeleteSync {
     pub fn new(name: String, usc_name: String) -> RotatedSecretDeleteSync {
         RotatedSecretDeleteSync {
             delete_from_usc: None,
+            environments: None,
             json: None,
             name,
             remote_secret_name: None,
+            repositories: None,
             token: None,
             uid_token: None,
             usc_name,

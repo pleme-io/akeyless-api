@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **accessibility** | Option<**String**> | for personal password manager | [optional][default to regular]
 **advanced_filter** | Option<**String**> | Filter by item name/username/website or part of it | [optional]
+**ara_only** | Option<**bool**> | Filter by items with ARA functionality enabled | [optional][default to false]
 **auto_pagination** | Option<**String**> | Retrieve all items using pagination, when disabled retrieving only first 1000 items | [optional][default to enabled]
 **current_folder** | Option<**bool**> | List only items in the current folder (excludes subfolders) | [optional][default to false]
 **filter** | Option<**String**> | Filter by item name or part of it | [optional]

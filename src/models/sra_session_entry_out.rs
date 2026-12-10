@@ -39,6 +39,12 @@ pub struct SraSessionEntryOut {
     pub status: Option<String>,
     #[serde(rename = "target_host", skip_serializing_if = "Option::is_none")]
     pub target_host: Option<String>,
+    #[serde(rename = "target_id", skip_serializing_if = "Option::is_none")]
+    pub target_id: Option<i64>,
+    #[serde(rename = "target_name", skip_serializing_if = "Option::is_none")]
+    pub target_name: Option<String>,
+    #[serde(rename = "target_type", skip_serializing_if = "Option::is_none")]
+    pub target_type: Option<String>,
     #[serde(rename = "ttl", skip_serializing_if = "Option::is_none")]
     pub ttl: Option<String>,
     #[serde(rename = "user_identifier", skip_serializing_if = "Option::is_none")]
@@ -61,6 +67,9 @@ impl SraSessionEntryOut {
             start_time: None,
             status: None,
             target_host: None,
+            target_id: None,
+            target_name: None,
+            target_type: None,
             ttl: None,
             user_identifier: None,
         }

@@ -21,6 +21,8 @@ pub struct AwsTargetDetails {
     pub aws_secret_access_key: Option<String>,
     #[serde(rename = "aws_session_token", skip_serializing_if = "Option::is_none")]
     pub aws_session_token: Option<String>,
+    #[serde(rename = "aws_user_name", skip_serializing_if = "Option::is_none")]
+    pub aws_user_name: Option<String>,
     #[serde(rename = "gw_cloud_identity_external_id_opt", skip_serializing_if = "Option::is_none")]
     pub gw_cloud_identity_external_id_opt: Option<Box<models::AwsGatewayCloudIdentityExternalIdOpt>>,
     #[serde(rename = "use_gw_cloud_identity", skip_serializing_if = "Option::is_none")]
@@ -34,6 +36,7 @@ impl AwsTargetDetails {
             aws_region: None,
             aws_secret_access_key: None,
             aws_session_token: None,
+            aws_user_name: None,
             gw_cloud_identity_external_id_opt: None,
             use_gw_cloud_identity: None,
         }

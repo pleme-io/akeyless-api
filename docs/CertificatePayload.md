@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**exclude_hosts** | Option<**Vec<String>**> |  | [optional]
 **expiration_events** | Option<[**Vec<models::CertificateExpirationEvent>**](CertificateExpirationEvent.md)> |  | [optional]
 **folder** | Option<**String**> |  | [optional]
 **max_dial_timeout** | Option<**i64**> |  | [optional]

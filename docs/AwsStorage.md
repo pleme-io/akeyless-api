@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **access_key_secret** | Option<**String**> |  | [optional]
 **auth_type** | Option<**String**> |  | [optional]
 **bucket** | Option<**String**> |  | [optional]
+**endpoint_url** | Option<**String**> |  | [optional]
 **prefix** | Option<**String**> |  | [optional]
 **region** | Option<**String**> |  | [optional]
 

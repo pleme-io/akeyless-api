@@ -13,6 +13,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CertificatePayload {
+    #[serde(rename = "exclude_hosts", skip_serializing_if = "Option::is_none")]
+    pub exclude_hosts: Option<Vec<String>>,
     #[serde(rename = "expiration_events", skip_serializing_if = "Option::is_none")]
     pub expiration_events: Option<Vec<models::CertificateExpirationEvent>>,
     #[serde(rename = "folder", skip_serializing_if = "Option::is_none")]
@@ -32,6 +34,7 @@ pub struct CertificatePayload {
 impl CertificatePayload {
     pub fn new() -> CertificatePayload {
         CertificatePayload {
+            exclude_hosts: None,
             expiration_events: None,
             folder: None,
             max_dial_timeout: None,

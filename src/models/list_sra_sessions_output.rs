@@ -13,10 +13,13 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ListSraSessionsOutput {
+    /// Gateways whose sessions the caller may see in full. Omitted when the request asks for own sessions only, and when it carries a pagination token
     #[serde(rename = "allowed_gateways", skip_serializing_if = "Option::is_none")]
     pub allowed_gateways: Option<Vec<models::GatewayNameInfo>>,
+    /// Cursor for the following page, sent back as the pagination token. Empty when the result set is exhausted, so stop when it is empty rather than waiting for the field to disappear
     #[serde(rename = "next_page", skip_serializing_if = "Option::is_none")]
     pub next_page: Option<String>,
+    /// The requested page of sessions, newest first by start time then session id
     #[serde(rename = "sessions", skip_serializing_if = "Option::is_none")]
     pub sessions: Option<Vec<models::SraSessionEntryOut>>,
 }

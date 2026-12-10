@@ -31,6 +31,10 @@ pub struct PkiCertificateIssueDetails {
     pub allowed_uri_sans: Option<Vec<String>>,
     #[serde(rename = "auto_renew_certificate", skip_serializing_if = "Option::is_none")]
     pub auto_renew_certificate: Option<bool>,
+    #[serde(rename = "basic_constraints", skip_serializing_if = "Option::is_none")]
+    pub basic_constraints: Option<String>,
+    #[serde(rename = "basic_constraints_critical", skip_serializing_if = "Option::is_none")]
+    pub basic_constraints_critical: Option<bool>,
     #[serde(rename = "basic_constraints_valid_for_non_ca", skip_serializing_if = "Option::is_none")]
     pub basic_constraints_valid_for_non_ca: Option<bool>,
     #[serde(rename = "certificate_authority_mode", skip_serializing_if = "Option::is_none")]
@@ -103,8 +107,17 @@ pub struct PkiCertificateIssueDetails {
     pub renew_before_expiration_in_days: Option<i64>,
     #[serde(rename = "require_cn", skip_serializing_if = "Option::is_none")]
     pub require_cn: Option<bool>,
+    /// ScepChallengeMode is the SCEP challenge mode. Stage 1 supports only \"static\".
+    #[serde(rename = "scep_challenge_mode", skip_serializing_if = "Option::is_none")]
+    pub scep_challenge_mode: Option<String>,
+    /// ScepEnabled turns on SCEP enrollment for this dedicated PKI issuer.
+    #[serde(rename = "scep_enabled", skip_serializing_if = "Option::is_none")]
+    pub scep_enabled: Option<bool>,
     #[serde(rename = "server_flag", skip_serializing_if = "Option::is_none")]
     pub server_flag: Option<bool>,
+    /// SplitCertificateChain, when enabled, separates the leaf certificate from the certificate chain.
+    #[serde(rename = "split_certificate_chain", skip_serializing_if = "Option::is_none")]
+    pub split_certificate_chain: Option<bool>,
     #[serde(rename = "street_address", skip_serializing_if = "Option::is_none")]
     pub street_address: Option<Vec<String>>,
 }
@@ -121,6 +134,8 @@ impl PkiCertificateIssueDetails {
             allowed_ip_sans: None,
             allowed_uri_sans: None,
             auto_renew_certificate: None,
+            basic_constraints: None,
+            basic_constraints_critical: None,
             basic_constraints_valid_for_non_ca: None,
             certificate_authority_mode: None,
             client_flag: None,
@@ -153,7 +168,10 @@ impl PkiCertificateIssueDetails {
             province: None,
             renew_before_expiration_in_days: None,
             require_cn: None,
+            scep_challenge_mode: None,
+            scep_enabled: None,
             server_flag: None,
+            split_certificate_chain: None,
             street_address: None,
         }
     }

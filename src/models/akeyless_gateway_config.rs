@@ -49,6 +49,8 @@ pub struct AkeylessGatewayConfig {
     pub rotators: Option<Box<models::RotatorsConfigPart>>,
     #[serde(rename = "saml", skip_serializing_if = "Option::is_none")]
     pub saml: Option<Box<models::DefaultConfigPart>>,
+    #[serde(rename = "saml_sp", skip_serializing_if = "Option::is_none")]
+    pub saml_sp: Option<Box<models::SamlSpConfigPart>>,
     #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
     pub version: Option<i32>,
 }
@@ -74,6 +76,7 @@ impl AkeylessGatewayConfig {
             producers: None,
             rotators: None,
             saml: None,
+            saml_sp: None,
             version: None,
         }
     }

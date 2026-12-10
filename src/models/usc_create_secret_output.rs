@@ -13,8 +13,17 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UscCreateSecretOutput {
+    /// PartialFailure aggregates per-target create failures when some targets still succeeded.
+    #[serde(rename = "partial_failure", skip_serializing_if = "Option::is_none")]
+    pub partial_failure: Option<String>,
     #[serde(rename = "secret_id", skip_serializing_if = "Option::is_none")]
     pub secret_id: Option<String>,
+    /// SelectedEnvironments is the subset of GitHub environments where create succeeded (comma-separated).
+    #[serde(rename = "selected_environments", skip_serializing_if = "Option::is_none")]
+    pub selected_environments: Option<String>,
+    /// SelectedRepositories is the subset of GitHub repositories where create succeeded (comma-separated).
+    #[serde(rename = "selected_repositories", skip_serializing_if = "Option::is_none")]
+    pub selected_repositories: Option<String>,
     #[serde(rename = "version_id", skip_serializing_if = "Option::is_none")]
     pub version_id: Option<String>,
 }
@@ -22,7 +31,10 @@ pub struct UscCreateSecretOutput {
 impl UscCreateSecretOutput {
     pub fn new() -> UscCreateSecretOutput {
         UscCreateSecretOutput {
+            partial_failure: None,
             secret_id: None,
+            selected_environments: None,
+            selected_repositories: None,
             version_id: None,
         }
     }

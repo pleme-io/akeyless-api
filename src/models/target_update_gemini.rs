@@ -17,6 +17,9 @@ pub struct TargetUpdateGemini {
     /// API key for Gemini
     #[serde(rename = "api-key", skip_serializing_if = "Option::is_none")]
     pub api_key: Option<String>,
+    /// Protection from accidental deletion of this object [true/false]
+    #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
+    pub delete_protection: Option<String>,
     /// Description of the object
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
@@ -32,6 +35,12 @@ pub struct TargetUpdateGemini {
     /// The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)
     #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
+    /// Lock this secret after each successful value read
+    #[serde(rename = "lock-on-read", skip_serializing_if = "Option::is_none")]
+    pub lock_on_read: Option<String>,
+    /// Lock TTL in minutes
+    #[serde(rename = "lock-ttl", skip_serializing_if = "Option::is_none")]
+    pub lock_ttl: Option<String>,
     /// Set the maximum number of versions, limited by the account settings defaults.
     #[serde(rename = "max-versions", skip_serializing_if = "Option::is_none")]
     pub max_versions: Option<String>,
@@ -44,6 +53,9 @@ pub struct TargetUpdateGemini {
     /// New target name
     #[serde(rename = "new-name", skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
+    /// Rotate this secret after it is unlocked
+    #[serde(rename = "rotate-on-unlock", skip_serializing_if = "Option::is_none")]
+    pub rotate_on_unlock: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -57,15 +69,19 @@ impl TargetUpdateGemini {
     pub fn new(name: String) -> TargetUpdateGemini {
         TargetUpdateGemini {
             api_key: None,
+            delete_protection: None,
             description: None,
             gemini_url: None,
             json: None,
             keep_prev_version: None,
             key: None,
+            lock_on_read: None,
+            lock_ttl: None,
             max_versions: None,
             name,
             new_comment: None,
             new_name: None,
+            rotate_on_unlock: None,
             token: None,
             uid_token: None,
         }

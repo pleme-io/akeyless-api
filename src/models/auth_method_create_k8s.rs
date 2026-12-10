@@ -65,7 +65,10 @@ pub struct AuthMethodCreateK8s {
     /// Auth Method name
     #[serde(rename = "name")]
     pub name: String,
-    /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca]
+    /// Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner and pass an empty value to clear it
+    #[serde(rename = "owner", skip_serializing_if = "Option::is_none")]
+    pub owner: Option<String>,
+    /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]
     #[serde(rename = "product-type", skip_serializing_if = "Option::is_none")]
     pub product_type: Option<Vec<String>>,
     /// Base64-encoded or PEM formatted public key data for K8S authentication method is required [RSA2048]
@@ -100,6 +103,7 @@ impl AuthMethodCreateK8s {
             json: None,
             jwt_ttl: None,
             name,
+            owner: None,
             product_type: None,
             public_key: None,
             token: None,

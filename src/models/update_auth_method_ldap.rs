@@ -56,7 +56,10 @@ pub struct UpdateAuthMethodLdap {
     /// Auth Method new name
     #[serde(rename = "new-name", skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca]
+    /// Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner and pass an empty value to clear it
+    #[serde(rename = "owner", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub owner: Option<Option<String>>,
+    /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]
     #[serde(rename = "product-type", skip_serializing_if = "Option::is_none")]
     pub product_type: Option<Vec<String>>,
     /// A public key generated for LDAP authentication method on Akeyless in base64 or PEM format [RSA2048]
@@ -91,6 +94,7 @@ impl UpdateAuthMethodLdap {
             jwt_ttl: None,
             name,
             new_name: None,
+            owner: None,
             product_type: None,
             public_key_data: None,
             token: None,

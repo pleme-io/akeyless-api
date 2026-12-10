@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**force_delete** | Option<**bool**> | Delete the rotated secret only from Akeyless if failed to delete it from the third-party provider | [optional]
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]
 **name** | **String** | Rotated secret name | 
 **token** | Option<**String**> | Authentication token (see `/auth` and `/configure`) | [optional]

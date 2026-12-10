@@ -195,6 +195,7 @@ fn auth_output_boxed_creds_roundtrip() {
         expiry: Some(999),
         need_mfa_app_first_config: Some(false),
         required_mfa: Some("totp".into()),
+        ..Default::default()
     };
     let ao = models::AuthOutput {
         creds: Some(Box::new(creds)),

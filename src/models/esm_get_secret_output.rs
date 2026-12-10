@@ -13,10 +13,14 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EsmGetSecretOutput {
+    #[serde(rename = "activation_date", skip_serializing_if = "Option::is_none")]
+    pub activation_date: Option<String>,
     #[serde(rename = "binary_value", skip_serializing_if = "Option::is_none")]
     pub binary_value: Option<bool>,
     #[serde(rename = "encryption_key", skip_serializing_if = "Option::is_none")]
     pub encryption_key: Option<String>,
+    #[serde(rename = "expiration", skip_serializing_if = "Option::is_none")]
+    pub expiration: Option<String>,
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
     #[serde(rename = "metadata", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -25,17 +29,28 @@ pub struct EsmGetSecretOutput {
     pub name: Option<String>,
     #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+    #[serde(rename = "version_id", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+    #[serde(rename = "version_ids", skip_serializing_if = "Option::is_none")]
+    pub version_ids: Option<Vec<String>>,
+    #[serde(rename = "warnings", skip_serializing_if = "Option::is_none")]
+    pub warnings: Option<Vec<String>>,
 }
 
 impl EsmGetSecretOutput {
     pub fn new() -> EsmGetSecretOutput {
         EsmGetSecretOutput {
+            activation_date: None,
             binary_value: None,
             encryption_key: None,
+            expiration: None,
             id: None,
             metadata: None,
             name: None,
             value: None,
+            version_id: None,
+            version_ids: None,
+            warnings: None,
         }
     }
 }

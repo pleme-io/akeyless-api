@@ -12,10 +12,13 @@ Name | Type | Description | Notes
 **description** | Option<**String**> | Description of the object | [optional]
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]
 **key** | Option<**String**> | The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used) | [optional]
+**lock_on_read** | Option<**String**> | Lock this secret after each successful value read | [optional]
+**lock_ttl** | Option<**String**> | Lock TTL in minutes | [optional]
 **max_versions** | Option<**String**> | Set the maximum number of versions, limited by the account settings defaults. | [optional]
 **name** | **String** | Target name | 
 **resource_group_name** | Option<**String**> | The Resource Group name in your Azure subscription | [optional]
 **resource_name** | Option<**String**> | The name of the relevant Resource | [optional]
+**rotate_on_unlock** | Option<**String**> | Rotate this secret after it is unlocked | [optional]
 **subscription_id** | Option<**String**> | Azure Subscription Id | [optional]
 **tenant_id** | Option<**String**> | Azure tenant id | [optional]
 **token** | Option<**String**> | Authentication token (see `/auth` and `/configure`) | [optional]

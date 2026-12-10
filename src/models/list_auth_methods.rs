@@ -20,13 +20,16 @@ pub struct ListAuthMethods {
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
+    /// Filter by auth method owner or part of it
+    #[serde(rename = "owner", skip_serializing_if = "Option::is_none")]
+    pub owner: Option<String>,
     /// Next page reference
     #[serde(rename = "pagination-token", skip_serializing_if = "Option::is_none")]
     pub pagination_token: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
-    /// The Auth method types list of the requested method. In case it is empty, all types of auth methods will be returned. options: [api_key, azure_ad, oauth2/jwt, saml2, ldap, aws_iam, oidc, universal_identity, gcp, k8s, cert]
+    /// The Auth method types list of the requested method. In case it is empty, all types of auth methods will be returned. options: [api_key, azure_ad, oauth2/jwt, saml2, ldap, aws_iam, alicloud, oidc, universal_identity, gcp, k8s, cert]
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<Vec<String>>,
     /// The universal identity token, Required only for universal_identity authentication
@@ -40,6 +43,7 @@ impl ListAuthMethods {
         ListAuthMethods {
             filter: None,
             json: None,
+            owner: None,
             pagination_token: None,
             token: None,
             r#type: None,

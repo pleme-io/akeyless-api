@@ -24,6 +24,9 @@ pub struct ScanResults {
     pub count_new: Option<i64>,
     #[serde(rename = "CountSubdomains", skip_serializing_if = "Option::is_none")]
     pub count_subdomains: Option<i64>,
+    /// DomainCoverage says, per public domain, how much of it subdomain discovery managed to cover. Clients that predate it ignore it, and a scan with no public domain omits it.
+    #[serde(rename = "DomainCoverage", skip_serializing_if = "Option::is_none")]
+    pub domain_coverage: Option<Vec<models::DomainCoverage>>,
     #[serde(rename = "Error", skip_serializing_if = "Option::is_none")]
     pub error: Option<String>,
     #[serde(rename = "FailedTargets", skip_serializing_if = "Option::is_none")]
@@ -41,6 +44,7 @@ impl ScanResults {
             count_hosts: None,
             count_new: None,
             count_subdomains: None,
+            domain_coverage: None,
             error: None,
             failed_targets: None,
             item_names: None,

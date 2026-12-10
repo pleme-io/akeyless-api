@@ -14,6 +14,9 @@ use serde::{Deserialize, Serialize};
 /// UscUpdate : uscUpdate is a command that updates a secret in a Universal Secrets Connector
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UscUpdate {
+    /// The AWS account ID that contains the secret. Required when the connector spans multiple account IDs.
+    #[serde(rename = "aws-account-id", skip_serializing_if = "Option::is_none")]
+    pub aws_account_id: Option<String>,
     /// Use this option if the universal secrets value is a base64 encoded binary
     #[serde(rename = "binary-value", skip_serializing_if = "Option::is_none")]
     pub binary_value: Option<bool>,
@@ -26,12 +29,26 @@ pub struct UscUpdate {
     /// The namespace (relevant for Hashi vault target)
     #[serde(rename = "namespace", skip_serializing_if = "Option::is_none")]
     pub namespace: Option<String>,
+    #[serde(rename = "object-type", skip_serializing_if = "Option::is_none")]
+    pub object_type: Option<String>,
     /// Optional, the passphrase that protects the private key within the pfx certificate (Relevant only for Azure KV certificates)
     #[serde(rename = "pfx-password", skip_serializing_if = "Option::is_none")]
     pub pfx_password: Option<String>,
+    /// The AWS region that contains the secret (AWS only). If empty, uses the target region.
+    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+    /// Activation date for the secret on the remote endpoint, in UTC format: YYYY-MM-DDTHH:MM:SSZ
+    #[serde(rename = "remote-secret-activation-date", skip_serializing_if = "Option::is_none")]
+    pub remote_secret_activation_date: Option<String>,
+    /// Expiration time for the secret on the remote endpoint, in UTC format: YYYY-MM-DDTHH:MM:SSZ
+    #[serde(rename = "remote-secret-expires", skip_serializing_if = "Option::is_none")]
+    pub remote_secret_expires: Option<String>,
     /// The universal secrets id (or name, for AWS, Azure, K8s or Hashi vault targets) to update
     #[serde(rename = "secret-id")]
     pub secret_id: String,
+    /// GitHub selected repositories (required for GitHub USC when repository-access is 'selected' or for repository scope) Comma-separated repository names (e.g., \"repo1,repo2\")
+    #[serde(rename = "selected-repositories", skip_serializing_if = "Option::is_none")]
+    pub selected_repositories: Option<String>,
     /// Tags for the universal secrets
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<std::collections::HashMap<String, String>>,
@@ -56,12 +73,18 @@ impl UscUpdate {
     /// uscUpdate is a command that updates a secret in a Universal Secrets Connector
     pub fn new(secret_id: String, usc_name: String, value: String) -> UscUpdate {
         UscUpdate {
+            aws_account_id: None,
             binary_value: None,
             description: None,
             json: None,
             namespace: None,
+            object_type: None,
             pfx_password: None,
+            region: None,
+            remote_secret_activation_date: None,
+            remote_secret_expires: None,
             secret_id,
+            selected_repositories: None,
             tags: None,
             token: None,
             uid_token: None,

@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **allowed_redirect_uris** | Option<**Vec<String>**> | Allowed redirect URIs after the authentication | [optional]
 **audience** | Option<**String**> | Audience claim to be used as part of the authentication flow. In case set, it must match the one configured on the Identity Provider's Application | [optional]
+**authorized_gw_cluster_name** | Option<**String**> | AuthorizedGwClusterName binds the access method to a single GW cluster. When empty (or whitespace-only), GW-driven auth is disabled. | [optional]
 **bound_claims** | Option<[**Vec<models::OidcCustomClaim>**](OIDCCustomClaim.md)> | The claims that login is restricted to. | [optional]
 **client_id** | Option<**String**> | Client ID | [optional]
 **client_secret** | Option<**String**> | Client Secret | [optional]

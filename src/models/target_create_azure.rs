@@ -25,6 +25,9 @@ pub struct TargetCreateAzure {
     /// Type of connection [credentials/cloud-identity]
     #[serde(rename = "connection-type", skip_serializing_if = "Option::is_none")]
     pub connection_type: Option<String>,
+    /// Protection from accidental deletion of this object [true/false]
+    #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
+    pub delete_protection: Option<String>,
     /// Description of the object
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
@@ -34,6 +37,12 @@ pub struct TargetCreateAzure {
     /// The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)
     #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
+    /// Lock this secret after each successful value read
+    #[serde(rename = "lock-on-read", skip_serializing_if = "Option::is_none")]
+    pub lock_on_read: Option<String>,
+    /// Lock TTL in minutes
+    #[serde(rename = "lock-ttl", skip_serializing_if = "Option::is_none")]
+    pub lock_ttl: Option<String>,
     /// Set the maximum number of versions, limited by the account settings defaults.
     #[serde(rename = "max-versions", skip_serializing_if = "Option::is_none")]
     pub max_versions: Option<String>,
@@ -46,6 +55,9 @@ pub struct TargetCreateAzure {
     /// The name of the relevant Resource
     #[serde(rename = "resource-name", skip_serializing_if = "Option::is_none")]
     pub resource_name: Option<String>,
+    /// Rotate this secret after it is unlocked
+    #[serde(rename = "rotate-on-unlock", skip_serializing_if = "Option::is_none")]
+    pub rotate_on_unlock: Option<String>,
     /// Azure Subscription Id
     #[serde(rename = "subscription-id", skip_serializing_if = "Option::is_none")]
     pub subscription_id: Option<String>,
@@ -70,13 +82,17 @@ impl TargetCreateAzure {
             client_id: None,
             client_secret: None,
             connection_type: None,
+            delete_protection: None,
             description: None,
             json: None,
             key: None,
+            lock_on_read: None,
+            lock_ttl: None,
             max_versions: None,
             name,
             resource_group_name: None,
             resource_name: None,
+            rotate_on_unlock: None,
             subscription_id: None,
             tenant_id: None,
             token: None,

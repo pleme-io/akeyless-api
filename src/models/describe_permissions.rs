@@ -23,7 +23,7 @@ pub struct DescribePermissions {
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
-    /// Type of object (item, am, role, target)
+    /// Type of object (item, am, role, target, sra, ara)
     #[serde(rename = "type")]
     pub r#type: String,
     /// The universal identity token, Required only for universal_identity authentication

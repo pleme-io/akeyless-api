@@ -14,12 +14,30 @@ use serde::{Deserialize, Serialize};
 /// GatewayStopProducer : gatewayStopProducer is a command that stops producer [Deprecated: Use set-item-state command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GatewayStopProducer {
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
+    #[serde(rename = "ara-enabled", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub ara_enabled: Option<Option<bool>>,
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+    #[serde(rename = "enable-agentic-runtime-authority", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub enable_agentic_runtime_authority: Option<Option<bool>>,
+    /// Turns on AI Quorum checks for this item.
+    #[serde(rename = "enable-ai-quorum", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub enable_ai_quorum: Option<Option<bool>>,
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
+    #[serde(rename = "input-rule", skip_serializing_if = "Option::is_none")]
+    pub input_rule: Option<Vec<String>>,
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
     /// Dynamic secret name
     #[serde(rename = "name")]
     pub name: String,
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    #[serde(rename = "output-rule", skip_serializing_if = "Option::is_none")]
+    pub output_rule: Option<Vec<String>>,
+    /// If set, dry-run will be skipped [true/false]
+    #[serde(rename = "skip-dry-run", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub skip_dry_run: Option<Option<bool>>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -32,8 +50,14 @@ impl GatewayStopProducer {
     /// gatewayStopProducer is a command that stops producer [Deprecated: Use set-item-state command]
     pub fn new(name: String) -> GatewayStopProducer {
         GatewayStopProducer {
+            ara_enabled: None,
+            enable_agentic_runtime_authority: None,
+            enable_ai_quorum: None,
+            input_rule: None,
             json: None,
             name,
+            output_rule: None,
+            skip_dry_run: None,
             token: None,
             uid_token: None,
         }

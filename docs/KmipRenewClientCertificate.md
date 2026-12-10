@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**certificate_ttl** | Option<**i64**> | Client certificate TTL in days. If unset, the existing client TTL is kept. | [optional]
 **client_id** | Option<**String**> |  | [optional]
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]
 **name** | Option<**String**> |  | [optional]

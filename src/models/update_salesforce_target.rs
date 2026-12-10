@@ -50,6 +50,12 @@ pub struct UpdateSalesforceTarget {
     /// The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)
     #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
+    /// Lock this secret after each successful value read
+    #[serde(rename = "lock-on-read", skip_serializing_if = "Option::is_none")]
+    pub lock_on_read: Option<String>,
+    /// Lock TTL in minutes
+    #[serde(rename = "lock-ttl", skip_serializing_if = "Option::is_none")]
+    pub lock_ttl: Option<String>,
     /// Set the maximum number of versions, limited by the account settings defaults.
     #[serde(rename = "max-versions", skip_serializing_if = "Option::is_none")]
     pub max_versions: Option<String>,
@@ -62,6 +68,9 @@ pub struct UpdateSalesforceTarget {
     /// The password of the user attached to the oauth2 app used for connecting to Salesforce (required for user-password flow)
     #[serde(rename = "password", skip_serializing_if = "Option::is_none")]
     pub password: Option<String>,
+    /// Rotate this secret after it is unlocked
+    #[serde(rename = "rotate-on-unlock", skip_serializing_if = "Option::is_none")]
+    pub rotate_on_unlock: Option<String>,
     /// The security token of the user attached to the oauth2 app used for connecting to Salesforce  (required for user-password flow)
     #[serde(rename = "security-token", skip_serializing_if = "Option::is_none")]
     pub security_token: Option<String>,
@@ -95,10 +104,13 @@ impl UpdateSalesforceTarget {
             json: None,
             keep_prev_version: None,
             key: None,
+            lock_on_read: None,
+            lock_ttl: None,
             max_versions: None,
             name,
             new_name: None,
             password: None,
+            rotate_on_unlock: None,
             security_token: None,
             tenant_url,
             token: None,

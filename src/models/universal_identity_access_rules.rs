@@ -13,10 +13,14 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UniversalIdentityAccessRules {
+    #[serde(rename = "child_ttl_limit", skip_serializing_if = "Option::is_none")]
+    pub child_ttl_limit: Option<i32>,
     #[serde(rename = "deny_inheritance", skip_serializing_if = "Option::is_none")]
     pub deny_inheritance: Option<bool>,
     #[serde(rename = "deny_rotate", skip_serializing_if = "Option::is_none")]
     pub deny_rotate: Option<bool>,
+    #[serde(rename = "tree_length", skip_serializing_if = "Option::is_none")]
+    pub tree_length: Option<i32>,
     #[serde(rename = "ttl", skip_serializing_if = "Option::is_none")]
     pub ttl: Option<i32>,
 }
@@ -24,8 +28,10 @@ pub struct UniversalIdentityAccessRules {
 impl UniversalIdentityAccessRules {
     pub fn new() -> UniversalIdentityAccessRules {
         UniversalIdentityAccessRules {
+            child_ttl_limit: None,
             deny_inheritance: None,
             deny_rotate: None,
+            tree_length: None,
             ttl: None,
         }
     }

@@ -10,15 +10,19 @@ Name | Type | Description | Notes
 **ca_cert_name** | Option<**String**> | name of the certificate in Salesforce tenant to use when uploading new key | [optional]
 **client_id** | **String** | Client ID of the oauth2 app to use for connecting to Salesforce | 
 **client_secret** | Option<**String**> | Client secret of the oauth2 app to use for connecting to Salesforce (required for password flow) | [optional]
+**delete_protection** | Option<**String**> | Protection from accidental deletion of this object [true/false] | [optional]
 **description** | Option<**String**> | Description of the object | [optional]
 **email** | **String** | The email of the user attached to the oauth2 app used for connecting to Salesforce | 
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]
 **keep_prev_version** | Option<**String**> | Whether to keep previous version [true/false]. If not set, use default according to account settings | [optional]
 **key** | Option<**String**> | The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used) | [optional]
+**lock_on_read** | Option<**String**> | Lock this secret after each successful value read | [optional]
+**lock_ttl** | Option<**String**> | Lock TTL in minutes | [optional]
 **max_versions** | Option<**String**> | Set the maximum number of versions, limited by the account settings defaults. | [optional]
 **name** | **String** | Target name | 
 **new_name** | Option<**String**> | New target name | [optional]
 **password** | Option<**String**> | The password of the user attached to the oauth2 app used for connecting to Salesforce (required for user-password flow) | [optional]
+**rotate_on_unlock** | Option<**String**> | Rotate this secret after it is unlocked | [optional]
 **security_token** | Option<**String**> | The security token of the user attached to the oauth2 app used for connecting to Salesforce  (required for user-password flow) | [optional]
 **tenant_url** | **String** | Url of the Salesforce tenant | 
 **token** | Option<**String**> | Authentication token (see `/auth` and `/configure`) | [optional]

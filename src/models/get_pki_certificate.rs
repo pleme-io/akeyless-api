@@ -43,7 +43,7 @@ pub struct GetPkiCertificate {
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
-    /// Updated certificate lifetime in seconds (must be less than the Certificate Issuer default TTL)
+    /// Updated certificate lifetime in seconds (must be less than the Certificate Issuer default TTL). Ignored for Let's Encrypt public CA issuers, which always use the CA default lifetime (about 90 days).
     #[serde(rename = "ttl", skip_serializing_if = "Option::is_none")]
     pub ttl: Option<String>,
     /// The universal identity token, Required only for universal_identity authentication

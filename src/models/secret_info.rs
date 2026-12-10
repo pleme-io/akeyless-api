@@ -13,6 +13,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SecretInfo {
+    #[serde(rename = "activation_date", skip_serializing_if = "Option::is_none")]
+    pub activation_date: Option<String>,
     #[serde(rename = "created", skip_serializing_if = "Option::is_none")]
     pub created: Option<String>,
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
@@ -29,6 +31,10 @@ pub struct SecretInfo {
     pub location: Option<Option<serde_json::Value>>,
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    #[serde(rename = "namespace", skip_serializing_if = "Option::is_none")]
+    pub namespace: Option<String>,
+    #[serde(rename = "project", skip_serializing_if = "Option::is_none")]
+    pub project: Option<String>,
     #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
     pub region: Option<String>,
     #[serde(rename = "secret_id", skip_serializing_if = "Option::is_none")]
@@ -43,11 +49,16 @@ pub struct SecretInfo {
     pub r#type: Option<String>,
     #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
     pub version: Option<i64>,
+    #[serde(rename = "version_id", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+    #[serde(rename = "version_ids", skip_serializing_if = "Option::is_none")]
+    pub version_ids: Option<Vec<String>>,
 }
 
 impl SecretInfo {
     pub fn new() -> SecretInfo {
         SecretInfo {
+            activation_date: None,
             created: None,
             description: None,
             expiration: None,
@@ -56,6 +67,8 @@ impl SecretInfo {
             last_retrieved: None,
             location: None,
             name: None,
+            namespace: None,
+            project: None,
             region: None,
             secret_id: None,
             status: None,
@@ -63,6 +76,8 @@ impl SecretInfo {
             thumbprint: None,
             r#type: None,
             version: None,
+            version_id: None,
+            version_ids: None,
         }
     }
 }

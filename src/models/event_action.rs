@@ -25,6 +25,9 @@ pub struct EventAction {
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
+    /// The access TTL in minutes granted by the approver, overriding the requested one
+    #[serde(rename = "ttl-in-min", skip_serializing_if = "Option::is_none")]
+    pub ttl_in_min: Option<i64>,
     /// The universal identity token, Required only for universal_identity authentication
     #[serde(rename = "uid-token", skip_serializing_if = "Option::is_none")]
     pub uid_token: Option<String>,
@@ -37,6 +40,7 @@ impl EventAction {
             event_id,
             json: None,
             token: None,
+            ttl_in_min: None,
             uid_token: None,
         }
     }

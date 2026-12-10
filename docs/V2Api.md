@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**assoc_role_auth_method**](V2Api.md#assoc_role_auth_method) | **POST** /assoc-role-am | 
 [**assoc_target_item**](V2Api.md#assoc_target_item) | **POST** /assoc-target-item | 
 [**auth**](V2Api.md#auth) | **POST** /auth | 
+[**auth_method_create_ali_cloud**](V2Api.md#auth_method_create_ali_cloud) | **POST** /auth-method-create-alicloud | 
 [**auth_method_create_api_key**](V2Api.md#auth_method_create_api_key) | **POST** /auth-method-create-api-key | 
 [**auth_method_create_aws_iam**](V2Api.md#auth_method_create_aws_iam) | **POST** /auth-method-create-aws-iam | 
 [**auth_method_create_azure_ad**](V2Api.md#auth_method_create_azure_ad) | **POST** /auth-method-create-azure-ad | 
@@ -30,6 +31,7 @@ Method | HTTP request | Description
 [**auth_method_delete**](V2Api.md#auth_method_delete) | **POST** /auth-method-delete | 
 [**auth_method_get**](V2Api.md#auth_method_get) | **POST** /auth-method-get | 
 [**auth_method_list**](V2Api.md#auth_method_list) | **POST** /auth-method-list | 
+[**auth_method_update_ali_cloud**](V2Api.md#auth_method_update_ali_cloud) | **POST** /auth-method-update-alicloud | 
 [**auth_method_update_api_key**](V2Api.md#auth_method_update_api_key) | **POST** /auth-method-update-api-key | 
 [**auth_method_update_aws_iam**](V2Api.md#auth_method_update_aws_iam) | **POST** /auth-method-update-aws-iam | 
 [**auth_method_update_azure_ad**](V2Api.md#auth_method_update_azure_ad) | **POST** /auth-method-update-azure-ad | 
@@ -47,6 +49,7 @@ Method | HTTP request | Description
 [**calc_password_security_info**](V2Api.md#calc_password_security_info) | **POST** /calc-password-security-info | 
 [**certificate_discovery**](V2Api.md#certificate_discovery) | **POST** /certificate-discovery | 
 [**change_admin_account_password**](V2Api.md#change_admin_account_password) | **POST** /change-admin-account-password | 
+[**client_event**](V2Api.md#client_event) | **POST** /client-event | 
 [**configure**](V2Api.md#configure) | **POST** /configure | 
 [**connect**](V2Api.md#connect) | **POST** /connect | 
 [**create_artifactory_target**](V2Api.md#create_artifactory_target) | **POST** /create-artifactory-target | 
@@ -75,6 +78,7 @@ Method | HTTP request | Description
 [**create_eks_target**](V2Api.md#create_eks_target) | **POST** /create-eks-target | 
 [**create_esm**](V2Api.md#create_esm) | **POST** /create-esm | 
 [**create_event_forwarder**](V2Api.md#create_event_forwarder) | **POST** /create-event-forwarder | 
+[**create_f5_big_ip_target**](V2Api.md#create_f5_big_ip_target) | **POST** /create-f5-big-ip-target | 
 [**create_gcp_target**](V2Api.md#create_gcp_target) | **POST** /create-gcp-target | 
 [**create_github_target**](V2Api.md#create_github_target) | **POST** /create-github-target | 
 [**create_gitlab_target**](V2Api.md#create_gitlab_target) | **POST** /create-gitlab-target | 
@@ -86,6 +90,9 @@ Method | HTTP request | Description
 [**create_hashi_vault_target**](V2Api.md#create_hashi_vault_target) | **POST** /create-hashi-vault-target | 
 [**create_key**](V2Api.md#create_key) | **POST** /create-key | 
 [**create_linked_target**](V2Api.md#create_linked_target) | **POST** /create-linked-target | 
+[**create_mcp_secret_bearer_token**](V2Api.md#create_mcp_secret_bearer_token) | **POST** /create-mcp-secret-bearer-token | 
+[**create_mcp_secret_o_auth_auth_code**](V2Api.md#create_mcp_secret_o_auth_auth_code) | **POST** /create-mcp-secret-oauth-authorization-code | 
+[**create_mcp_secret_o_auth_client_creds**](V2Api.md#create_mcp_secret_o_auth_client_creds) | **POST** /create-mcp-secret-oauth-client-credentials | 
 [**create_native_k8_s_target**](V2Api.md#create_native_k8_s_target) | **POST** /create-k8s-target | 
 [**create_oidc_app**](V2Api.md#create_oidc_app) | **POST** /create-oidc-app | 
 [**create_passkey**](V2Api.md#create_passkey) | **POST** /create-passkey | 
@@ -133,6 +140,8 @@ Method | HTTP request | Description
 [**describe_sub_claims**](V2Api.md#describe_sub_claims) | **POST** /describe-sub-claims | 
 [**detokenize**](V2Api.md#detokenize) | **POST** /detokenize | 
 [**detokenize_batch**](V2Api.md#detokenize_batch) | **POST** /detokenize-batch | 
+[**dynamic_secret_create_aerospike**](V2Api.md#dynamic_secret_create_aerospike) | **POST** /dynamic-secret-create-aerospike | 
+[**dynamic_secret_create_ali_cloud**](V2Api.md#dynamic_secret_create_ali_cloud) | **POST** /dynamic-secret-create-alicloud | 
 [**dynamic_secret_create_artifactory**](V2Api.md#dynamic_secret_create_artifactory) | **POST** /dynamic-secret-create-artifactory | 
 [**dynamic_secret_create_aws**](V2Api.md#dynamic_secret_create_aws) | **POST** /dynamic-secret-create-aws | 
 [**dynamic_secret_create_azure**](V2Api.md#dynamic_secret_create_azure) | **POST** /dynamic-secret-create-azure | 
@@ -152,7 +161,7 @@ Method | HTTP request | Description
 [**dynamic_secret_create_ms_sql**](V2Api.md#dynamic_secret_create_ms_sql) | **POST** /dynamic-secret-create-mssql | 
 [**dynamic_secret_create_my_sql**](V2Api.md#dynamic_secret_create_my_sql) | **POST** /dynamic-secret-create-mysql | 
 [**dynamic_secret_create_open_ai**](V2Api.md#dynamic_secret_create_open_ai) | **POST** /dynamic-secret-create-openai | 
-[**dynamic_secret_create_oracle_db**](V2Api.md#dynamic_secret_create_oracle_db) | **POST** /dynamic-secret-create-oracle | 
+[**dynamic_secret_create_oracle_db**](V2Api.md#dynamic_secret_create_oracle_db) | **POST** /dynamic-secret-create-oracledb | 
 [**dynamic_secret_create_ping**](V2Api.md#dynamic_secret_create_ping) | **POST** /dynamic-secret-create-ping | 
 [**dynamic_secret_create_postgre_sql**](V2Api.md#dynamic_secret_create_postgre_sql) | **POST** /dynamic-secret-create-postgresql | 
 [**dynamic_secret_create_rabbit_mq**](V2Api.md#dynamic_secret_create_rabbit_mq) | **POST** /dynamic-secret-create-rabbitmq | 
@@ -166,8 +175,10 @@ Method | HTTP request | Description
 [**dynamic_secret_get_value**](V2Api.md#dynamic_secret_get_value) | **POST** /dynamic-secret-get-value | 
 [**dynamic_secret_list**](V2Api.md#dynamic_secret_list) | **POST** /dynamic-secret-list | 
 [**dynamic_secret_tmp_creds_delete**](V2Api.md#dynamic_secret_tmp_creds_delete) | **POST** /dynamic-secret-tmp-creds-delete | 
-[**dynamic_secret_tmp_creds_get**](V2Api.md#dynamic_secret_tmp_creds_get) | **POST** /dynamic-secret-tmp-creds-Get | 
+[**dynamic_secret_tmp_creds_get**](V2Api.md#dynamic_secret_tmp_creds_get) | **POST** /dynamic-secret-tmp-creds-get | 
 [**dynamic_secret_tmp_creds_update**](V2Api.md#dynamic_secret_tmp_creds_update) | **POST** /dynamic-secret-tmp-creds-update | 
+[**dynamic_secret_update_aerospike**](V2Api.md#dynamic_secret_update_aerospike) | **POST** /dynamic-secret-update-aerospike | 
+[**dynamic_secret_update_ali_cloud**](V2Api.md#dynamic_secret_update_ali_cloud) | **POST** /dynamic-secret-update-alicloud | 
 [**dynamic_secret_update_artifactory**](V2Api.md#dynamic_secret_update_artifactory) | **POST** /dynamic-secret-update-artifactory | 
 [**dynamic_secret_update_aws**](V2Api.md#dynamic_secret_update_aws) | **POST** /dynamic-secret-update-aws | 
 [**dynamic_secret_update_azure**](V2Api.md#dynamic_secret_update_azure) | **POST** /dynamic-secret-update-azure | 
@@ -180,14 +191,14 @@ Method | HTTP request | Description
 [**dynamic_secret_update_gitlab**](V2Api.md#dynamic_secret_update_gitlab) | **POST** /dynamic-secret-update-gitlab | 
 [**dynamic_secret_update_gke**](V2Api.md#dynamic_secret_update_gke) | **POST** /dynamic-secret-update-gke | 
 [**dynamic_secret_update_google_workspace**](V2Api.md#dynamic_secret_update_google_workspace) | **POST** /dynamic-secret-update-google-workspace | 
-[**dynamic_secret_update_hana_db**](V2Api.md#dynamic_secret_update_hana_db) | **POST** /dynamic-secret-update-hana | 
+[**dynamic_secret_update_hana_db**](V2Api.md#dynamic_secret_update_hana_db) | **POST** /dynamic-secret-update-hanadb | 
 [**dynamic_secret_update_k8s**](V2Api.md#dynamic_secret_update_k8s) | **POST** /dynamic-secret-update-k8s | 
 [**dynamic_secret_update_ldap**](V2Api.md#dynamic_secret_update_ldap) | **POST** /dynamic-secret-update-ldap | 
-[**dynamic_secret_update_mongo_db**](V2Api.md#dynamic_secret_update_mongo_db) | **POST** /dynamic-secret-update-mongo | 
+[**dynamic_secret_update_mongo_db**](V2Api.md#dynamic_secret_update_mongo_db) | **POST** /dynamic-secret-update-mongodb | 
 [**dynamic_secret_update_ms_sql**](V2Api.md#dynamic_secret_update_ms_sql) | **POST** /dynamic-secret-update-mssql | 
 [**dynamic_secret_update_my_sql**](V2Api.md#dynamic_secret_update_my_sql) | **POST** /dynamic-secret-update-mysql | 
 [**dynamic_secret_update_open_ai**](V2Api.md#dynamic_secret_update_open_ai) | **POST** /dynamic-secret-update-openai | 
-[**dynamic_secret_update_oracle_db**](V2Api.md#dynamic_secret_update_oracle_db) | **POST** /dynamic-secret-update-oracle | 
+[**dynamic_secret_update_oracle_db**](V2Api.md#dynamic_secret_update_oracle_db) | **POST** /dynamic-secret-update-oracledb | 
 [**dynamic_secret_update_ping**](V2Api.md#dynamic_secret_update_ping) | **POST** /dynamic-secret-update-ping | 
 [**dynamic_secret_update_postgre_sql**](V2Api.md#dynamic_secret_update_postgre_sql) | **POST** /dynamic-secret-update-postgresql | 
 [**dynamic_secret_update_rabbit_mq**](V2Api.md#dynamic_secret_update_rabbit_mq) | **POST** /dynamic-secret-update-rabbitmq | 
@@ -221,7 +232,10 @@ Method | HTTP request | Description
 [**export_classic_key**](V2Api.md#export_classic_key) | **POST** /export-classic-key | 
 [**folder_create**](V2Api.md#folder_create) | **POST** /folder-create | 
 [**folder_delete**](V2Api.md#folder_delete) | **POST** /folder-delete | 
+[**folder_delete_sync**](V2Api.md#folder_delete_sync) | **POST** /folder-delete-sync | 
 [**folder_get**](V2Api.md#folder_get) | **POST** /folder-get | 
+[**folder_sync**](V2Api.md#folder_sync) | **POST** /folder-sync | 
+[**folder_sync_all**](V2Api.md#folder_sync_all) | **POST** /folder-sync-all | 
 [**folder_update**](V2Api.md#folder_update) | **POST** /folder-update | 
 [**gateway_create_allowed_access**](V2Api.md#gateway_create_allowed_access) | **POST** /gateway-create-allowed-access | 
 [**gateway_create_k8_s_auth_config**](V2Api.md#gateway_create_k8_s_auth_config) | **POST** /gateway-create-k8s-auth-config | 
@@ -330,6 +344,7 @@ Method | HTTP request | Description
 [**generate_acme_eab**](V2Api.md#generate_acme_eab) | **POST** /generate-acme-eab | 
 [**generate_ca**](V2Api.md#generate_ca) | **POST** /generate-ca | 
 [**generate_csr**](V2Api.md#generate_csr) | **POST** /generate-csr | 
+[**generate_intermediate_ca**](V2Api.md#generate_intermediate_ca) | **POST** /generate-intermediate-ca | 
 [**get_account_logo**](V2Api.md#get_account_logo) | **POST** /get-account-logo | 
 [**get_account_settings**](V2Api.md#get_account_settings) | **POST** /get-account-settings | 
 [**get_analytics_data**](V2Api.md#get_analytics_data) | **POST** /get-analytics-data | 
@@ -345,6 +360,7 @@ Method | HTTP request | Description
 [**get_role**](V2Api.md#get_role) | **POST** /get-role | 
 [**get_rotated_secret_value**](V2Api.md#get_rotated_secret_value) | **POST** /get-rotated-secret-value | 
 [**get_rsa_public**](V2Api.md#get_rsa_public) | **POST** /get-rsa-public | 
+[**get_scim_status**](V2Api.md#get_scim_status) | **POST** /get-scim-status | 
 [**get_secret_value**](V2Api.md#get_secret_value) | **POST** /get-secret-value | 
 [**get_ssh_certificate**](V2Api.md#get_ssh_certificate) | **POST** /get-ssh-certificate | 
 [**get_tags**](V2Api.md#get_tags) | **POST** /get-tags | 
@@ -365,17 +381,23 @@ Method | HTTP request | Description
 [**import_passwords**](V2Api.md#import_passwords) | **POST** /import-passwords | 
 [**kmip_client_delete_rule**](V2Api.md#kmip_client_delete_rule) | **POST** /kmip-client-delete-rule | 
 [**kmip_client_set_rule**](V2Api.md#kmip_client_set_rule) | **POST** /kmip-client-set-rule | 
+[**kmip_client_update**](V2Api.md#kmip_client_update) | **POST** /kmip-client-update | 
 [**kmip_create_client**](V2Api.md#kmip_create_client) | **POST** /kmip-create-client | 
 [**kmip_delete_client**](V2Api.md#kmip_delete_client) | **POST** /kmip-delete-client | 
 [**kmip_delete_server**](V2Api.md#kmip_delete_server) | **DELETE** /kmip-delete-environment | 
 [**kmip_describe_client**](V2Api.md#kmip_describe_client) | **POST** /kmip-get-client | 
 [**kmip_describe_server**](V2Api.md#kmip_describe_server) | **POST** /kmip-get-environment | 
+[**kmip_get_ca_bundle**](V2Api.md#kmip_get_ca_bundle) | **POST** /kmip-get-ca-bundle | 
+[**kmip_list_cas**](V2Api.md#kmip_list_cas) | **POST** /kmip-list-cas | 
 [**kmip_list_clients**](V2Api.md#kmip_list_clients) | **POST** /kmip-list-clients | 
 [**kmip_move_server**](V2Api.md#kmip_move_server) | **POST** /kmip-move-environment | 
-[**kmip_renew_client_certificate**](V2Api.md#kmip_renew_client_certificate) | **POST** /kmip-renew-client | 
+[**kmip_renew_client_certificate**](V2Api.md#kmip_renew_client_certificate) | **POST** /kmip-renew-client-certificate | 
 [**kmip_renew_server_certificate**](V2Api.md#kmip_renew_server_certificate) | **POST** /kmip-renew-environment | 
+[**kmip_rotate_ca**](V2Api.md#kmip_rotate_ca) | **POST** /kmip-rotate-ca | 
 [**kmip_server_setup**](V2Api.md#kmip_server_setup) | **POST** /kmip-create-environment | 
+[**kmip_server_update**](V2Api.md#kmip_server_update) | **POST** /kmip-server-update | 
 [**kmip_set_server_state**](V2Api.md#kmip_set_server_state) | **POST** /kmip-set-environment-state | 
+[**kmip_sunset_ca**](V2Api.md#kmip_sunset_ca) | **POST** /kmip-sunset-ca | 
 [**kubeconfig_generate**](V2Api.md#kubeconfig_generate) | **POST** /kubeconfig-generate | 
 [**list_acme_accounts**](V2Api.md#list_acme_accounts) | **POST** /list-acme-accounts | 
 [**list_auth_methods**](V2Api.md#list_auth_methods) | **POST** /list-auth-methods | 
@@ -385,8 +407,10 @@ Method | HTTP request | Description
 [**list_roles**](V2Api.md#list_roles) | **POST** /list-roles | 
 [**list_shared_items**](V2Api.md#list_shared_items) | **POST** /list-shared-items | 
 [**list_sra_bastions**](V2Api.md#list_sra_bastions) | **POST** /list-sra-bastions | 
-[**list_sra_sessions**](V2Api.md#list_sra_sessions) | **POST** /list-sra-sessions | 
+[**list_sra_sessions**](V2Api.md#list_sra_sessions) | **POST** /list-sra-sessions | Lists SRA sessions.
 [**list_targets**](V2Api.md#list_targets) | **POST** /list-targets | 
+[**lock_item**](V2Api.md#lock_item) | **POST** /lock-item | 
+[**lock_target**](V2Api.md#lock_target) | **POST** /lock-target | 
 [**move_objects**](V2Api.md#move_objects) | **POST** /move-objects | 
 [**policies_delete**](V2Api.md#policies_delete) | **POST** /policy-delete | 
 [**policies_get**](V2Api.md#policies_get) | **POST** /policy-get | 
@@ -406,17 +430,22 @@ Method | HTTP request | Description
 [**rotate_key**](V2Api.md#rotate_key) | **POST** /rotate-key | 
 [**rotate_oidc_client_secret**](V2Api.md#rotate_oidc_client_secret) | **POST** /rotate-oidc-client-secret | 
 [**rotate_secret**](V2Api.md#rotate_secret) | **POST** /gateway-rotate-secret | 
+[**rotated_secret_create_aerospike**](V2Api.md#rotated_secret_create_aerospike) | **POST** /rotated-secret-create-aerospike | 
+[**rotated_secret_create_ali_cloud**](V2Api.md#rotated_secret_create_ali_cloud) | **POST** /rotated-secret-create-alicloud | 
 [**rotated_secret_create_aws**](V2Api.md#rotated_secret_create_aws) | **POST** /rotated-secret-create-aws | 
 [**rotated_secret_create_azure**](V2Api.md#rotated_secret_create_azure) | **POST** /rotated-secret-create-azure | 
 [**rotated_secret_create_cassandra**](V2Api.md#rotated_secret_create_cassandra) | **POST** /rotated-secret-create-cassandra | 
 [**rotated_secret_create_custom**](V2Api.md#rotated_secret_create_custom) | **POST** /rotated-secret-create-custom | 
 [**rotated_secret_create_dockerhub**](V2Api.md#rotated_secret_create_dockerhub) | **POST** /rotated-secret-create-dockerhub | 
+[**rotated_secret_create_f5_big_ip**](V2Api.md#rotated_secret_create_f5_big_ip) | **POST** /rotated-secret-create-f5-big-ip | 
 [**rotated_secret_create_gcp**](V2Api.md#rotated_secret_create_gcp) | **POST** /rotated-secret-create-gcp | 
 [**rotated_secret_create_hanadb**](V2Api.md#rotated_secret_create_hanadb) | **POST** /rotated-secret-create-hanadb | 
+[**rotated_secret_create_hashi_vault**](V2Api.md#rotated_secret_create_hashi_vault) | **POST** /rotated-secret-create-hashi-vault | 
 [**rotated_secret_create_ldap**](V2Api.md#rotated_secret_create_ldap) | **POST** /rotated-secret-create-ldap | 
 [**rotated_secret_create_mongodb**](V2Api.md#rotated_secret_create_mongodb) | **POST** /rotated-secret-create-mongodb | 
 [**rotated_secret_create_mssql**](V2Api.md#rotated_secret_create_mssql) | **POST** /rotated-secret-create-mssql | 
 [**rotated_secret_create_mysql**](V2Api.md#rotated_secret_create_mysql) | **POST** /rotated-secret-create-mysql | 
+[**rotated_secret_create_okta**](V2Api.md#rotated_secret_create_okta) | **POST** /rotated-secret-create-okta | 
 [**rotated_secret_create_open_ai**](V2Api.md#rotated_secret_create_open_ai) | **POST** /rotated-secret-create-openai | 
 [**rotated_secret_create_oracledb**](V2Api.md#rotated_secret_create_oracledb) | **POST** /rotated-secret-create-oracledb | 
 [**rotated_secret_create_postgresql**](V2Api.md#rotated_secret_create_postgresql) | **POST** /rotated-secret-create-postgresql | 
@@ -430,7 +459,13 @@ Method | HTTP request | Description
 [**rotated_secret_delete_sync**](V2Api.md#rotated_secret_delete_sync) | **POST** /rotated-secret-delete-sync | 
 [**rotated_secret_get_value**](V2Api.md#rotated_secret_get_value) | **POST** /rotated-secret-get-value | 
 [**rotated_secret_list**](V2Api.md#rotated_secret_list) | **POST** /rotated-secret-list | 
+[**rotated_secret_provision_create**](V2Api.md#rotated_secret_provision_create) | **POST** /rotated-secret-provision-create | 
+[**rotated_secret_provision_delete**](V2Api.md#rotated_secret_provision_delete) | **POST** /rotated-secret-provision-delete | 
+[**rotated_secret_provision_push**](V2Api.md#rotated_secret_provision_push) | **POST** /rotated-secret-provision-push | 
+[**rotated_secret_provision_update**](V2Api.md#rotated_secret_provision_update) | **POST** /rotated-secret-provision-update | 
 [**rotated_secret_sync**](V2Api.md#rotated_secret_sync) | **POST** /rotated-secret-sync | 
+[**rotated_secret_update_aerospike**](V2Api.md#rotated_secret_update_aerospike) | **POST** /rotated-secret-update-aerospike | 
+[**rotated_secret_update_ali_cloud**](V2Api.md#rotated_secret_update_ali_cloud) | **POST** /rotated-secret-update-alicloud | 
 [**rotated_secret_update_aws**](V2Api.md#rotated_secret_update_aws) | **POST** /rotated-secret-update-aws | 
 [**rotated_secret_update_azure**](V2Api.md#rotated_secret_update_azure) | **POST** /rotated-secret-update-azure | 
 [**rotated_secret_update_cassandra**](V2Api.md#rotated_secret_update_cassandra) | **POST** /rotated-secret-update-cassandra | 
@@ -438,10 +473,12 @@ Method | HTTP request | Description
 [**rotated_secret_update_dockerhub**](V2Api.md#rotated_secret_update_dockerhub) | **POST** /rotated-secret-update-dockerhub | 
 [**rotated_secret_update_gcp**](V2Api.md#rotated_secret_update_gcp) | **POST** /rotated-secret-update-gcp | 
 [**rotated_secret_update_hanadb**](V2Api.md#rotated_secret_update_hanadb) | **POST** /rotated-secret-update-hanadb | 
+[**rotated_secret_update_hashi_vault**](V2Api.md#rotated_secret_update_hashi_vault) | **POST** /rotated-secret-update-hashi-vault | 
 [**rotated_secret_update_ldap**](V2Api.md#rotated_secret_update_ldap) | **POST** /rotated-secret-update-ldap | 
 [**rotated_secret_update_mongodb**](V2Api.md#rotated_secret_update_mongodb) | **POST** /rotated-secret-update-mongodb | 
 [**rotated_secret_update_mssql**](V2Api.md#rotated_secret_update_mssql) | **POST** /rotated-secret-update-mssql | 
 [**rotated_secret_update_mysql**](V2Api.md#rotated_secret_update_mysql) | **POST** /rotated-secret-update-mysql | 
+[**rotated_secret_update_okta**](V2Api.md#rotated_secret_update_okta) | **POST** /rotated-secret-update-okta | 
 [**rotated_secret_update_open_ai**](V2Api.md#rotated_secret_update_open_ai) | **POST** /rotated-secret-update-openai | 
 [**rotated_secret_update_oracledb**](V2Api.md#rotated_secret_update_oracledb) | **POST** /rotated-secret-update-oracledb | 
 [**rotated_secret_update_postgresql**](V2Api.md#rotated_secret_update_postgresql) | **POST** /rotated-secret-update-postgresql | 
@@ -451,6 +488,7 @@ Method | HTTP request | Description
 [**rotated_secret_update_splunk**](V2Api.md#rotated_secret_update_splunk) | **POST** /rotated-secret-update-splunk | 
 [**rotated_secret_update_ssh**](V2Api.md#rotated_secret_update_ssh) | **POST** /rotated-secret-update-ssh | 
 [**rotated_secret_update_windows**](V2Api.md#rotated_secret_update_windows) | **POST** /rotated-secret-update-windows | 
+[**runtime_authority**](V2Api.md#runtime_authority) | **POST** /runtime-authority | 
 [**set_item_state**](V2Api.md#set_item_state) | **POST** /set-item-state | 
 [**set_role_rule**](V2Api.md#set_role_rule) | **POST** /set-role-rule | 
 [**share_item**](V2Api.md#share_item) | **POST** /share-item | 
@@ -464,12 +502,22 @@ Method | HTTP request | Description
 [**static_creds_auth**](V2Api.md#static_creds_auth) | **POST** /static-creds-auth | 
 [**static_secret_delete_sync**](V2Api.md#static_secret_delete_sync) | **POST** /static-secret-delete-sync | 
 [**static_secret_sync**](V2Api.md#static_secret_sync) | **POST** /static-secret-sync | 
+[**target_create_aerospike**](V2Api.md#target_create_aerospike) | **POST** /target-create-aerospike | 
+[**target_create_ali_cloud**](V2Api.md#target_create_ali_cloud) | **POST** /target-create-alicloud | 
+[**target_create_anthropic**](V2Api.md#target_create_anthropic) | **POST** /target-create-anthropic | 
 [**target_create_artifactory**](V2Api.md#target_create_artifactory) | **POST** /target-create-artifactory | 
+[**target_create_atlassian**](V2Api.md#target_create_atlassian) | **POST** /target-create-atlassian | 
 [**target_create_aws**](V2Api.md#target_create_aws) | **POST** /target-create-aws | 
 [**target_create_azure**](V2Api.md#target_create_azure) | **POST** /target-create-azure | 
+[**target_create_bedrock**](V2Api.md#target_create_bedrock) | **POST** /target-create-bedrock | 
+[**target_create_cloudflare**](V2Api.md#target_create_cloudflare) | **POST** /target-create-cloudflare | 
+[**target_create_custom_dns**](V2Api.md#target_create_custom_dns) | **POST** /target-create-custom-dns | 
+[**target_create_custom_llm**](V2Api.md#target_create_custom_llm) | **POST** /target-create-custom-llm | 
 [**target_create_db**](V2Api.md#target_create_db) | **POST** /target-create-db | 
+[**target_create_digi_cert**](V2Api.md#target_create_digi_cert) | **POST** /target-create-digicert | 
 [**target_create_dockerhub**](V2Api.md#target_create_dockerhub) | **POST** /target-create-dockerhub | 
 [**target_create_eks**](V2Api.md#target_create_eks) | **POST** /target-create-eks | 
+[**target_create_f5_big_ip**](V2Api.md#target_create_f5_big_ip) | **POST** /target-create-f5-big-ip | 
 [**target_create_gcp**](V2Api.md#target_create_gcp) | **POST** /target-create-gcp | 
 [**target_create_gemini**](V2Api.md#target_create_gemini) | **POST** /target-create-gemini | 
 [**target_create_github**](V2Api.md#target_create_github) | **POST** /target-create-github | 
@@ -478,11 +526,15 @@ Method | HTTP request | Description
 [**target_create_global_sign**](V2Api.md#target_create_global_sign) | **POST** /target-create-globalsign | 
 [**target_create_global_sign_atlas**](V2Api.md#target_create_global_sign_atlas) | **POST** /target-create-globalsign-atlas | 
 [**target_create_godaddy**](V2Api.md#target_create_godaddy) | **POST** /target-create-godaddy | 
+[**target_create_google_trust**](V2Api.md#target_create_google_trust) | **POST** /target-create-google-trust | 
+[**target_create_grok**](V2Api.md#target_create_grok) | **POST** /target-create-grok | 
 [**target_create_hashi_vault**](V2Api.md#target_create_hashi_vault) | **POST** /target-create-hashi-vault | 
 [**target_create_k8s**](V2Api.md#target_create_k8s) | **POST** /target-create-k8s | 
+[**target_create_keycloak**](V2Api.md#target_create_keycloak) | **POST** /target-create-keycloak | 
 [**target_create_ldap**](V2Api.md#target_create_ldap) | **POST** /target-create-ldap | 
 [**target_create_lets_encrypt**](V2Api.md#target_create_lets_encrypt) | **POST** /target-create-lets-encrypt | 
 [**target_create_linked**](V2Api.md#target_create_linked) | **POST** /target-create-linked | 
+[**target_create_okta**](V2Api.md#target_create_okta) | **POST** /target-create-okta | 
 [**target_create_open_ai**](V2Api.md#target_create_open_ai) | **POST** /target-create-openai | 
 [**target_create_ping**](V2Api.md#target_create_ping) | **POST** /target-create-ping | 
 [**target_create_rabbit_mq**](V2Api.md#target_create_rabbit_mq) | **POST** /target-create-rabbitmq | 
@@ -497,12 +549,22 @@ Method | HTTP request | Description
 [**target_get**](V2Api.md#target_get) | **POST** /target-get | 
 [**target_get_details**](V2Api.md#target_get_details) | **POST** /target-get-details | 
 [**target_list**](V2Api.md#target_list) | **POST** /target-list | 
+[**target_update_aerospike**](V2Api.md#target_update_aerospike) | **POST** /target-update-aerospike | 
+[**target_update_ali_cloud**](V2Api.md#target_update_ali_cloud) | **POST** /target-update-alicloud | 
+[**target_update_anthropic**](V2Api.md#target_update_anthropic) | **POST** /target-update-anthropic | 
 [**target_update_artifactory**](V2Api.md#target_update_artifactory) | **POST** /target-update-artifactory | 
+[**target_update_atlassian**](V2Api.md#target_update_atlassian) | **POST** /target-update-atlassian | 
 [**target_update_aws**](V2Api.md#target_update_aws) | **POST** /target-update-aws | 
 [**target_update_azure**](V2Api.md#target_update_azure) | **POST** /target-update-azure | 
+[**target_update_bedrock**](V2Api.md#target_update_bedrock) | **POST** /target-update-bedrock | 
+[**target_update_cloudflare**](V2Api.md#target_update_cloudflare) | **POST** /target-update-cloudflare | 
+[**target_update_custom_dns**](V2Api.md#target_update_custom_dns) | **POST** /target-update-custom-dns | 
+[**target_update_custom_llm**](V2Api.md#target_update_custom_llm) | **POST** /target-update-custom-llm | 
 [**target_update_db**](V2Api.md#target_update_db) | **POST** /target-update-db | 
+[**target_update_digi_cert**](V2Api.md#target_update_digi_cert) | **POST** /target-update-digicert | 
 [**target_update_dockerhub**](V2Api.md#target_update_dockerhub) | **POST** /target-update-dockerhub | 
 [**target_update_eks**](V2Api.md#target_update_eks) | **POST** /target-update-eks | 
+[**target_update_f5_big_ip**](V2Api.md#target_update_f5_big_ip) | **POST** /target-update-f5-big-ip | 
 [**target_update_gcp**](V2Api.md#target_update_gcp) | **POST** /target-update-gcp | 
 [**target_update_gemini**](V2Api.md#target_update_gemini) | **POST** /target-update-gemini | 
 [**target_update_github**](V2Api.md#target_update_github) | **POST** /target-update-github | 
@@ -511,11 +573,15 @@ Method | HTTP request | Description
 [**target_update_global_sign**](V2Api.md#target_update_global_sign) | **POST** /target-update-globalsign | 
 [**target_update_global_sign_atlas**](V2Api.md#target_update_global_sign_atlas) | **POST** /target-update-globalsign-atlas | 
 [**target_update_godaddy**](V2Api.md#target_update_godaddy) | **POST** /target-update-godaddy | 
+[**target_update_google_trust**](V2Api.md#target_update_google_trust) | **POST** /target-update-google-trust | 
+[**target_update_grok**](V2Api.md#target_update_grok) | **POST** /target-update-grok | 
 [**target_update_hashi_vault**](V2Api.md#target_update_hashi_vault) | **POST** /target-update-hashi-vault | 
 [**target_update_k8s**](V2Api.md#target_update_k8s) | **POST** /target-update-k8s | 
+[**target_update_keycloak**](V2Api.md#target_update_keycloak) | **POST** /target-update-keycloak | 
 [**target_update_ldap**](V2Api.md#target_update_ldap) | **POST** /target-update-ldap | 
 [**target_update_lets_encrypt**](V2Api.md#target_update_lets_encrypt) | **POST** /target-update-lets-encrypt | 
 [**target_update_linked**](V2Api.md#target_update_linked) | **POST** /target-update-linked | 
+[**target_update_okta**](V2Api.md#target_update_okta) | **POST** /target-update-okta | 
 [**target_update_open_ai**](V2Api.md#target_update_open_ai) | **POST** /target-update-openai | 
 [**target_update_ping**](V2Api.md#target_update_ping) | **POST** /target-update-ping | 
 [**target_update_rabbit_mq**](V2Api.md#target_update_rabbit_mq) | **POST** /target-update-rabbitmq | 
@@ -532,6 +598,8 @@ Method | HTTP request | Description
 [**uid_list_children**](V2Api.md#uid_list_children) | **POST** /uid-list-children | 
 [**uid_revoke_token**](V2Api.md#uid_revoke_token) | **POST** /uid-revoke-token | 
 [**uid_rotate_token**](V2Api.md#uid_rotate_token) | **POST** /uid-rotate-token | 
+[**unlock_item**](V2Api.md#unlock_item) | **POST** /unlock-item | 
+[**unlock_target**](V2Api.md#unlock_target) | **POST** /unlock-target | 
 [**unwrap_token**](V2Api.md#unwrap_token) | **POST** /unwrap-token | 
 [**update_account_settings**](V2Api.md#update_account_settings) | **POST** /update-account-settings | 
 [**update_artifactory_target**](V2Api.md#update_artifactory_target) | **POST** /update-artifactory-target | 
@@ -558,6 +626,7 @@ Method | HTTP request | Description
 [**update_dockerhub_target**](V2Api.md#update_dockerhub_target) | **POST** /update-dockerhub-target | 
 [**update_eks_target**](V2Api.md#update_eks_target) | **POST** /update-eks-target | 
 [**update_event_forwarder**](V2Api.md#update_event_forwarder) | **POST** /update-event-forwarder | 
+[**update_f5_big_ip_target**](V2Api.md#update_f5_big_ip_target) | **POST** /update-f5-big-ip-target | 
 [**update_gcp_target**](V2Api.md#update_gcp_target) | **POST** /update-gcp-target | 
 [**update_github_target**](V2Api.md#update_github_target) | **POST** /update-github-target | 
 [**update_gitlab_target**](V2Api.md#update_gitlab_target) | **POST** /update-gitlab-target | 
@@ -571,6 +640,9 @@ Method | HTTP request | Description
 [**update_ldap_target**](V2Api.md#update_ldap_target) | **POST** /update-ldap-target | 
 [**update_ldap_target_details**](V2Api.md#update_ldap_target_details) | **POST** /update-ldap-target-details | 
 [**update_linked_target**](V2Api.md#update_linked_target) | **POST** /update-linked-target | 
+[**update_mcp_secret_bearer_token**](V2Api.md#update_mcp_secret_bearer_token) | **POST** /update-mcp-secret-bearer-token | 
+[**update_mcp_secret_o_auth_auth_code**](V2Api.md#update_mcp_secret_o_auth_auth_code) | **POST** /update-mcp-secret-oauth-authorization-code | 
+[**update_mcp_secret_o_auth_client_creds**](V2Api.md#update_mcp_secret_o_auth_client_creds) | **POST** /update-mcp-secret-oauth-client-credentials | 
 [**update_native_k8_s_target**](V2Api.md#update_native_k8_s_target) | **POST** /update-k8s-target | 
 [**update_oidc_app**](V2Api.md#update_oidc_app) | **POST** /update-oidc-app | 
 [**update_ping_target**](V2Api.md#update_ping_target) | **POST** /update-ping-target | 
@@ -697,7 +769,7 @@ No authorization required
 
 ## account_custom_field_list
 
-> serde_json::Value account_custom_field_list(account_custom_field_list)
+> Vec<models::AccountCustomField> account_custom_field_list(account_custom_field_list)
 List all account custom fields.
 
 Returns a list of all custom fields configured for the account, optionally filtered by object and object type.
@@ -711,7 +783,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**serde_json::Value**](serde_json::Value.md)
+[**Vec<models::AccountCustomField>**](AccountCustomField.md)
 
 ### Authorization
 
@@ -852,6 +924,34 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::AuthOutput**](AuthOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## auth_method_create_ali_cloud
+
+> models::AuthMethodCreateOutput auth_method_create_ali_cloud(auth_method_create_ali_cloud)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**auth_method_create_ali_cloud** | [**AuthMethodCreateAliCloud**](AuthMethodCreateAliCloud.md) |  | [required] |
+
+### Return type
+
+[**models::AuthMethodCreateOutput**](authMethodCreateOutput.md)
 
 ### Authorization
 
@@ -1341,6 +1441,34 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## auth_method_update_ali_cloud
+
+> models::AuthMethodUpdateOutput auth_method_update_ali_cloud(auth_method_update_ali_cloud)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**auth_method_update_ali_cloud** | [**AuthMethodUpdateAliCloud**](AuthMethodUpdateAliCloud.md) |  | [required] |
+
+### Return type
+
+[**models::AuthMethodUpdateOutput**](authMethodUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## auth_method_update_api_key
 
 > models::AuthMethodUpdateOutput auth_method_update_api_key(auth_method_update_api_key)
@@ -1804,6 +1932,34 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**serde_json::Value**](serde_json::Value.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## client_event
+
+> models::ClientEventOutput client_event(client_event)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**client_event** | [**ClientEvent**](ClientEvent.md) |  | [required] |
+
+### Return type
+
+[**models::ClientEventOutput**](clientEventOutput.md)
 
 ### Authorization
 
@@ -2601,6 +2757,34 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## create_f5_big_ip_target
+
+> models::CreateF5BigIpTargetOutput create_f5_big_ip_target(create_f5_big_ip_target)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_f5_big_ip_target** | [**CreateF5BigIpTarget**](CreateF5BigIpTarget.md) |  | [required] |
+
+### Return type
+
+[**models::CreateF5BigIpTargetOutput**](createF5BigIpTargetOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## create_gcp_target
 
 > models::CreateGcpTargetOutput create_gcp_target(create_gcp_target)
@@ -2896,6 +3080,90 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::CreateLinkedTargetOutput**](createLinkedTargetOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## create_mcp_secret_bearer_token
+
+> models::CreateSecretOutput create_mcp_secret_bearer_token(create_mcp_secret_bearer_token)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_mcp_secret_bearer_token** | [**CreateMcpSecretBearerToken**](CreateMcpSecretBearerToken.md) |  | [required] |
+
+### Return type
+
+[**models::CreateSecretOutput**](CreateSecretOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## create_mcp_secret_o_auth_auth_code
+
+> models::CreateSecretOutput create_mcp_secret_o_auth_auth_code(create_mcp_secret_o_auth_auth_code)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_mcp_secret_o_auth_auth_code** | [**CreateMcpSecretOAuthAuthCode**](CreateMcpSecretOAuthAuthCode.md) |  | [required] |
+
+### Return type
+
+[**models::CreateSecretOutput**](CreateSecretOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## create_mcp_secret_o_auth_client_creds
+
+> models::CreateSecretOutput create_mcp_secret_o_auth_client_creds(create_mcp_secret_o_auth_client_creds)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_mcp_secret_o_auth_client_creds** | [**CreateMcpSecretOAuthClientCreds**](CreateMcpSecretOAuthClientCreds.md) |  | [required] |
+
+### Return type
+
+[**models::CreateSecretOutput**](CreateSecretOutput.md)
 
 ### Authorization
 
@@ -4225,6 +4493,62 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## dynamic_secret_create_aerospike
+
+> models::DynamicSecretCreateOutput dynamic_secret_create_aerospike(dynamic_secret_create_aerospike)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**dynamic_secret_create_aerospike** | [**DynamicSecretCreateAerospike**](DynamicSecretCreateAerospike.md) |  | [required] |
+
+### Return type
+
+[**models::DynamicSecretCreateOutput**](dynamicSecretCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## dynamic_secret_create_ali_cloud
+
+> models::DynamicSecretCreateOutput dynamic_secret_create_ali_cloud(dynamic_secret_create_ali_cloud)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**dynamic_secret_create_ali_cloud** | [**DynamicSecretCreateAliCloud**](DynamicSecretCreateAliCloud.md) |  | [required] |
+
+### Return type
+
+[**models::DynamicSecretCreateOutput**](dynamicSecretCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## dynamic_secret_create_artifactory
 
 > models::DynamicSecretCreateOutput dynamic_secret_create_artifactory(dynamic_secret_create_artifactory)
@@ -5192,6 +5516,62 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
  (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## dynamic_secret_update_aerospike
+
+> models::DynamicSecretUpdateOutput dynamic_secret_update_aerospike(dynamic_secret_update_aerospike)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**dynamic_secret_update_aerospike** | [**DynamicSecretUpdateAerospike**](DynamicSecretUpdateAerospike.md) |  | [required] |
+
+### Return type
+
+[**models::DynamicSecretUpdateOutput**](dynamicSecretUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## dynamic_secret_update_ali_cloud
+
+> models::DynamicSecretUpdateOutput dynamic_secret_update_ali_cloud(dynamic_secret_update_ali_cloud)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**dynamic_secret_update_ali_cloud** | [**DynamicSecretUpdateAliCloud**](DynamicSecretUpdateAliCloud.md) |  | [required] |
+
+### Return type
+
+[**models::DynamicSecretUpdateOutput**](dynamicSecretUpdateOutput.md)
 
 ### Authorization
 
@@ -6689,6 +7069,34 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## folder_delete_sync
+
+> models::FolderDeleteSyncOutput folder_delete_sync(folder_delete_sync)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**folder_delete_sync** | [**FolderDeleteSync**](FolderDeleteSync.md) |  | [required] |
+
+### Return type
+
+[**models::FolderDeleteSyncOutput**](folderDeleteSyncOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## folder_get
 
 > models::FolderGetOutput folder_get(folder_get)
@@ -6704,6 +7112,62 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::FolderGetOutput**](folderGetOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## folder_sync
+
+> models::FolderSyncOutput folder_sync(folder_sync)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**folder_sync** | [**FolderSync**](FolderSync.md) |  | [required] |
+
+### Return type
+
+[**models::FolderSyncOutput**](folderSyncOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## folder_sync_all
+
+> models::FolderSyncAllOutput folder_sync_all(folder_sync_all)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**folder_sync_all** | [**FolderSyncAll**](FolderSyncAll.md) |  | [required] |
+
+### Return type
+
+[**models::FolderSyncAllOutput**](folderSyncAllOutput.md)
 
 ### Authorization
 
@@ -9741,6 +10205,34 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## generate_intermediate_ca
+
+> models::GenerateIntermediateCaOutput generate_intermediate_ca(generate_intermediate_ca)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**generate_intermediate_ca** | [**GenerateIntermediateCa**](GenerateIntermediateCa.md) |  | [required] |
+
+### Return type
+
+[**models::GenerateIntermediateCaOutput**](GenerateIntermediateCAOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## get_account_logo
 
 > std::collections::HashMap<String, String> get_account_logo()
@@ -10145,6 +10637,34 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::GetRsaPublicOutput**](getRSAPublicOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_scim_status
+
+> models::ScimStatus get_scim_status(get_scim_status)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**get_scim_status** | [**GetScimStatus**](GetScimStatus.md) |  | [required] |
+
+### Return type
+
+[**models::ScimStatus**](ScimStatus.md)
 
 ### Authorization
 
@@ -10718,6 +11238,34 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## kmip_client_update
+
+> models::KmipClientUpdateOutput kmip_client_update(kmip_client_update)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**kmip_client_update** | Option<[**KmipClientUpdate**](KmipClientUpdate.md)> |  |  |
+
+### Return type
+
+[**models::KmipClientUpdateOutput**](kmipClientUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## kmip_create_client
 
 > models::KmipCreateClientOutput kmip_create_client(kmip_create_client)
@@ -10858,6 +11406,62 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## kmip_get_ca_bundle
+
+> models::KmipGetCaBundleOutput kmip_get_ca_bundle(kmip_get_ca_bundle)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**kmip_get_ca_bundle** | Option<[**KmipGetCaBundle**](KmipGetCaBundle.md)> |  |  |
+
+### Return type
+
+[**models::KmipGetCaBundleOutput**](kmipGetCABundleOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## kmip_list_cas
+
+> models::KmipListCasOutput kmip_list_cas(kmip_list_cas)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**kmip_list_cas** | Option<[**KmipListCas**](KmipListCas.md)> |  |  |
+
+### Return type
+
+[**models::KmipListCasOutput**](kmipListCAsOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## kmip_list_clients
 
 > models::KmipClientListResponse kmip_list_clients(kmip_list_clients)
@@ -10970,6 +11574,34 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## kmip_rotate_ca
+
+> models::KmipRotateCaOutput kmip_rotate_ca(kmip_rotate_ca)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**kmip_rotate_ca** | Option<[**KmipRotateCa**](KmipRotateCa.md)> |  |  |
+
+### Return type
+
+[**models::KmipRotateCaOutput**](kmipRotateCAOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## kmip_server_setup
 
 > models::KmipEnvironmentCreateResponse kmip_server_setup(kmip_server_setup)
@@ -10998,6 +11630,34 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## kmip_server_update
+
+> models::KmipServerUpdateOutput kmip_server_update(kmip_server_update)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**kmip_server_update** | Option<[**KmipServerUpdate**](KmipServerUpdate.md)> |  |  |
+
+### Return type
+
+[**models::KmipServerUpdateOutput**](kmipServerUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## kmip_set_server_state
 
 > models::KmipSetServerStateOutput kmip_set_server_state(kmip_set_server_state)
@@ -11013,6 +11673,34 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::KmipSetServerStateOutput**](kmipSetServerStateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## kmip_sunset_ca
+
+> models::KmipSunsetCaOutput kmip_sunset_ca(kmip_sunset_ca)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**kmip_sunset_ca** | Option<[**KmipSunsetCa**](KmipSunsetCa.md)> |  |  |
+
+### Return type
+
+[**models::KmipSunsetCaOutput**](kmipSunsetCAOutput.md)
 
 ### Authorization
 
@@ -11278,7 +11966,9 @@ No authorization required
 ## list_sra_sessions
 
 > models::ListSraSessionsOutput list_sra_sessions(list_sra_sessions)
+Lists SRA sessions.
 
+Results are returned newest first, ordered by start time, then by session ID. Responses contain up to 1000 sessions.  Pagination: Pass the response's `next_page` value as the `pagination-token` in subsequent requests to fetch the next page. Pagination is complete when `next_page` is empty. Sending an empty `pagination-token` retrieves the first page. Filters must remain identical across paginated requests to maintain cursor validity.
 
 ### Parameters
 
@@ -11318,6 +12008,62 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::ListTargetsOutput**](ListTargetsOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## lock_item
+
+> serde_json::Value lock_item(lock_item)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**lock_item** | [**LockItem**](LockItem.md) |  | [required] |
+
+### Return type
+
+[**serde_json::Value**](serde_json::Value.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## lock_target
+
+> serde_json::Value lock_target(lock_target)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**lock_target** | [**LockTarget**](LockTarget.md) |  | [required] |
+
+### Return type
+
+[**serde_json::Value**](serde_json::Value.md)
 
 ### Authorization
 
@@ -11860,6 +12606,62 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## rotated_secret_create_aerospike
+
+> models::RotatedSecretCreateOutput rotated_secret_create_aerospike(rotated_secret_create_aerospike)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**rotated_secret_create_aerospike** | [**RotatedSecretCreateAerospike**](RotatedSecretCreateAerospike.md) |  | [required] |
+
+### Return type
+
+[**models::RotatedSecretCreateOutput**](rotatedSecretCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## rotated_secret_create_ali_cloud
+
+> models::RotatedSecretCreateOutput rotated_secret_create_ali_cloud(rotated_secret_create_ali_cloud)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**rotated_secret_create_ali_cloud** | [**RotatedSecretCreateAliCloud**](RotatedSecretCreateAliCloud.md) |  | [required] |
+
+### Return type
+
+[**models::RotatedSecretCreateOutput**](rotatedSecretCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## rotated_secret_create_aws
 
 > models::RotatedSecretCreateOutput rotated_secret_create_aws(rotated_secret_create_aws)
@@ -12000,6 +12802,34 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## rotated_secret_create_f5_big_ip
+
+> models::RotatedSecretCreateOutput rotated_secret_create_f5_big_ip(rotated_secret_create_f5_big_ip)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**rotated_secret_create_f5_big_ip** | [**RotatedSecretCreateF5BigIp**](RotatedSecretCreateF5BigIp.md) |  | [required] |
+
+### Return type
+
+[**models::RotatedSecretCreateOutput**](rotatedSecretCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## rotated_secret_create_gcp
 
 > models::RotatedSecretCreateOutput rotated_secret_create_gcp(rotated_secret_create_gcp)
@@ -12039,6 +12869,34 @@ No authorization required
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **rotated_secret_create_hanadb** | [**RotatedSecretCreateHanadb**](RotatedSecretCreateHanadb.md) |  | [required] |
+
+### Return type
+
+[**models::RotatedSecretCreateOutput**](rotatedSecretCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## rotated_secret_create_hashi_vault
+
+> models::RotatedSecretCreateOutput rotated_secret_create_hashi_vault(rotated_secret_create_hashi_vault)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**rotated_secret_create_hashi_vault** | [**RotatedSecretCreateHashiVault**](RotatedSecretCreateHashiVault.md) |  | [required] |
 
 ### Return type
 
@@ -12151,6 +13009,34 @@ No authorization required
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **rotated_secret_create_mysql** | [**RotatedSecretCreateMysql**](RotatedSecretCreateMysql.md) |  | [required] |
+
+### Return type
+
+[**models::RotatedSecretCreateOutput**](rotatedSecretCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## rotated_secret_create_okta
+
+> models::RotatedSecretCreateOutput rotated_secret_create_okta(rotated_secret_create_okta)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**rotated_secret_create_okta** | [**RotatedSecretCreateOkta**](RotatedSecretCreateOkta.md) |  | [required] |
 
 ### Return type
 
@@ -12532,6 +13418,118 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## rotated_secret_provision_create
+
+> models::RotatedSecretProvisionAssocOutput rotated_secret_provision_create(rotated_secret_provision_create)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**rotated_secret_provision_create** | [**RotatedSecretProvisionCreate**](RotatedSecretProvisionCreate.md) |  | [required] |
+
+### Return type
+
+[**models::RotatedSecretProvisionAssocOutput**](rotatedSecretProvisionAssocOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## rotated_secret_provision_delete
+
+> models::RotatedSecretProvisionAssocOutput rotated_secret_provision_delete(rotated_secret_provision_delete)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**rotated_secret_provision_delete** | [**RotatedSecretProvisionDelete**](RotatedSecretProvisionDelete.md) |  | [required] |
+
+### Return type
+
+[**models::RotatedSecretProvisionAssocOutput**](rotatedSecretProvisionAssocOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## rotated_secret_provision_push
+
+> models::ProvisionSshRotatedSecretOutput rotated_secret_provision_push(rotated_secret_provision_push)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**rotated_secret_provision_push** | [**RotatedSecretProvisionPush**](RotatedSecretProvisionPush.md) |  | [required] |
+
+### Return type
+
+[**models::ProvisionSshRotatedSecretOutput**](ProvisionSSHRotatedSecretOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## rotated_secret_provision_update
+
+> models::RotatedSecretProvisionAssocOutput rotated_secret_provision_update(rotated_secret_provision_update)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**rotated_secret_provision_update** | [**RotatedSecretProvisionUpdate**](RotatedSecretProvisionUpdate.md) |  | [required] |
+
+### Return type
+
+[**models::RotatedSecretProvisionAssocOutput**](rotatedSecretProvisionAssocOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## rotated_secret_sync
 
 > serde_json::Value rotated_secret_sync(rotated_secret_sync)
@@ -12547,6 +13545,62 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**serde_json::Value**](serde_json::Value.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## rotated_secret_update_aerospike
+
+> models::RotatedSecretUpdateOutput rotated_secret_update_aerospike(rotated_secret_update_aerospike)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**rotated_secret_update_aerospike** | [**RotatedSecretUpdateAerospike**](RotatedSecretUpdateAerospike.md) |  | [required] |
+
+### Return type
+
+[**models::RotatedSecretUpdateOutput**](rotatedSecretUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## rotated_secret_update_ali_cloud
+
+> models::RotatedSecretUpdateOutput rotated_secret_update_ali_cloud(rotated_secret_update_ali_cloud)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**rotated_secret_update_ali_cloud** | [**RotatedSecretUpdateAliCloud**](RotatedSecretUpdateAliCloud.md) |  | [required] |
+
+### Return type
+
+[**models::RotatedSecretUpdateOutput**](rotatedSecretUpdateOutput.md)
 
 ### Authorization
 
@@ -12756,6 +13810,34 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## rotated_secret_update_hashi_vault
+
+> models::RotatedSecretUpdateOutput rotated_secret_update_hashi_vault(rotated_secret_update_hashi_vault)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**rotated_secret_update_hashi_vault** | [**RotatedSecretUpdateHashiVault**](RotatedSecretUpdateHashiVault.md) |  | [required] |
+
+### Return type
+
+[**models::RotatedSecretUpdateOutput**](rotatedSecretUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## rotated_secret_update_ldap
 
 > models::RotatedSecretUpdateOutput rotated_secret_update_ldap(rotated_secret_update_ldap)
@@ -12851,6 +13933,34 @@ No authorization required
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **rotated_secret_update_mysql** | [**RotatedSecretUpdateMysql**](RotatedSecretUpdateMysql.md) |  | [required] |
+
+### Return type
+
+[**models::RotatedSecretUpdateOutput**](rotatedSecretUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## rotated_secret_update_okta
+
+> models::RotatedSecretUpdateOutput rotated_secret_update_okta(rotated_secret_update_okta)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**rotated_secret_update_okta** | [**RotatedSecretUpdateOkta**](RotatedSecretUpdateOkta.md) |  | [required] |
 
 ### Return type
 
@@ -13107,6 +14217,34 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::RotatedSecretUpdateOutput**](rotatedSecretUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## runtime_authority
+
+> Vec<i32> runtime_authority(runtime_authority_command)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**runtime_authority_command** | [**RuntimeAuthorityCommand**](RuntimeAuthorityCommand.md) |  | [required] |
+
+### Return type
+
+**Vec<i32>**
 
 ### Authorization
 
@@ -13484,6 +14622,90 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## target_create_aerospike
+
+> models::TargetCreateOutput target_create_aerospike(target_create_aerospike)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_create_aerospike** | [**TargetCreateAerospike**](TargetCreateAerospike.md) |  | [required] |
+
+### Return type
+
+[**models::TargetCreateOutput**](targetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_create_ali_cloud
+
+> models::TargetCreateOutput target_create_ali_cloud(target_create_ali_cloud)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_create_ali_cloud** | [**TargetCreateAliCloud**](TargetCreateAliCloud.md) |  | [required] |
+
+### Return type
+
+[**models::TargetCreateOutput**](targetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_create_anthropic
+
+> models::TargetCreateOutput target_create_anthropic(target_create_anthropic)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_create_anthropic** | [**TargetCreateAnthropic**](TargetCreateAnthropic.md) |  | [required] |
+
+### Return type
+
+[**models::TargetCreateOutput**](targetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## target_create_artifactory
 
 > models::TargetCreateOutput target_create_artifactory(target_create_artifactory)
@@ -13495,6 +14717,34 @@ No authorization required
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **target_create_artifactory** | [**TargetCreateArtifactory**](TargetCreateArtifactory.md) |  | [required] |
+
+### Return type
+
+[**models::TargetCreateOutput**](targetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_create_atlassian
+
+> models::TargetCreateOutput target_create_atlassian(target_create_atlassian)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_create_atlassian** | [**TargetCreateAtlassian**](TargetCreateAtlassian.md) |  | [required] |
 
 ### Return type
 
@@ -13568,6 +14818,118 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## target_create_bedrock
+
+> models::TargetCreateOutput target_create_bedrock(target_create_bedrock)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_create_bedrock** | [**TargetCreateBedrock**](TargetCreateBedrock.md) |  | [required] |
+
+### Return type
+
+[**models::TargetCreateOutput**](targetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_create_cloudflare
+
+> models::TargetCreateOutput target_create_cloudflare(target_create_cloudflare)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_create_cloudflare** | [**TargetCreateCloudflare**](TargetCreateCloudflare.md) |  | [required] |
+
+### Return type
+
+[**models::TargetCreateOutput**](targetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_create_custom_dns
+
+> models::TargetCreateOutput target_create_custom_dns(target_create_custom_dns)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_create_custom_dns** | [**TargetCreateCustomDns**](TargetCreateCustomDns.md) |  | [required] |
+
+### Return type
+
+[**models::TargetCreateOutput**](targetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_create_custom_llm
+
+> models::TargetCreateOutput target_create_custom_llm(target_create_custom_llm)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_create_custom_llm** | [**TargetCreateCustomLlm**](TargetCreateCustomLlm.md) |  | [required] |
+
+### Return type
+
+[**models::TargetCreateOutput**](targetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## target_create_db
 
 > models::TargetCreateOutput target_create_db(target_create_db)
@@ -13579,6 +14941,34 @@ No authorization required
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **target_create_db** | [**TargetCreateDb**](TargetCreateDb.md) |  | [required] |
+
+### Return type
+
+[**models::TargetCreateOutput**](targetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_create_digi_cert
+
+> models::TargetCreateOutput target_create_digi_cert(target_create_digi_cert)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_create_digi_cert** | [**TargetCreateDigiCert**](TargetCreateDigiCert.md) |  | [required] |
 
 ### Return type
 
@@ -13635,6 +15025,34 @@ No authorization required
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **target_create_eks** | [**TargetCreateEks**](TargetCreateEks.md) |  | [required] |
+
+### Return type
+
+[**models::TargetCreateOutput**](targetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_create_f5_big_ip
+
+> models::TargetCreateOutput target_create_f5_big_ip(target_create_f5_big_ip)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_create_f5_big_ip** | [**TargetCreateF5BigIp**](TargetCreateF5BigIp.md) |  | [required] |
 
 ### Return type
 
@@ -13876,6 +15294,62 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## target_create_google_trust
+
+> models::TargetCreateOutput target_create_google_trust(target_create_google_trust)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_create_google_trust** | [**TargetCreateGoogleTrust**](TargetCreateGoogleTrust.md) |  | [required] |
+
+### Return type
+
+[**models::TargetCreateOutput**](targetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_create_grok
+
+> models::TargetCreateOutput target_create_grok(target_create_grok)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_create_grok** | [**TargetCreateGrok**](TargetCreateGrok.md) |  | [required] |
+
+### Return type
+
+[**models::TargetCreateOutput**](targetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## target_create_hashi_vault
 
 > models::TargetCreateOutput target_create_hashi_vault(target_create_hashi_vault)
@@ -13915,6 +15389,34 @@ No authorization required
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **target_create_k8s** | [**TargetCreateK8s**](TargetCreateK8s.md) |  | [required] |
+
+### Return type
+
+[**models::TargetCreateOutput**](targetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_create_keycloak
+
+> models::TargetCreateOutput target_create_keycloak(target_create_keycloak)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_create_keycloak** | [**TargetCreateKeycloak**](TargetCreateKeycloak.md) |  | [required] |
 
 ### Return type
 
@@ -13999,6 +15501,34 @@ No authorization required
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **target_create_linked** | [**TargetCreateLinked**](TargetCreateLinked.md) |  | [required] |
+
+### Return type
+
+[**models::TargetCreateOutput**](targetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_create_okta
+
+> models::TargetCreateOutput target_create_okta(target_create_okta)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_create_okta** | [**TargetCreateOkta**](TargetCreateOkta.md) |  | [required] |
 
 ### Return type
 
@@ -14408,6 +15938,90 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## target_update_aerospike
+
+> models::TargetUpdateOutput target_update_aerospike(target_update_aerospike)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_update_aerospike** | [**TargetUpdateAerospike**](TargetUpdateAerospike.md) |  | [required] |
+
+### Return type
+
+[**models::TargetUpdateOutput**](targetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_update_ali_cloud
+
+> models::TargetUpdateOutput target_update_ali_cloud(target_update_ali_cloud)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_update_ali_cloud** | [**TargetUpdateAliCloud**](TargetUpdateAliCloud.md) |  | [required] |
+
+### Return type
+
+[**models::TargetUpdateOutput**](targetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_update_anthropic
+
+> models::TargetUpdateOutput target_update_anthropic(target_update_anthropic)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_update_anthropic** | [**TargetUpdateAnthropic**](TargetUpdateAnthropic.md) |  | [required] |
+
+### Return type
+
+[**models::TargetUpdateOutput**](targetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## target_update_artifactory
 
 > models::TargetUpdateOutput target_update_artifactory(target_update_artifactory)
@@ -14419,6 +16033,34 @@ No authorization required
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **target_update_artifactory** | [**TargetUpdateArtifactory**](TargetUpdateArtifactory.md) |  | [required] |
+
+### Return type
+
+[**models::TargetUpdateOutput**](targetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_update_atlassian
+
+> models::TargetUpdateOutput target_update_atlassian(target_update_atlassian)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_update_atlassian** | [**TargetUpdateAtlassian**](TargetUpdateAtlassian.md) |  | [required] |
 
 ### Return type
 
@@ -14492,6 +16134,118 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## target_update_bedrock
+
+> models::TargetUpdateOutput target_update_bedrock(target_update_bedrock)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_update_bedrock** | [**TargetUpdateBedrock**](TargetUpdateBedrock.md) |  | [required] |
+
+### Return type
+
+[**models::TargetUpdateOutput**](targetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_update_cloudflare
+
+> models::TargetUpdateOutput target_update_cloudflare(target_update_cloudflare)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_update_cloudflare** | [**TargetUpdateCloudflare**](TargetUpdateCloudflare.md) |  | [required] |
+
+### Return type
+
+[**models::TargetUpdateOutput**](targetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_update_custom_dns
+
+> models::TargetUpdateOutput target_update_custom_dns(target_update_custom_dns)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_update_custom_dns** | [**TargetUpdateCustomDns**](TargetUpdateCustomDns.md) |  | [required] |
+
+### Return type
+
+[**models::TargetUpdateOutput**](targetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_update_custom_llm
+
+> models::TargetUpdateOutput target_update_custom_llm(target_update_custom_llm)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_update_custom_llm** | [**TargetUpdateCustomLlm**](TargetUpdateCustomLlm.md) |  | [required] |
+
+### Return type
+
+[**models::TargetUpdateOutput**](targetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## target_update_db
 
 > models::TargetUpdateOutput target_update_db(target_update_db)
@@ -14503,6 +16257,34 @@ No authorization required
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **target_update_db** | [**TargetUpdateDb**](TargetUpdateDb.md) |  | [required] |
+
+### Return type
+
+[**models::TargetUpdateOutput**](targetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_update_digi_cert
+
+> models::TargetUpdateOutput target_update_digi_cert(target_update_digi_cert)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_update_digi_cert** | [**TargetUpdateDigiCert**](TargetUpdateDigiCert.md) |  | [required] |
 
 ### Return type
 
@@ -14559,6 +16341,34 @@ No authorization required
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **target_update_eks** | [**TargetUpdateEks**](TargetUpdateEks.md) |  | [required] |
+
+### Return type
+
+[**models::TargetUpdateOutput**](targetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_update_f5_big_ip
+
+> models::TargetUpdateOutput target_update_f5_big_ip(target_update_f5_big_ip)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_update_f5_big_ip** | [**TargetUpdateF5BigIp**](TargetUpdateF5BigIp.md) |  | [required] |
 
 ### Return type
 
@@ -14800,6 +16610,62 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## target_update_google_trust
+
+> models::TargetUpdateOutput target_update_google_trust(target_update_google_trust)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_update_google_trust** | [**TargetUpdateGoogleTrust**](TargetUpdateGoogleTrust.md) |  | [required] |
+
+### Return type
+
+[**models::TargetUpdateOutput**](targetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_update_grok
+
+> models::TargetUpdateOutput target_update_grok(target_update_grok)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_update_grok** | [**TargetUpdateGrok**](TargetUpdateGrok.md) |  | [required] |
+
+### Return type
+
+[**models::TargetUpdateOutput**](targetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## target_update_hashi_vault
 
 > models::TargetUpdateOutput target_update_hashi_vault(target_update_hashi_vault)
@@ -14839,6 +16705,34 @@ No authorization required
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **target_update_k8s** | [**TargetUpdateK8s**](TargetUpdateK8s.md) |  | [required] |
+
+### Return type
+
+[**models::TargetUpdateOutput**](targetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_update_keycloak
+
+> models::TargetUpdateOutput target_update_keycloak(target_update_keycloak)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_update_keycloak** | [**TargetUpdateKeycloak**](TargetUpdateKeycloak.md) |  | [required] |
 
 ### Return type
 
@@ -14923,6 +16817,34 @@ No authorization required
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **target_update_linked** | [**TargetUpdateLinked**](TargetUpdateLinked.md) |  | [required] |
+
+### Return type
+
+[**models::TargetUpdateOutput**](targetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_update_okta
+
+> models::TargetUpdateOutput target_update_okta(target_update_okta)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_update_okta** | [**TargetUpdateOkta**](TargetUpdateOkta.md) |  | [required] |
 
 ### Return type
 
@@ -15375,6 +17297,62 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::UidRotateTokenOutput**](uidRotateTokenOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## unlock_item
+
+> serde_json::Value unlock_item(unlock_item)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**unlock_item** | [**UnlockItem**](UnlockItem.md) |  | [required] |
+
+### Return type
+
+[**serde_json::Value**](serde_json::Value.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## unlock_target
+
+> serde_json::Value unlock_target(unlock_target)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**unlock_target** | [**UnlockTarget**](UnlockTarget.md) |  | [required] |
+
+### Return type
+
+[**serde_json::Value**](serde_json::Value.md)
 
 ### Authorization
 
@@ -16116,6 +18094,34 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## update_f5_big_ip_target
+
+> models::UpdateF5BigIpTargetOutput update_f5_big_ip_target(update_f5_big_ip_target)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_f5_big_ip_target** | [**UpdateF5BigIpTarget**](UpdateF5BigIpTarget.md) |  | [required] |
+
+### Return type
+
+[**models::UpdateF5BigIpTargetOutput**](updateF5BigIpTargetOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## update_gcp_target
 
 > models::UpdateGcpTargetOutput update_gcp_target(update_gcp_target)
@@ -16467,6 +18473,90 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**serde_json::Value**](serde_json::Value.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## update_mcp_secret_bearer_token
+
+> models::UpdateSecretValOutput update_mcp_secret_bearer_token(update_mcp_secret_bearer_token)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_mcp_secret_bearer_token** | [**UpdateMcpSecretBearerToken**](UpdateMcpSecretBearerToken.md) |  | [required] |
+
+### Return type
+
+[**models::UpdateSecretValOutput**](UpdateSecretValOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## update_mcp_secret_o_auth_auth_code
+
+> models::UpdateSecretValOutput update_mcp_secret_o_auth_auth_code(update_mcp_secret_o_auth_auth_code)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_mcp_secret_o_auth_auth_code** | [**UpdateMcpSecretOAuthAuthCode**](UpdateMcpSecretOAuthAuthCode.md) |  | [required] |
+
+### Return type
+
+[**models::UpdateSecretValOutput**](UpdateSecretValOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## update_mcp_secret_o_auth_client_creds
+
+> models::UpdateSecretValOutput update_mcp_secret_o_auth_client_creds(update_mcp_secret_o_auth_client_creds)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_mcp_secret_o_auth_client_creds** | [**UpdateMcpSecretOAuthClientCreds**](UpdateMcpSecretOAuthClientCreds.md) |  | [required] |
+
+### Return type
+
+[**models::UpdateSecretValOutput**](UpdateSecretValOutput.md)
 
 ### Authorization
 

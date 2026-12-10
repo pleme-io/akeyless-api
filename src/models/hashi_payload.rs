@@ -13,23 +13,35 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct HashiPayload {
+    #[serde(rename = "delete_sync_on_deletion", skip_serializing_if = "Option::is_none")]
+    pub delete_sync_on_deletion: Option<bool>,
+    #[serde(rename = "hashi_target_id", skip_serializing_if = "Option::is_none")]
+    pub hashi_target_id: Option<i64>,
     #[serde(rename = "import_as_json", skip_serializing_if = "Option::is_none")]
     pub import_as_json: Option<bool>,
+    #[serde(rename = "metadata_mode", skip_serializing_if = "Option::is_none")]
+    pub metadata_mode: Option<String>,
     #[serde(rename = "namespaces", skip_serializing_if = "Option::is_none")]
     pub namespaces: Option<Vec<String>>,
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
     #[serde(rename = "url", skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
+    #[serde(rename = "usc_name", skip_serializing_if = "Option::is_none")]
+    pub usc_name: Option<String>,
 }
 
 impl HashiPayload {
     pub fn new() -> HashiPayload {
         HashiPayload {
+            delete_sync_on_deletion: None,
+            hashi_target_id: None,
             import_as_json: None,
+            metadata_mode: None,
             namespaces: None,
             token: None,
             url: None,
+            usc_name: None,
         }
     }
 }

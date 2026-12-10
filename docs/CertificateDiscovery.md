@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **debug** | Option<**bool**> | Debug mode | [optional][default to false]
+**exclude_hosts** | Option<**String**> | A comma separated list of IP addresses, CIDR ranges, or DNS names to exclude from the scan | [optional]
 **expiration_event_in** | Option<**Vec<String>**> | How many days before the expiration of the certificate would you like to be notified. | [optional]
 **hosts** | **String** | A comma separated list of IPs, CIDR ranges, or DNS names to discovery | 
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]

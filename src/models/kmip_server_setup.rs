@@ -16,6 +16,9 @@ pub struct KmipServerSetup {
     /// Server certificate TTL in days
     #[serde(rename = "certificate-ttl", skip_serializing_if = "Option::is_none")]
     pub certificate_ttl: Option<i64>,
+    /// How many days before the expiration of the certificate would you like to be notified.
+    #[serde(rename = "expiration-event-in", skip_serializing_if = "Option::is_none")]
+    pub expiration_event_in: Option<Vec<String>>,
     /// Hostname
     #[serde(rename = "hostname")]
     pub hostname: String,
@@ -37,6 +40,7 @@ impl KmipServerSetup {
     pub fn new(hostname: String, root: String) -> KmipServerSetup {
         KmipServerSetup {
             certificate_ttl: None,
+            expiration_event_in: None,
             hostname,
             json: None,
             root,
