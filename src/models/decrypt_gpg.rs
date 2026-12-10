@@ -43,9 +43,6 @@ pub struct DecryptGpg {
     /// The universal identity token, Required only for universal_identity authentication
     #[serde(rename = "uid-token", skip_serializing_if = "Option::is_none")]
     pub uid_token: Option<String>,
-    /// key version (relevant only for classic key)
-    #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
-    pub version: Option<i32>,
 }
 
 impl DecryptGpg {
@@ -61,7 +58,6 @@ impl DecryptGpg {
             passphrase: None,
             token: None,
             uid_token: None,
-            version: None,
         }
     }
 }

@@ -13,12 +13,10 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct RotatedSecretCreateGcp {
-    /// Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.
-    #[serde(rename = "ara-enabled", skip_serializing_if = "Option::is_none")]
-    pub ara_enabled: Option<bool>,
     /// The credentials to connect with use-user-creds/use-target-creds
     #[serde(rename = "authentication-credentials", skip_serializing_if = "Option::is_none")]
     pub authentication_credentials: Option<String>,
+    /// Whether to automatically rotate every --rotation-interval days, or disable existing automatic rotation [true/false]
     #[serde(rename = "auto-rotate", skip_serializing_if = "Option::is_none")]
     pub auto_rotate: Option<String>,
     /// Protection from accidental deletion of this object [true/false]
@@ -27,12 +25,6 @@ pub struct RotatedSecretCreateGcp {
     /// Description of the object
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.
-    #[serde(rename = "enable-agentic-runtime-authority", skip_serializing_if = "Option::is_none")]
-    pub enable_agentic_runtime_authority: Option<bool>,
-    /// Turns on AI Quorum checks for this item.
-    #[serde(rename = "enable-ai-quorum", skip_serializing_if = "Option::is_none")]
-    pub enable_ai_quorum: Option<bool>,
     /// Base64-encoded service account private key text
     #[serde(rename = "gcp-key", skip_serializing_if = "Option::is_none")]
     pub gcp_key: Option<String>,
@@ -54,51 +46,36 @@ pub struct RotatedSecretCreateGcp {
     /// When to create the new version relative to the rotation date [after/before]
     #[serde(rename = "grace-rotation-timing", skip_serializing_if = "Option::is_none")]
     pub grace_rotation_timing: Option<String>,
-    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
-    #[serde(rename = "input-rule", skip_serializing_if = "Option::is_none")]
-    pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
     #[serde(rename = "item-custom-fields", skip_serializing_if = "Option::is_none")]
     pub item_custom_fields: Option<std::collections::HashMap<String, String>>,
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
+    /// The name of a key that used to encrypt the secret value (if empty, the account default protectionKey key will be used)
     #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
-    /// Lock this secret after each successful value read
-    #[serde(rename = "lock-on-read", skip_serializing_if = "Option::is_none")]
-    pub lock_on_read: Option<String>,
-    /// Lock TTL in minutes
-    #[serde(rename = "lock-ttl", skip_serializing_if = "Option::is_none")]
-    pub lock_ttl: Option<String>,
     /// Set the maximum number of versions, limited by the account settings defaults.
     #[serde(rename = "max-versions", skip_serializing_if = "Option::is_none")]
     pub max_versions: Option<String>,
     /// Rotated secret name
     #[serde(rename = "name")]
     pub name: String,
-    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
-    #[serde(rename = "output-rule", skip_serializing_if = "Option::is_none")]
-    pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
     #[serde(rename = "password-length", skip_serializing_if = "Option::is_none")]
     pub password_length: Option<String>,
-    /// Rotate this secret after it is unlocked
-    #[serde(rename = "rotate-on-unlock", skip_serializing_if = "Option::is_none")]
-    pub rotate_on_unlock: Option<String>,
     /// How many days before the rotation of the item would you like to be notified
     #[serde(rename = "rotation-event-in", skip_serializing_if = "Option::is_none")]
     pub rotation_event_in: Option<Vec<String>>,
+    /// The Hour of the rotation in UTC
     #[serde(rename = "rotation-hour", skip_serializing_if = "Option::is_none")]
     pub rotation_hour: Option<i32>,
+    /// The number of days to wait between every automatic key rotation (1-365)
     #[serde(rename = "rotation-interval", skip_serializing_if = "Option::is_none")]
     pub rotation_interval: Option<String>,
     /// The rotator type. options: [target/service-account-rotator]
     #[serde(rename = "rotator-type")]
     pub rotator_type: String,
-    /// If set, dry-run will be skipped [true/false]
-    #[serde(rename = "skip-dry-run", skip_serializing_if = "Option::is_none")]
-    pub skip_dry_run: Option<bool>,
     /// Add tags attached to this object
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
@@ -111,29 +88,15 @@ pub struct RotatedSecretCreateGcp {
     /// The universal identity token, Required only for universal_identity authentication
     #[serde(rename = "uid-token", skip_serializing_if = "Option::is_none")]
     pub uid_token: Option<String>,
-    /// Specifies whether the generated temporary password must contain at least one uppercase character from the ISO basic Latin alphabet (A to Z). [true/false]
-    #[serde(rename = "use-capital-letters", skip_serializing_if = "Option::is_none")]
-    pub use_capital_letters: Option<String>,
-    /// Specifies whether the generated temporary password must contain at least one lowercase character from the ISO basic Latin alphabet (a to z). [true/false]
-    #[serde(rename = "use-lower-letters", skip_serializing_if = "Option::is_none")]
-    pub use_lower_letters: Option<String>,
-    /// Specifies whether the generated temporary password must contain at least one numeric character (0 to 9). [true/false]
-    #[serde(rename = "use-numbers", skip_serializing_if = "Option::is_none")]
-    pub use_numbers: Option<String>,
-    #[serde(rename = "use-special-characters", skip_serializing_if = "Option::is_none")]
-    pub use_special_characters: Option<String>,
 }
 
 impl RotatedSecretCreateGcp {
     pub fn new(name: String, rotator_type: String, target_name: String) -> RotatedSecretCreateGcp {
         RotatedSecretCreateGcp {
-            ara_enabled: None,
             authentication_credentials: None,
             auto_rotate: None,
             delete_protection: None,
             description: None,
-            enable_agentic_runtime_authority: None,
-            enable_ai_quorum: None,
             gcp_key: None,
             gcp_service_account_email: None,
             gcp_service_account_key_id: None,
@@ -141,30 +104,20 @@ impl RotatedSecretCreateGcp {
             grace_rotation_hour: None,
             grace_rotation_interval: None,
             grace_rotation_timing: None,
-            input_rule: None,
             item_custom_fields: None,
             json: None,
             key: None,
-            lock_on_read: None,
-            lock_ttl: None,
             max_versions: None,
             name,
-            output_rule: None,
             password_length: None,
-            rotate_on_unlock: None,
             rotation_event_in: None,
             rotation_hour: None,
             rotation_interval: None,
             rotator_type,
-            skip_dry_run: None,
             tags: None,
             target_name,
             token: None,
             uid_token: None,
-            use_capital_letters: None,
-            use_lower_letters: None,
-            use_numbers: None,
-            use_special_characters: None,
         }
     }
 }

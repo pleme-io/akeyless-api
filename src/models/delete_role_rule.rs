@@ -22,7 +22,7 @@ pub struct DeleteRoleRule {
     /// The role name to be updated
     #[serde(rename = "role-name")]
     pub role_name: String,
-    /// item-rule, role-rule, auth-method-rule, search-rule, reports-rule, gw-reports-rule, sra-reports-rule, ara-reports-rule, sra-rule, ara-rule, usage-reports-rule, event-rule, event-forwarder-rule, reverse-rbac-rule
+    /// item-rule, role-rule, auth-method-rule, search-rule, reports-rule, gw-reports-rule or sra-reports-rule
     #[serde(rename = "rule-type", skip_serializing_if = "Option::is_none")]
     pub rule_type: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)

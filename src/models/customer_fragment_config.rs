@@ -25,15 +25,6 @@ pub struct CustomerFragmentConfig {
     pub name: Option<String>,
     #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
-    /// WrapAlg selects the HSM wrap algorithm for hsm_wrap_encrypt (e.g. rsa-oaep-sha256, aes-gcm, aes-cbc, aes-cbc-pad). RSA uses only WrapAlg; AES modes may require WrapIV and/or WrapTag.
-    #[serde(rename = "wrap_alg", skip_serializing_if = "Option::is_none")]
-    pub wrap_alg: Option<String>,
-    /// WrapIV is the base64 IV for AES modes that require it (GCM/CBC). Empty for RSA and modes without IV metadata.
-    #[serde(rename = "wrap_iv", skip_serializing_if = "Option::is_none")]
-    pub wrap_iv: Option<String>,
-    /// WrapTag is the base64 auth tag for AES-GCM only. Empty for RSA and other modes.
-    #[serde(rename = "wrap_tag", skip_serializing_if = "Option::is_none")]
-    pub wrap_tag: Option<String>,
 }
 
 impl CustomerFragmentConfig {
@@ -45,9 +36,6 @@ impl CustomerFragmentConfig {
             key_label: None,
             name: None,
             value: None,
-            wrap_alg: None,
-            wrap_iv: None,
-            wrap_tag: None,
         }
     }
 }

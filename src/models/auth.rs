@@ -19,7 +19,7 @@ pub struct Auth {
     /// Access key (relevant only for access-type=access_key)
     #[serde(rename = "access-key", skip_serializing_if = "Option::is_none")]
     pub access_key: Option<String>,
-    /// Access Type (access_key/password/saml/ldap/k8s/azure_ad/oidc/aws_iam/alicloud/universal_identity/jwt/gcp/cert/oci/kerberos)
+    /// Access Type (access_key/password/saml/ldap/k8s/azure_ad/oidc/aws_iam/universal_identity/jwt/gcp/cert/oci/kerberos)
     #[serde(rename = "access-type", skip_serializing_if = "Option::is_none")]
     pub access_type: Option<String>,
     /// Account id (relevant only for access-type=password where the email address is associated with more than one account)
@@ -31,9 +31,6 @@ pub struct Auth {
     /// Password (relevant only for access-type=password)
     #[serde(rename = "admin-password", skip_serializing_if = "Option::is_none")]
     pub admin_password: Option<String>,
-    /// Route the interactive OIDC/SAML browser login through the Gateway (gateway-url) instead of Akeyless Auth (relevant only for access-type=saml/oidc)
-    #[serde(rename = "auth-via-gateway", skip_serializing_if = "Option::is_none")]
-    pub auth_via_gateway: Option<bool>,
     /// Azure cloud environment to use. Values: AzureCloud (default), AzureUSGovernment, AzureChinaCloud.
     #[serde(rename = "azure-cloud", skip_serializing_if = "Option::is_none")]
     pub azure_cloud: Option<String>,
@@ -43,7 +40,7 @@ pub struct Auth {
     /// Certificate data encoded in base64. Used if file was not provided. (relevant only for access-type=cert)
     #[serde(rename = "cert-data", skip_serializing_if = "Option::is_none")]
     pub cert_data: Option<String>,
-    /// The cloud identity (relevant only for access-type=azure_ad,aws_iam,alicloud,gcp,oci)
+    /// The cloud identity (relevant only for access-type=azure_ad,aws_iam,gcp)
     #[serde(rename = "cloud-id", skip_serializing_if = "Option::is_none")]
     pub cloud_id: Option<String>,
     #[serde(rename = "debug", skip_serializing_if = "Option::is_none")]
@@ -121,7 +118,6 @@ impl Auth {
             account_id: None,
             admin_email: None,
             admin_password: None,
-            auth_via_gateway: None,
             azure_cloud: None,
             cert_challenge: None,
             cert_data: None,

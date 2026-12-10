@@ -15,9 +15,6 @@ use serde::{Deserialize, Serialize};
 pub struct ImporterInfo {
     #[serde(rename = "external_item_id", skip_serializing_if = "Option::is_none")]
     pub external_item_id: Option<String>,
-    /// SourceVersion is the last version imported from the source system (Vault KV v2). 0 means not tracked.
-    #[serde(rename = "source_version", skip_serializing_if = "Option::is_none")]
-    pub source_version: Option<i64>,
     #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
     pub version: Option<i64>,
 }
@@ -26,7 +23,6 @@ impl ImporterInfo {
     pub fn new() -> ImporterInfo {
         ImporterInfo {
             external_item_id: None,
-            source_version: None,
             version: None,
         }
     }

@@ -14,7 +14,6 @@ Name | Type | Description | Notes
 **passphrase** | Option<**String**> | Passphrase that was used to generate the key | [optional]
 **token** | Option<**String**> | Authentication token (see `/auth` and `/configure`) | [optional]
 **uid_token** | Option<**String**> | The universal identity token, Required only for universal_identity authentication | [optional]
-**version** | Option<**i32**> | key version (relevant only for classic key) | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

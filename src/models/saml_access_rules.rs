@@ -16,9 +16,6 @@ pub struct SamlAccessRules {
     /// Allowed redirect URIs after the authentication
     #[serde(rename = "allowed_redirect_URIs", skip_serializing_if = "Option::is_none")]
     pub allowed_redirect_uris: Option<Vec<String>>,
-    /// AuthorizedGwClusterName binds the access method to a single GW cluster. When empty (or whitespace-only), GW-driven auth is disabled.
-    #[serde(rename = "authorized_gw_cluster_name", skip_serializing_if = "Option::is_none")]
-    pub authorized_gw_cluster_name: Option<String>,
     /// The attributes that login is restricted to.
     #[serde(rename = "bound_attributes", skip_serializing_if = "Option::is_none")]
     pub bound_attributes: Option<Vec<models::SamlAttribute>>,
@@ -31,21 +28,16 @@ pub struct SamlAccessRules {
     /// A unique identifier to distinguish different users
     #[serde(rename = "unique_identifier", skip_serializing_if = "Option::is_none")]
     pub unique_identifier: Option<String>,
-    /// When true, the login AuthnRequest is signed with this access method's dedicated SP identity (Entity ID https://<sp>/saml/sp/{access_id} and ACS https://<sp>/saml/acs/{access_id}) instead of the shared global identity. Default false keeps the legacy global identity for backward compatibility.
-    #[serde(rename = "use_dedicated_saml_urls", skip_serializing_if = "Option::is_none")]
-    pub use_dedicated_saml_urls: Option<bool>,
 }
 
 impl SamlAccessRules {
     pub fn new() -> SamlAccessRules {
         SamlAccessRules {
             allowed_redirect_uris: None,
-            authorized_gw_cluster_name: None,
             bound_attributes: None,
             idp_metadata_url: None,
             idp_metadata_xml: None,
             unique_identifier: None,
-            use_dedicated_saml_urls: None,
         }
     }
 }

@@ -13,8 +13,6 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct StaticSecretDetailsInfo {
-    #[serde(rename = "file_info", skip_serializing_if = "Option::is_none")]
-    pub file_info: Option<Box<models::FileInfo>>,
     /// StaticSecretFormat defines the format of static secret (e.g. Text)
     #[serde(rename = "format", skip_serializing_if = "Option::is_none")]
     pub format: Option<String>,
@@ -36,7 +34,6 @@ pub struct StaticSecretDetailsInfo {
 impl StaticSecretDetailsInfo {
     pub fn new() -> StaticSecretDetailsInfo {
         StaticSecretDetailsInfo {
-            file_info: None,
             format: None,
             max_versions: None,
             notify_on_change_event: None,

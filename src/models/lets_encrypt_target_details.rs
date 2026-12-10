@@ -26,26 +26,11 @@ pub struct LetsEncryptTargetDetails {
     /// ACMEChallengeType defines ACME challenge type for Let's Encrypt
     #[serde(rename = "challenge_type", skip_serializing_if = "Option::is_none")]
     pub challenge_type: Option<String>,
-    /// A Duration represents the elapsed time between two instants as an int64 nanosecond count. The representation limits the largest representable duration to approximately 290 years.
-    #[serde(rename = "dns_propagation_wait", skip_serializing_if = "Option::is_none")]
-    pub dns_propagation_wait: Option<i64>,
-    /// Custom recursive DNS resolvers (ip:port) for propagation checks.
-    #[serde(rename = "dns_resolvers", skip_serializing_if = "Option::is_none")]
-    pub dns_resolvers: Option<Vec<String>>,
-    /// Skip authoritative nameserver propagation pre-check.
-    #[serde(rename = "dns_skip_precheck", skip_serializing_if = "Option::is_none")]
-    pub dns_skip_precheck: Option<bool>,
     /// Name of DNS target (transient field - not stored in DB) Used by CLI to pass DNS target name to SDK for creating target_object_assoc Retrieved from target_object_assoc when reading target Required when ChallengeType is \"dns\"
     #[serde(rename = "dns_target_name", skip_serializing_if = "Option::is_none")]
     pub dns_target_name: Option<String>,
     #[serde(rename = "dns_target_type", skip_serializing_if = "Option::is_none")]
     pub dns_target_type: Option<String>,
-    /// A Duration represents the elapsed time between two instants as an int64 nanosecond count. The representation limits the largest representable duration to approximately 290 years.
-    #[serde(rename = "dns_timeout", skip_serializing_if = "Option::is_none")]
-    pub dns_timeout: Option<i64>,
-    /// Cloudflare zone identifier Required when DNSTargetType is Cloudflare
-    #[serde(rename = "dns_zone", skip_serializing_if = "Option::is_none")]
-    pub dns_zone: Option<String>,
     /// Email address for ACME account registration Required
     #[serde(rename = "email", skip_serializing_if = "Option::is_none")]
     pub email: Option<String>,
@@ -71,13 +56,8 @@ impl LetsEncryptTargetDetails {
             account_url: None,
             acme_environment: None,
             challenge_type: None,
-            dns_propagation_wait: None,
-            dns_resolvers: None,
-            dns_skip_precheck: None,
             dns_target_name: None,
             dns_target_type: None,
-            dns_timeout: None,
-            dns_zone: None,
             email: None,
             gcp_project: None,
             hosted_zone: None,

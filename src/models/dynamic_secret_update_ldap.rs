@@ -16,9 +16,6 @@ use serde::{Deserialize, Serialize};
 pub struct DynamicSecretUpdateLdap {
     #[serde(rename = "ProviderType", skip_serializing_if = "Option::is_none")]
     pub provider_type: Option<String>,
-    /// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
-    #[serde(rename = "ara-enabled", skip_serializing_if = "Option::is_none")]
-    pub ara_enabled: Option<bool>,
     /// Bind DN
     #[serde(rename = "bind-dn", skip_serializing_if = "Option::is_none")]
     pub bind_dn: Option<String>,
@@ -34,12 +31,6 @@ pub struct DynamicSecretUpdateLdap {
     /// Description of the object
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
-    #[serde(rename = "enable-agentic-runtime-authority", skip_serializing_if = "Option::is_none")]
-    pub enable_agentic_runtime_authority: Option<bool>,
-    /// Turns on AI Quorum checks for this item.
-    #[serde(rename = "enable-ai-quorum", skip_serializing_if = "Option::is_none")]
-    pub enable_ai_quorum: Option<bool>,
     /// Externally provided username [true/false]
     #[serde(rename = "external-username", skip_serializing_if = "Option::is_none")]
     pub external_username: Option<String>,
@@ -49,12 +40,9 @@ pub struct DynamicSecretUpdateLdap {
     /// Group DN which the temporary user should be added
     #[serde(rename = "group-dn", skip_serializing_if = "Option::is_none")]
     pub group_dn: Option<String>,
-    /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
+    /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for Secure Remote Access of ssh cert issuer, ldap rotated secret and ldap dynamic secret
     #[serde(rename = "host-provider", skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
-    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
-    #[serde(rename = "input-rule", skip_serializing_if = "Option::is_none")]
-    pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
     #[serde(rename = "item-custom-fields", skip_serializing_if = "Option::is_none")]
     pub item_custom_fields: Option<std::collections::HashMap<String, String>>,
@@ -73,9 +61,6 @@ pub struct DynamicSecretUpdateLdap {
     /// Dynamic secret name
     #[serde(rename = "new-name", skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
-    #[serde(rename = "output-rule", skip_serializing_if = "Option::is_none")]
-    pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
     #[serde(rename = "password-length", skip_serializing_if = "Option::is_none")]
     pub password_length: Option<String>,
@@ -94,9 +79,6 @@ pub struct DynamicSecretUpdateLdap {
     /// Enable/Disable secure remote access [true/false]
     #[serde(rename = "secure-access-enable", skip_serializing_if = "Option::is_none")]
     pub secure_access_enable: Option<String>,
-    /// Enforce connections only to allowed SRA hosts
-    #[serde(rename = "secure-access-enforce-hosts-restriction", skip_serializing_if = "Option::is_none")]
-    pub secure_access_enforce_hosts_restriction: Option<bool>,
     /// Target servers for connections (In case of Linked Target association, host(s) will inherit Linked Target hosts - Relevant only for Dynamic Secrets/producers)
     #[serde(rename = "secure-access-host", skip_serializing_if = "Option::is_none")]
     pub secure_access_host: Option<Vec<String>>,
@@ -106,13 +88,10 @@ pub struct DynamicSecretUpdateLdap {
     /// Required when the Dynamic Secret is used for a domain user
     #[serde(rename = "secure-access-rdp-domain", skip_serializing_if = "Option::is_none")]
     pub secure_access_rdp_domain: Option<String>,
-    /// If set, dry-run will be skipped [true/false]
-    #[serde(rename = "skip-dry-run", skip_serializing_if = "Option::is_none")]
-    pub skip_dry_run: Option<bool>,
     /// Add tags attached to this object
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
-    /// A list of targets to be associated with an SRA item, To specify multiple targets use argument multiple times
+    /// A list of linked targets to be associated, Relevant only for Secure Remote Access for ssh cert issuer, ldap rotated secret and ldap dynamic secret, To specify multiple targets use argument multiple times
     #[serde(rename = "target", skip_serializing_if = "Option::is_none")]
     pub target: Option<Vec<String>>,
     /// Target name
@@ -127,17 +106,6 @@ pub struct DynamicSecretUpdateLdap {
     /// The universal identity token, Required only for universal_identity authentication
     #[serde(rename = "uid-token", skip_serializing_if = "Option::is_none")]
     pub uid_token: Option<String>,
-    /// Specifies whether the generated temporary password must contain at least one uppercase character from the ISO basic Latin alphabet (A to Z). [true/false]
-    #[serde(rename = "use-capital-letters", skip_serializing_if = "Option::is_none")]
-    pub use_capital_letters: Option<String>,
-    /// Specifies whether the generated temporary password must contain at least one lowercase character from the ISO basic Latin alphabet (a to z). [true/false]
-    #[serde(rename = "use-lower-letters", skip_serializing_if = "Option::is_none")]
-    pub use_lower_letters: Option<String>,
-    /// Specifies whether the generated temporary password must contain at least one numeric character (0 to 9). [true/false]
-    #[serde(rename = "use-numbers", skip_serializing_if = "Option::is_none")]
-    pub use_numbers: Option<String>,
-    #[serde(rename = "use-special-characters", skip_serializing_if = "Option::is_none")]
-    pub use_special_characters: Option<String>,
     /// User Attribute
     #[serde(rename = "user-attribute", skip_serializing_if = "Option::is_none")]
     pub user_attribute: Option<String>,
@@ -154,47 +122,36 @@ impl DynamicSecretUpdateLdap {
     pub fn new(name: String) -> DynamicSecretUpdateLdap {
         DynamicSecretUpdateLdap {
             provider_type: None,
-            ara_enabled: None,
             bind_dn: None,
             bind_dn_password: None,
             custom_username_template: None,
             delete_protection: None,
             description: None,
-            enable_agentic_runtime_authority: None,
-            enable_ai_quorum: None,
             external_username: None,
             fixed_user_claim_keyname: None,
             group_dn: None,
             host_provider: None,
-            input_rule: None,
             item_custom_fields: None,
             json: None,
             ldap_ca_cert: None,
             ldap_url: None,
             name,
             new_name: None,
-            output_rule: None,
             password_length: None,
             producer_encryption_key_name: None,
             secure_access_bastion_issuer: None,
             secure_access_certificate_issuer: None,
             secure_access_delay: None,
             secure_access_enable: None,
-            secure_access_enforce_hosts_restriction: None,
             secure_access_host: None,
             secure_access_rd_gateway_server: None,
             secure_access_rdp_domain: None,
-            skip_dry_run: None,
             tags: None,
             target: None,
             target_name: None,
             token: None,
             token_expiration: None,
             uid_token: None,
-            use_capital_letters: None,
-            use_lower_letters: None,
-            use_numbers: None,
-            use_special_characters: None,
             user_attribute: None,
             user_dn: None,
             user_ttl: None,

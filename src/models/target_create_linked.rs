@@ -13,9 +13,6 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TargetCreateLinked {
-    /// Protection from accidental deletion of this object [true/false]
-    #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
-    pub delete_protection: Option<String>,
     /// Description of the object
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
@@ -25,24 +22,12 @@ pub struct TargetCreateLinked {
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
-    /// Lock this secret after each successful value read
-    #[serde(rename = "lock-on-read", skip_serializing_if = "Option::is_none")]
-    pub lock_on_read: Option<String>,
-    /// Lock TTL in minutes
-    #[serde(rename = "lock-ttl", skip_serializing_if = "Option::is_none")]
-    pub lock_ttl: Option<String>,
-    /// Set the maximum number of versions, limited by the account settings defaults.
-    #[serde(rename = "max-versions", skip_serializing_if = "Option::is_none")]
-    pub max_versions: Option<String>,
     /// Target name
     #[serde(rename = "name")]
     pub name: String,
     /// The parent Target name
     #[serde(rename = "parent-target-name", skip_serializing_if = "Option::is_none")]
     pub parent_target_name: Option<String>,
-    /// Rotate this secret after it is unlocked
-    #[serde(rename = "rotate-on-unlock", skip_serializing_if = "Option::is_none")]
-    pub rotate_on_unlock: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -57,16 +42,11 @@ pub struct TargetCreateLinked {
 impl TargetCreateLinked {
     pub fn new(name: String) -> TargetCreateLinked {
         TargetCreateLinked {
-            delete_protection: None,
             description: None,
             hosts: None,
             json: None,
-            lock_on_read: None,
-            lock_ttl: None,
-            max_versions: None,
             name,
             parent_target_name: None,
-            rotate_on_unlock: None,
             token: None,
             r#type: None,
             uid_token: None,

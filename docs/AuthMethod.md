@@ -14,7 +14,6 @@ Name | Type | Description | Notes
 **auth_method_id** | Option<**i64**> |  | [optional]
 **auth_method_name** | Option<**String**> |  | [optional]
 **auth_method_roles_assoc** | Option<[**Vec<models::AuthMethodRoleAssociation>**](AuthMethodRoleAssociation.md)> |  | [optional]
-**bookmark_login_url_template** | Option<**String**> | BookmarkLoginURLTemplate is an OIDC/SAML login URL template for console bookmarks. SaaS-owned methods use {redirect_uri} for client substitution; AuthViaGw embeds the GW console callback. | [optional]
 **client_permissions** | Option<**Vec<String>**> |  | [optional]
 **creation_date** | Option<**String**> |  | [optional]
 **delete_protection** | Option<**bool**> |  | [optional]
@@ -22,8 +21,6 @@ Name | Type | Description | Notes
 **expiration_events** | Option<[**Vec<models::AuthExpirationEvent>**](AuthExpirationEvent.md)> |  | [optional]
 **is_approved** | Option<**bool**> |  | [optional]
 **modification_date** | Option<**String**> |  | [optional]
-**owner** | Option<**String**> |  | [optional]
-**uid_expiration_events** | Option<[**Vec<models::UidExpirationEvent>**](UidExpirationEvent.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

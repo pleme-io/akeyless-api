@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **key_data_base64** | Option<**String**> | PKI key file contents. If this option is used, the certificate will be printed to stdout | [optional]
 **max_path_len** | Option<**i64**> | The maximum path length for the generated certificate. -1, means unlimited unless the signing certificate has a maximum path length set | [optional][default to -1]
 **token** | Option<**String**> | Authentication token (see `/auth` and `/configure`) | [optional]
-**ttl** | Option<**String**> | Updated certificate lifetime in seconds (must be less than the Certificate Issuer default TTL). Ignored for Let's Encrypt public CA issuers, which always use the CA default lifetime (about 90 days). | [optional]
+**ttl** | Option<**String**> | Updated certificate lifetime in seconds (must be less than the Certificate Issuer default TTL) | [optional]
 **uid_token** | Option<**String**> | The universal identity token, Required only for universal_identity authentication | [optional]
 **uri_sans** | Option<**String**> | The URI Subject Alternative Names to be included in the PKI certificate (in a comma-separated list) (if CSR is supplied this flag is ignored and any URI.* names are taken from it) | [optional]
 

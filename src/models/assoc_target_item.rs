@@ -14,18 +14,6 @@ use serde::{Deserialize, Serialize};
 /// AssocTargetItem : assocTargetItem is a command that creates an association between target and item.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AssocTargetItem {
-    /// Bind the provisioned certificate to an existing client-ssl/server-ssl profile, in the format <type>:<partition>:<name> (relevant only for F5 BIG-IP certificate provisioning). Leave the partition empty to use the certificate's partition. For a profile in a folder, add the folder to the partition, for example client-ssl:Common/Shared:my-profile. Repeat the parameter to bind several profiles.
-    #[serde(rename = "bind-ssl-profiles", skip_serializing_if = "Option::is_none")]
-    pub bind_ssl_profiles: Option<Vec<String>>,
-    /// The ARN of an existing imported ACM certificate to re-import into, which replaces its certificate and key; if empty, a new ACM certificate is created on every provisioning, including after renewal (relevant only for AWS certificate provisioning)
-    #[serde(rename = "certificate-arn", skip_serializing_if = "Option::is_none")]
-    pub certificate_arn: Option<String>,
-    /// The format the certificate will be provisioned with, available options: pem,pfx,jks (jks uses --jks-password); pfx requires gateway version 5.5.0 or higher, and jks and pfx for Azure Key Vault require 5.8.0 or higher, or the association is rejected (relevant only for certificate provisioning)
-    #[serde(rename = "certificate-format", skip_serializing_if = "Option::is_none")]
-    pub certificate_format: Option<String>,
-    /// The name of the certificate object in the cloud provider (relevant only for AWS, Azure, and GCP certificate provisioning)
-    #[serde(rename = "certificate-name", skip_serializing_if = "Option::is_none")]
-    pub certificate_name: Option<String>,
     /// A path on the target to store the certificate pem file (relevant only for certificate provisioning)
     #[serde(rename = "certificate-path", skip_serializing_if = "Option::is_none")]
     pub certificate_path: Option<String>,
@@ -38,45 +26,12 @@ pub struct AssocTargetItem {
     /// The external key name to associate with the classic key (Relevant only for Classic Key AWS/Azure/GCP targets)
     #[serde(rename = "external-key-name", skip_serializing_if = "Option::is_none")]
     pub external_key_name: Option<String>,
-    /// Save the F5 running configuration after each successful provisioning, so the certificate survives a reboot. This also saves any other unsaved change on the device (relevant only for F5 BIG-IP certificate provisioning)
-    #[serde(rename = "f5-save-config", skip_serializing_if = "Option::is_none")]
-    pub f5_save_config: Option<bool>,
-    /// Sync the F5 configuration to this device group after each successful provisioning, so the HA peer serves the same certificate. This overwrites unsynced changes on the other members of the group. Implies f5-save-config (relevant only for F5 BIG-IP certificate provisioning)
-    #[serde(rename = "f5-sync-device-group", skip_serializing_if = "Option::is_none")]
-    pub f5_sync_device_group: Option<String>,
-    /// The optional host name of the IIS binding, which enables SNI for a binding that is created (requires gateway version 5.8.0 or higher, or the association is rejected; relevant only for Windows certificate provisioning, requires --certificate-format pfx and a --certificate-path of the form Cert:\\LocalMachine\\<store>, for example Cert:\\LocalMachine\\My)
-    #[serde(rename = "iis-binding-hostname", skip_serializing_if = "Option::is_none")]
-    pub iis_binding_hostname: Option<String>,
-    /// Comma-separated IP addresses of the IIS bindings to update (or create with --iis-create-binding), one binding per address, or * for all unassigned addresses; required with --iis-website-name (requires gateway version 5.8.0 or higher, or the association is rejected; relevant only for Windows certificate provisioning, requires --certificate-format pfx and a --certificate-path of the form Cert:\\LocalMachine\\<store>, for example Cert:\\LocalMachine\\My)
-    #[serde(rename = "iis-binding-ip-address", skip_serializing_if = "Option::is_none")]
-    pub iis_binding_ip_address: Option<String>,
-    /// The port of the IIS binding, 443 when omitted (requires gateway version 5.8.0 or higher, or the association is rejected; relevant only for Windows certificate provisioning, requires --certificate-format pfx and a --certificate-path of the form Cert:\\LocalMachine\\<store>, for example Cert:\\LocalMachine\\My)
-    #[serde(rename = "iis-binding-port", skip_serializing_if = "Option::is_none")]
-    pub iis_binding_port: Option<i64>,
-    /// Create the IIS https binding if the website has none matching the given IP addresses, port and host name; without it the run fails when such a binding does not exist (requires gateway version 5.8.0 or higher, or the association is rejected; relevant only for Windows certificate provisioning, requires --certificate-format pfx and a --certificate-path of the form Cert:\\LocalMachine\\<store>, for example Cert:\\LocalMachine\\My)
-    #[serde(rename = "iis-create-binding", skip_serializing_if = "Option::is_none")]
-    pub iis_create_binding: Option<bool>,
-    /// Restart the IIS website after the certificate is bound (requires gateway version 5.8.0 or higher, or the association is rejected; relevant only for Windows certificate provisioning, requires --certificate-format pfx and a --certificate-path of the form Cert:\\LocalMachine\\<store>, for example Cert:\\LocalMachine\\My)
-    #[serde(rename = "iis-restart-website", skip_serializing_if = "Option::is_none")]
-    pub iis_restart_website: Option<bool>,
-    /// The IIS website to bind the provisioned certificate to (requires gateway version 5.8.0 or higher, or the association is rejected; relevant only for Windows certificate provisioning, requires --certificate-format pfx and a --certificate-path of the form Cert:\\LocalMachine\\<store>, for example Cert:\\LocalMachine\\My)
-    #[serde(rename = "iis-website-name", skip_serializing_if = "Option::is_none")]
-    pub iis_website_name: Option<String>,
-    /// JKS file password; required when certificate-format is jks (relevant only for certificate provisioning)
-    #[serde(rename = "jks-password", skip_serializing_if = "Option::is_none")]
-    pub jks_password: Option<String>,
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
-    /// Alias the entry is stored under in the JKS file, default certificate (max 128 characters). Only relevant when --certificate-format=jks
-    #[serde(rename = "key-alias", skip_serializing_if = "Option::is_none")]
-    pub key_alias: Option<String>,
     /// A list of allowed operations for the key (required for azure targets)
     #[serde(rename = "key-operations", skip_serializing_if = "Option::is_none")]
     pub key_operations: Option<Vec<String>>,
-    /// The Azure Key Vault name to provision the certificate to (relevant only for Azure certificate provisioning)
-    #[serde(rename = "key-vault", skip_serializing_if = "Option::is_none")]
-    pub key_vault: Option<String>,
     /// Keyring name of the GCP KMS (required for gcp targets)
     #[serde(rename = "keyring-name", skip_serializing_if = "Option::is_none")]
     pub keyring_name: Option<String>,
@@ -86,19 +41,13 @@ pub struct AssocTargetItem {
     /// Location id of the GCP KMS (required for gcp targets)
     #[serde(rename = "location-id", skip_serializing_if = "Option::is_none")]
     pub location_id: Option<String>,
-    /// The GCP Certificate Manager location to provision the certificate to: global or a region such as us-central1 (relevant only for GCP certificate provisioning)
-    #[serde(rename = "location-scope", skip_serializing_if = "Option::is_none")]
-    pub location_scope: Option<String>,
     /// Set to 'true' to create a multi-region managed key. (Relevant only for Classic Key AWS targets)
     #[serde(rename = "multi-region", skip_serializing_if = "Option::is_none")]
     pub multi_region: Option<String>,
     /// The item to associate
     #[serde(rename = "name")]
     pub name: String,
-    /// PFX file password; required when certificate-format is pfx (relevant only for certificate provisioning)
-    #[serde(rename = "pfx-password", skip_serializing_if = "Option::is_none")]
-    pub pfx_password: Option<String>,
-    /// A custom command to run on the remote target after successful provisioning (relevant only for SSH and Windows certificate provisioning, not supported for F5 BIG-IP)
+    /// A custom command to run on the remote target after successful provisioning (relevant only for certificate provisioning)
     #[serde(rename = "post-provision-command", skip_serializing_if = "Option::is_none")]
     pub post_provision_command: Option<String>,
     /// A path on the target to store the private key (relevant only for certificate provisioning)
@@ -110,12 +59,6 @@ pub struct AssocTargetItem {
     /// Protection level of the key [software/hardware] (relevant for gcp targets)
     #[serde(rename = "protection-level", skip_serializing_if = "Option::is_none")]
     pub protection_level: Option<String>,
-    /// Comma-separated UTC weekdays (sun,mon,tue,wed,thu,fri,sat) on which the certificate is provisioned after a renewal, together with provisioning-schedule-time. Provisioning is not run when the association is created. Without a schedule, provisioning runs right away (relevant only for certificate provisioning)
-    #[serde(rename = "provisioning-schedule-days", skip_serializing_if = "Option::is_none")]
-    pub provisioning_schedule_days: Option<String>,
-    /// The UTC time of day, as HH:MM, at which the certificate is provisioned on the scheduled days. A renewed certificate waits for the first such time (relevant only for certificate provisioning)
-    #[serde(rename = "provisioning-schedule-time", skip_serializing_if = "Option::is_none")]
-    pub provisioning_schedule_time: Option<String>,
     /// Purpose of the key in GCP KMS (required for gcp targets)
     #[serde(rename = "purpose", skip_serializing_if = "Option::is_none")]
     pub purpose: Option<String>,
@@ -146,40 +89,21 @@ impl AssocTargetItem {
     /// assocTargetItem is a command that creates an association between target and item.
     pub fn new(name: String, target_name: String) -> AssocTargetItem {
         AssocTargetItem {
-            bind_ssl_profiles: None,
-            certificate_arn: None,
-            certificate_format: None,
-            certificate_name: None,
             certificate_path: None,
             chain_path: None,
             disable_previous_key_version: None,
             external_key_name: None,
-            f5_save_config: None,
-            f5_sync_device_group: None,
-            iis_binding_hostname: None,
-            iis_binding_ip_address: None,
-            iis_binding_port: None,
-            iis_create_binding: None,
-            iis_restart_website: None,
-            iis_website_name: None,
-            jks_password: None,
             json: None,
-            key_alias: None,
             key_operations: None,
-            key_vault: None,
             keyring_name: None,
             kms_algorithm: None,
             location_id: None,
-            location_scope: None,
             multi_region: None,
             name,
-            pfx_password: None,
             post_provision_command: None,
             private_key_path: None,
             project_id: None,
             protection_level: None,
-            provisioning_schedule_days: None,
-            provisioning_schedule_time: None,
             purpose: None,
             regions: None,
             sra_association: None,

@@ -14,41 +14,21 @@ use serde::{Deserialize, Serialize};
 /// GatewayUpdateProducerRdp : gatewayUpdateProducerRdp is a command that updates rdp producer [Deprecated: Use dynamic-secret-update-rdp command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GatewayUpdateProducerRdp {
-    #[serde(rename = "ProviderType", skip_serializing_if = "Option::is_none")]
-    pub provider_type: Option<String>,
     /// AllowUserExtendSession
     #[serde(rename = "allow-user-extend-session", skip_serializing_if = "Option::is_none")]
     pub allow_user_extend_session: Option<i64>,
-    /// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
-    #[serde(rename = "ara-enabled", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub ara_enabled: Option<Option<bool>>,
-    /// Block access to the parent target when using a linked target [true/false]. Empty keeps the existing value on update
-    #[serde(rename = "block-parent-target-access", skip_serializing_if = "Option::is_none")]
-    pub block_parent_target_access: Option<String>,
     /// Customize how temporary usernames are generated using go template
     #[serde(rename = "custom-username-template", skip_serializing_if = "Option::is_none")]
     pub custom_username_template: Option<String>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
-    #[serde(rename = "enable-agentic-runtime-authority", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub enable_agentic_runtime_authority: Option<Option<bool>>,
-    /// Turns on AI Quorum checks for this item.
-    #[serde(rename = "enable-ai-quorum", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub enable_ai_quorum: Option<Option<bool>>,
     /// For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for fixed-user-only=true)
     #[serde(rename = "fixed-user-claim-keyname", skip_serializing_if = "Option::is_none")]
     pub fixed_user_claim_keyname: Option<String>,
     /// Allow access using externally (IdP) provided username [true/false]
     #[serde(rename = "fixed-user-only", skip_serializing_if = "Option::is_none")]
     pub fixed_user_only: Option<String>,
-    /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
-    #[serde(rename = "host-provider", skip_serializing_if = "Option::is_none")]
-    pub host_provider: Option<String>,
-    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
-    #[serde(rename = "input-rule", skip_serializing_if = "Option::is_none")]
-    pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
     #[serde(rename = "item-custom-fields", skip_serializing_if = "Option::is_none")]
     pub item_custom_fields: Option<std::collections::HashMap<String, String>>,
@@ -61,9 +41,6 @@ pub struct GatewayUpdateProducerRdp {
     /// Dynamic secret name
     #[serde(rename = "new-name", skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
-    #[serde(rename = "output-rule", skip_serializing_if = "Option::is_none")]
-    pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
     #[serde(rename = "password-length", skip_serializing_if = "Option::is_none")]
     pub password_length: Option<String>,
@@ -100,9 +77,6 @@ pub struct GatewayUpdateProducerRdp {
     /// Enable/Disable secure remote access [true/false]
     #[serde(rename = "secure-access-enable", skip_serializing_if = "Option::is_none")]
     pub secure_access_enable: Option<String>,
-    /// Enforce connections only to allowed SRA hosts
-    #[serde(rename = "secure-access-enforce-hosts-restriction", skip_serializing_if = "Option::is_none")]
-    pub secure_access_enforce_hosts_restriction: Option<bool>,
     /// Target servers for connections (In case of Linked Target association, host(s) will inherit Linked Target hosts - Relevant only for Dynamic Secrets/producers)
     #[serde(rename = "secure-access-host", skip_serializing_if = "Option::is_none")]
     pub secure_access_host: Option<Vec<String>>,
@@ -115,15 +89,9 @@ pub struct GatewayUpdateProducerRdp {
     /// Override the RDP Domain username
     #[serde(rename = "secure-access-rdp-user", skip_serializing_if = "Option::is_none")]
     pub secure_access_rdp_user: Option<String>,
-    /// If set, dry-run will be skipped [true/false]
-    #[serde(rename = "skip-dry-run", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub skip_dry_run: Option<Option<bool>>,
     /// Add tags attached to this object
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
-    /// A list of targets to be associated with an SRA item, To specify multiple targets use argument multiple times
-    #[serde(rename = "target", skip_serializing_if = "Option::is_none")]
-    pub target: Option<Vec<String>>,
     /// Target name
     #[serde(rename = "target-name", skip_serializing_if = "Option::is_none")]
     pub target_name: Option<String>,
@@ -133,17 +101,6 @@ pub struct GatewayUpdateProducerRdp {
     /// The universal identity token, Required only for universal_identity authentication
     #[serde(rename = "uid-token", skip_serializing_if = "Option::is_none")]
     pub uid_token: Option<String>,
-    /// Specifies whether the generated temporary password must contain at least one uppercase character from the ISO basic Latin alphabet (A to Z). [true/false]
-    #[serde(rename = "use-capital-letters", skip_serializing_if = "Option::is_none")]
-    pub use_capital_letters: Option<String>,
-    /// Specifies whether the generated temporary password must contain at least one lowercase character from the ISO basic Latin alphabet (a to z). [true/false]
-    #[serde(rename = "use-lower-letters", skip_serializing_if = "Option::is_none")]
-    pub use_lower_letters: Option<String>,
-    /// Specifies whether the generated temporary password must contain at least one numeric character (0 to 9). [true/false]
-    #[serde(rename = "use-numbers", skip_serializing_if = "Option::is_none")]
-    pub use_numbers: Option<String>,
-    #[serde(rename = "use-special-characters", skip_serializing_if = "Option::is_none")]
-    pub use_special_characters: Option<String>,
     /// User TTL
     #[serde(rename = "user-ttl", skip_serializing_if = "Option::is_none")]
     pub user_ttl: Option<String>,
@@ -156,23 +113,15 @@ impl GatewayUpdateProducerRdp {
     /// gatewayUpdateProducerRdp is a command that updates rdp producer [Deprecated: Use dynamic-secret-update-rdp command]
     pub fn new(name: String) -> GatewayUpdateProducerRdp {
         GatewayUpdateProducerRdp {
-            provider_type: None,
             allow_user_extend_session: None,
-            ara_enabled: None,
-            block_parent_target_access: None,
             custom_username_template: None,
             delete_protection: None,
-            enable_agentic_runtime_authority: None,
-            enable_ai_quorum: None,
             fixed_user_claim_keyname: None,
             fixed_user_only: None,
-            host_provider: None,
-            input_rule: None,
             item_custom_fields: None,
             json: None,
             name,
             new_name: None,
-            output_rule: None,
             password_length: None,
             producer_encryption_key_name: None,
             rdp_admin_name: None,
@@ -185,21 +134,14 @@ impl GatewayUpdateProducerRdp {
             secure_access_certificate_issuer: None,
             secure_access_delay: None,
             secure_access_enable: None,
-            secure_access_enforce_hosts_restriction: None,
             secure_access_host: None,
             secure_access_rd_gateway_server: None,
             secure_access_rdp_domain: None,
             secure_access_rdp_user: None,
-            skip_dry_run: None,
             tags: None,
-            target: None,
             target_name: None,
             token: None,
             uid_token: None,
-            use_capital_letters: None,
-            use_lower_letters: None,
-            use_numbers: None,
-            use_special_characters: None,
             user_ttl: None,
             warn_user_before_expiration: None,
         }

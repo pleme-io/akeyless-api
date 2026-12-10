@@ -13,8 +13,6 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ItemGeneralInfo {
-    #[serde(rename = "agentic_rules", skip_serializing_if = "Option::is_none")]
-    pub agentic_rules: Option<Box<models::AgenticRules>>,
     #[serde(rename = "cert_issue_details", skip_serializing_if = "Option::is_none")]
     pub cert_issue_details: Option<Box<models::CertificateIssueInfo>>,
     #[serde(rename = "certificate_chain_info", skip_serializing_if = "Option::is_none")]
@@ -37,20 +35,12 @@ pub struct ItemGeneralInfo {
     pub importer_info: Option<Box<models::ImporterInfo>>,
     #[serde(rename = "issuer_overview_info", skip_serializing_if = "Option::is_none")]
     pub issuer_overview_info: Option<Box<models::IssuerOverviewInfo>>,
-    #[serde(rename = "lock_on_read", skip_serializing_if = "Option::is_none")]
-    pub lock_on_read: Option<bool>,
-    #[serde(rename = "lock_ttl", skip_serializing_if = "Option::is_none")]
-    pub lock_ttl: Option<i64>,
     #[serde(rename = "next_rotation_events", skip_serializing_if = "Option::is_none")]
     pub next_rotation_events: Option<Vec<models::NextAutoRotationEvent>>,
     #[serde(rename = "oidc_client_info", skip_serializing_if = "Option::is_none")]
     pub oidc_client_info: Option<Box<models::OidcClientInfo>>,
     #[serde(rename = "password_policy", skip_serializing_if = "Option::is_none")]
     pub password_policy: Option<Box<models::PasswordPolicyInfo>>,
-    #[serde(rename = "pending_rotate_on_unlock", skip_serializing_if = "Option::is_none")]
-    pub pending_rotate_on_unlock: Option<bool>,
-    #[serde(rename = "rotate_on_unlock", skip_serializing_if = "Option::is_none")]
-    pub rotate_on_unlock: Option<bool>,
     #[serde(rename = "rotated_secret_details", skip_serializing_if = "Option::is_none")]
     pub rotated_secret_details: Option<Box<models::RotatedSecretDetailsInfo>>,
     #[serde(rename = "secure_remote_access_details", skip_serializing_if = "Option::is_none")]
@@ -64,7 +54,6 @@ pub struct ItemGeneralInfo {
 impl ItemGeneralInfo {
     pub fn new() -> ItemGeneralInfo {
         ItemGeneralInfo {
-            agentic_rules: None,
             cert_issue_details: None,
             certificate_chain_info: None,
             certificate_format: None,
@@ -76,13 +65,9 @@ impl ItemGeneralInfo {
             expiration_events: None,
             importer_info: None,
             issuer_overview_info: None,
-            lock_on_read: None,
-            lock_ttl: None,
             next_rotation_events: None,
             oidc_client_info: None,
             password_policy: None,
-            pending_rotate_on_unlock: None,
-            rotate_on_unlock: None,
             rotated_secret_details: None,
             secure_remote_access_details: None,
             static_secret_info: None,

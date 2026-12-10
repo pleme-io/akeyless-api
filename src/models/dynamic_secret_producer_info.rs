@@ -33,8 +33,6 @@ pub struct DynamicSecretProducerInfo {
     pub producer_status: Option<String>,
     #[serde(rename = "producer_type", skip_serializing_if = "Option::is_none")]
     pub producer_type: Option<String>,
-    #[serde(rename = "skip_dry_run", skip_serializing_if = "Option::is_none")]
-    pub skip_dry_run: Option<bool>,
     #[serde(rename = "user_ttl", skip_serializing_if = "Option::is_none")]
     pub user_ttl: Option<String>,
 }
@@ -51,7 +49,6 @@ impl DynamicSecretProducerInfo {
             producer_metadata: None,
             producer_status: None,
             producer_type: None,
-            skip_dry_run: None,
             user_ttl: None,
         }
     }

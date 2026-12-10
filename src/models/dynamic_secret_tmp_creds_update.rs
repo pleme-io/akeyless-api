@@ -14,21 +14,9 @@ use serde::{Deserialize, Serialize};
 /// DynamicSecretTmpCredsUpdate : dynamicSecretTmpCredsUpdate is a command that updates dynamic secret temp creds
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DynamicSecretTmpCredsUpdate {
-    /// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
-    #[serde(rename = "ara-enabled", skip_serializing_if = "Option::is_none")]
-    pub ara_enabled: Option<bool>,
-    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
-    #[serde(rename = "enable-agentic-runtime-authority", skip_serializing_if = "Option::is_none")]
-    pub enable_agentic_runtime_authority: Option<bool>,
-    /// Turns on AI Quorum checks for this item.
-    #[serde(rename = "enable-ai-quorum", skip_serializing_if = "Option::is_none")]
-    pub enable_ai_quorum: Option<bool>,
     /// Host
     #[serde(rename = "host")]
     pub host: String,
-    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
-    #[serde(rename = "input-rule", skip_serializing_if = "Option::is_none")]
-    pub input_rule: Option<Vec<String>>,
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
@@ -38,12 +26,6 @@ pub struct DynamicSecretTmpCredsUpdate {
     /// New TTL in Minutes
     #[serde(rename = "new-ttl-min")]
     pub new_ttl_min: i64,
-    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
-    #[serde(rename = "output-rule", skip_serializing_if = "Option::is_none")]
-    pub output_rule: Option<Vec<String>>,
-    /// If set, dry-run will be skipped [true/false]
-    #[serde(rename = "skip-dry-run", skip_serializing_if = "Option::is_none")]
-    pub skip_dry_run: Option<bool>,
     /// Tmp Creds ID
     #[serde(rename = "tmp-creds-id")]
     pub tmp_creds_id: String,
@@ -59,16 +41,10 @@ impl DynamicSecretTmpCredsUpdate {
     /// dynamicSecretTmpCredsUpdate is a command that updates dynamic secret temp creds
     pub fn new(host: String, name: String, new_ttl_min: i64, tmp_creds_id: String) -> DynamicSecretTmpCredsUpdate {
         DynamicSecretTmpCredsUpdate {
-            ara_enabled: None,
-            enable_agentic_runtime_authority: None,
-            enable_ai_quorum: None,
             host,
-            input_rule: None,
             json: None,
             name,
             new_ttl_min,
-            output_rule: None,
-            skip_dry_run: None,
             tmp_creds_id,
             token: None,
             uid_token: None,

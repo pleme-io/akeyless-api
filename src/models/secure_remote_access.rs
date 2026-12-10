@@ -61,8 +61,6 @@ pub struct SecureRemoteAccess {
     pub is_web: Option<bool>,
     #[serde(rename = "isolated", skip_serializing_if = "Option::is_none")]
     pub isolated: Option<bool>,
-    #[serde(rename = "lock_during_sra_session", skip_serializing_if = "Option::is_none")]
-    pub lock_during_sra_session: Option<bool>,
     #[serde(rename = "native", skip_serializing_if = "Option::is_none")]
     pub native: Option<bool>,
     #[serde(rename = "rd_gateway_server", skip_serializing_if = "Option::is_none")]
@@ -73,8 +71,6 @@ pub struct SecureRemoteAccess {
     pub region: Option<String>,
     #[serde(rename = "rotate_after_disconnect", skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<bool>,
-    #[serde(rename = "rotate_after_disconnect_delay_mins", skip_serializing_if = "Option::is_none")]
-    pub rotate_after_disconnect_delay_mins: Option<i64>,
     #[serde(rename = "schema", skip_serializing_if = "Option::is_none")]
     pub schema: Option<String>,
     #[serde(rename = "ssh_password", skip_serializing_if = "Option::is_none")]
@@ -124,13 +120,11 @@ impl SecureRemoteAccess {
             is_desktop_app: None,
             is_web: None,
             isolated: None,
-            lock_during_sra_session: None,
             native: None,
             rd_gateway_server: None,
             rdp_user: None,
             region: None,
             rotate_after_disconnect: None,
-            rotate_after_disconnect_delay_mins: None,
             schema: None,
             ssh_password: None,
             ssh_private_key: None,

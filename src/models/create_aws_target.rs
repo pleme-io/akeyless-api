@@ -35,12 +35,6 @@ pub struct CreateAwsTarget {
     /// The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)
     #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
-    /// Lock this secret after each successful value read
-    #[serde(rename = "lock-on-read", skip_serializing_if = "Option::is_none")]
-    pub lock_on_read: Option<String>,
-    /// Lock TTL in minutes
-    #[serde(rename = "lock-ttl", skip_serializing_if = "Option::is_none")]
-    pub lock_ttl: Option<String>,
     /// Set the maximum number of versions, limited by the account settings defaults.
     #[serde(rename = "max-versions", skip_serializing_if = "Option::is_none")]
     pub max_versions: Option<String>,
@@ -53,9 +47,6 @@ pub struct CreateAwsTarget {
     /// AWS IAM role identifier that Gateway will assume in your AWS account, relevant only when using external ID
     #[serde(rename = "role-arn", skip_serializing_if = "Option::is_none")]
     pub role_arn: Option<String>,
-    /// Rotate this secret after it is unlocked
-    #[serde(rename = "rotate-on-unlock", skip_serializing_if = "Option::is_none")]
-    pub rotate_on_unlock: Option<String>,
     /// Required only for temporary security credentials retrieved using STS
     #[serde(rename = "session-token", skip_serializing_if = "Option::is_none")]
     pub session_token: Option<String>,
@@ -81,13 +72,10 @@ impl CreateAwsTarget {
             generate_external_id: None,
             json: None,
             key: None,
-            lock_on_read: None,
-            lock_ttl: None,
             max_versions: None,
             name,
             region: None,
             role_arn: None,
-            rotate_on_unlock: None,
             session_token: None,
             token: None,
             uid_token: None,

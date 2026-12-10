@@ -18,7 +18,7 @@ pub struct AccountCustomFieldGetOutput {
     #[serde(rename = "creation_date", skip_serializing_if = "Option::is_none")]
     pub creation_date: Option<String>,
     #[serde(rename = "deletion_date", skip_serializing_if = "Option::is_none")]
-    pub deletion_date: Option<String>,
+    pub deletion_date: Option<Box<models::NullTime>>,
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
     #[serde(rename = "modification_date", skip_serializing_if = "Option::is_none")]

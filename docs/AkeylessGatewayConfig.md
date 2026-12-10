@@ -22,7 +22,6 @@ Name | Type | Description | Notes
 **producers** | Option<[**models::ProducersConfigPart**](ProducersConfigPart.md)> |  | [optional]
 **rotators** | Option<[**models::RotatorsConfigPart**](RotatorsConfigPart.md)> |  | [optional]
 **saml** | Option<[**models::DefaultConfigPart**](DefaultConfigPart.md)> |  | [optional]
-**saml_sp** | Option<[**models::SamlSpConfigPart**](SamlSpConfigPart.md)> |  | [optional]
 **version** | Option<**i32**> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

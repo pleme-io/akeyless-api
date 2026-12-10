@@ -20,17 +20,10 @@ pub struct AccountGeneralSettings {
     /// AccountDefaultKeyName is the name of the DFC key item configured as the default key This is here simply for the response to include the item name in addition to the display ID so the client can properly show this to the user. It will not be saved to the DB, only the AccountDefaultKeyItemID will.
     #[serde(rename = "account_default_key_name", skip_serializing_if = "Option::is_none")]
     pub account_default_key_name: Option<String>,
-    /// AccountFileBytesUsed tracks active + pending file-item plain bytes for quota enforcement.
-    #[serde(rename = "account_file_bytes_used", skip_serializing_if = "Option::is_none")]
-    pub account_file_bytes_used: Option<i64>,
     #[serde(rename = "ai_insights", skip_serializing_if = "Option::is_none")]
     pub ai_insights: Option<Box<models::AiInsightsSetting>>,
-    #[serde(rename = "ai_quorum", skip_serializing_if = "Option::is_none")]
-    pub ai_quorum: Option<Box<models::AiQuorumSetting>>,
     #[serde(rename = "allow_auto_fill", skip_serializing_if = "Option::is_none")]
     pub allow_auto_fill: Option<bool>,
-    #[serde(rename = "allow_passkeys", skip_serializing_if = "Option::is_none")]
-    pub allow_passkeys: Option<bool>,
     #[serde(rename = "allowed_client_types", skip_serializing_if = "Option::is_none")]
     pub allowed_client_types: Option<Box<models::AllowedClientType>>,
     #[serde(rename = "allowed_clients_ips", skip_serializing_if = "Option::is_none")]
@@ -49,26 +42,15 @@ pub struct AccountGeneralSettings {
     pub default_home_page: Option<Box<models::DefaultHomePage>>,
     #[serde(rename = "dynamic_secret_max_ttl", skip_serializing_if = "Option::is_none")]
     pub dynamic_secret_max_ttl: Option<Box<models::DynamicSecretMaxTtl>>,
-    #[serde(rename = "email_customization", skip_serializing_if = "Option::is_none")]
-    pub email_customization: Option<Box<models::EmailCustomization>>,
     #[serde(rename = "enable_request_for_access", skip_serializing_if = "Option::is_none")]
     pub enable_request_for_access: Option<bool>,
-    #[serde(rename = "enable_search_history", skip_serializing_if = "Option::is_none")]
-    pub enable_search_history: Option<bool>,
-    /// EventForwarderAllowedEmailDomains lists extra recipient domains for email event forwarders. The signup email domain is always allowed as well. Account-settings updates leave this field unchanged.
-    #[serde(rename = "event_forwarder_allowed_email_domains", skip_serializing_if = "Option::is_none")]
-    pub event_forwarder_allowed_email_domains: Option<Vec<String>>,
     #[serde(rename = "hide_personal_folder", skip_serializing_if = "Option::is_none")]
     pub hide_personal_folder: Option<bool>,
-    #[serde(rename = "hide_secret_reveal_copy", skip_serializing_if = "Option::is_none")]
-    pub hide_secret_reveal_copy: Option<bool>,
     #[serde(rename = "hide_static_password", skip_serializing_if = "Option::is_none")]
     pub hide_static_password: Option<bool>,
     /// InvalidCharacters is the invalid characters for items/targets/roles/auths/notifier_forwarder naming convention
     #[serde(rename = "invalid_characters", skip_serializing_if = "Option::is_none")]
     pub invalid_characters: Option<String>,
-    #[serde(rename = "item_locking", skip_serializing_if = "Option::is_none")]
-    pub item_locking: Option<Box<models::ItemLockingSetting>>,
     #[serde(rename = "item_usage_event", skip_serializing_if = "Option::is_none")]
     pub item_usage_event: Option<Box<models::UsageEventSetting>>,
     /// LockDefaultKey determines whether the configured default key can be updated by end-users on a per-request basis true - all requests use the configured default key false - every request can determine its protection key (default) nil - change nothing (every request can determine its protection key (default)) This parameter is only relevant if AccountDefaultKeyItemID is not empty
@@ -80,13 +62,8 @@ pub struct AccountGeneralSettings {
     pub password_policy: Option<Box<models::PasswordPolicyInfo>>,
     #[serde(rename = "password_score", skip_serializing_if = "Option::is_none")]
     pub password_score: Option<Box<models::PasswordScoreSetting>>,
-    #[serde(rename = "personal_folder_global_mapping", skip_serializing_if = "Option::is_none")]
-    pub personal_folder_global_mapping: Option<Box<models::PersonalFolderGlobalMappingSettings>>,
     #[serde(rename = "protect_items_by_default", skip_serializing_if = "Option::is_none")]
     pub protect_items_by_default: Option<bool>,
-    /// RequireAuthMethodOwner makes an owner mandatory when creating auth methods and on general-info updates of auth methods (see AuthMethodGeneralInfoUpdateModes).
-    #[serde(rename = "require_auth_method_owner", skip_serializing_if = "Option::is_none")]
-    pub require_auth_method_owner: Option<bool>,
     #[serde(rename = "rotation_secret_max_interval", skip_serializing_if = "Option::is_none")]
     pub rotation_secret_max_interval: Option<Box<models::RotationSecretMaxInterval>>,
     #[serde(rename = "sharing_policy", skip_serializing_if = "Option::is_none")]
@@ -99,11 +76,8 @@ impl AccountGeneralSettings {
         AccountGeneralSettings {
             account_default_key_item_id: None,
             account_default_key_name: None,
-            account_file_bytes_used: None,
             ai_insights: None,
-            ai_quorum: None,
             allow_auto_fill: None,
-            allow_passkeys: None,
             allowed_client_types: None,
             allowed_clients_ips: None,
             allowed_gateways_ips: None,
@@ -113,23 +87,16 @@ impl AccountGeneralSettings {
             default_auth_method: None,
             default_home_page: None,
             dynamic_secret_max_ttl: None,
-            email_customization: None,
             enable_request_for_access: None,
-            enable_search_history: None,
-            event_forwarder_allowed_email_domains: None,
             hide_personal_folder: None,
-            hide_secret_reveal_copy: None,
             hide_static_password: None,
             invalid_characters: None,
-            item_locking: None,
             item_usage_event: None,
             lock_default_key: None,
             password_expiration_info: None,
             password_policy: None,
             password_score: None,
-            personal_folder_global_mapping: None,
             protect_items_by_default: None,
-            require_auth_method_owner: None,
             rotation_secret_max_interval: None,
             sharing_policy: None,
         }

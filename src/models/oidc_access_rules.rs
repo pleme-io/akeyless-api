@@ -20,9 +20,6 @@ pub struct OidcAccessRules {
     /// Audience claim to be used as part of the authentication flow. In case set, it must match the one configured on the Identity Provider's Application
     #[serde(rename = "audience", skip_serializing_if = "Option::is_none")]
     pub audience: Option<String>,
-    /// AuthorizedGwClusterName binds the access method to a single GW cluster. When empty (or whitespace-only), GW-driven auth is disabled.
-    #[serde(rename = "authorized_gw_cluster_name", skip_serializing_if = "Option::is_none")]
-    pub authorized_gw_cluster_name: Option<String>,
     /// The claims that login is restricted to.
     #[serde(rename = "bound_claims", skip_serializing_if = "Option::is_none")]
     pub bound_claims: Option<Vec<models::OidcCustomClaim>>,
@@ -55,7 +52,6 @@ impl OidcAccessRules {
         OidcAccessRules {
             allowed_redirect_uris: None,
             audience: None,
-            authorized_gw_cluster_name: None,
             bound_claims: None,
             client_id: None,
             client_secret: None,

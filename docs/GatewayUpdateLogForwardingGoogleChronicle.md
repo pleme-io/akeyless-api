@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **log_type** | Option<**String**> | Google chronicle log type | [optional]
 **output_format** | Option<**String**> | Logs format [text/json] | [optional][default to text]
 **pull_interval** | Option<**String**> | Pull interval in seconds | [optional][default to 10]
-**region** | Option<**String**> | Google chronicle region [eu_multi_region/london/us_multi_region/singapore/tel_aviv/toronto/sydney/frankfurt/zurich/dammam/mumbai/tokyo] | [optional]
+**region** | Option<**String**> | Google chronicle region [eu_multi_region/london/us_multi_region/singapore/tel_aviv] | [optional]
 **token** | Option<**String**> | Authentication token (see `/auth` and `/configure`) | [optional]
 **uid_token** | Option<**String**> | The universal identity token, Required only for universal_identity authentication | [optional]
 

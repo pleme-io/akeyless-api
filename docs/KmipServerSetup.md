@@ -5,7 +5,6 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **certificate_ttl** | Option<**i64**> | Server certificate TTL in days | [optional][default to 90]
-**expiration_event_in** | Option<**Vec<String>**> | How many days before the expiration of the certificate would you like to be notified. | [optional]
 **hostname** | **String** | Hostname | 
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]
 **root** | **String** | Root path of KMIP Resources | 

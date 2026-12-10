@@ -55,7 +55,7 @@ pub struct CreateRotatedSecret {
     /// Create a new access key without deleting the old key from AWS for backup (relevant only for AWS) [true/false]
     #[serde(rename = "grace-rotation", skip_serializing_if = "Option::is_none")]
     pub grace_rotation: Option<String>,
-    /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
+    /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for Secure Remote Access of ssh cert issuer, ldap rotated secret and ldap dynamic secret
     #[serde(rename = "host-provider", skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
     /// Set output format to JSON
@@ -64,15 +64,6 @@ pub struct CreateRotatedSecret {
     /// The name of a key that used to encrypt the secret value (if empty, the account default protectionKey key will be used)
     #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
-    /// Lock this secret for read/update while an SRA session is active
-    #[serde(rename = "lock-during-sra-session", skip_serializing_if = "Option::is_none")]
-    pub lock_during_sra_session: Option<String>,
-    /// Lock this secret after each successful value read
-    #[serde(rename = "lock-on-read", skip_serializing_if = "Option::is_none")]
-    pub lock_on_read: Option<String>,
-    /// Lock TTL in minutes
-    #[serde(rename = "lock-ttl", skip_serializing_if = "Option::is_none")]
-    pub lock_ttl: Option<String>,
     /// Deprecated - use description
     #[serde(rename = "metadata", skip_serializing_if = "Option::is_none")]
     pub metadata: Option<String>,
@@ -82,12 +73,9 @@ pub struct CreateRotatedSecret {
     /// The length of the password to be generated
     #[serde(rename = "password-length", skip_serializing_if = "Option::is_none")]
     pub password_length: Option<String>,
-    /// StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.
+    /// Rotate the value of the secret after SRA session ends [true/false]
     #[serde(rename = "rotate-after-disconnect", skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
-    /// Rotate this secret after it is unlocked
-    #[serde(rename = "rotate-on-unlock", skip_serializing_if = "Option::is_none")]
-    pub rotate_on_unlock: Option<String>,
     /// rotated-username password (relevant only for rotator-type=password)
     #[serde(rename = "rotated-password", skip_serializing_if = "Option::is_none")]
     pub rotated_password: Option<String>,
@@ -138,9 +126,6 @@ pub struct CreateRotatedSecret {
     /// Enable/Disable secure remote access [true/false]
     #[serde(rename = "secure-access-enable", skip_serializing_if = "Option::is_none")]
     pub secure_access_enable: Option<String>,
-    /// Enforce connections only to allowed SRA hosts
-    #[serde(rename = "secure-access-enforce-hosts-restriction", skip_serializing_if = "Option::is_none")]
-    pub secure_access_enforce_hosts_restriction: Option<bool>,
     /// Target servers for connections (In case of Linked Target association, host(s) will inherit Linked Target hosts - Relevant only for Dynamic Secrets/producers)
     #[serde(rename = "secure-access-host", skip_serializing_if = "Option::is_none")]
     pub secure_access_host: Option<Vec<String>>,
@@ -174,7 +159,7 @@ pub struct CreateRotatedSecret {
     /// Add tags attached to this object
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
-    /// A list of targets to be associated with an SRA item, To specify multiple targets use argument multiple times
+    /// A list of linked targets to be associated, Relevant only for Secure Remote Access for ssh cert issuer, ldap rotated secret and ldap dynamic secret, To specify multiple targets use argument multiple times
     #[serde(rename = "target", skip_serializing_if = "Option::is_none")]
     pub target: Option<Vec<String>>,
     /// Target name
@@ -215,14 +200,10 @@ impl CreateRotatedSecret {
             host_provider: None,
             json: None,
             key: None,
-            lock_during_sra_session: None,
-            lock_on_read: None,
-            lock_ttl: None,
             metadata: None,
             name,
             password_length: None,
             rotate_after_disconnect: None,
-            rotate_on_unlock: None,
             rotated_password: None,
             rotated_username: None,
             rotation_hour: None,
@@ -240,7 +221,6 @@ impl CreateRotatedSecret {
             secure_access_db_schema: None,
             secure_access_disable_concurrent_connections: None,
             secure_access_enable: None,
-            secure_access_enforce_hosts_restriction: None,
             secure_access_host: None,
             secure_access_rdp_domain: None,
             secure_access_rdp_user: None,

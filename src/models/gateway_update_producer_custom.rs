@@ -17,9 +17,6 @@ pub struct GatewayUpdateProducerCustom {
     /// Define rotation interval in days
     #[serde(rename = "admin-rotation-interval-days", skip_serializing_if = "Option::is_none")]
     pub admin_rotation_interval_days: Option<i64>,
-    /// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
-    #[serde(rename = "ara-enabled", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub ara_enabled: Option<Option<bool>>,
     /// URL of an endpoint that implements /sync/create method, for example https://webhook.example.com/sync/create
     #[serde(rename = "create-sync-url")]
     pub create_sync_url: String,
@@ -29,15 +26,6 @@ pub struct GatewayUpdateProducerCustom {
     /// Should admin credentials be rotated
     #[serde(rename = "enable-admin-rotation", skip_serializing_if = "Option::is_none")]
     pub enable_admin_rotation: Option<bool>,
-    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
-    #[serde(rename = "enable-agentic-runtime-authority", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub enable_agentic_runtime_authority: Option<Option<bool>>,
-    /// Turns on AI Quorum checks for this item.
-    #[serde(rename = "enable-ai-quorum", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub enable_ai_quorum: Option<Option<bool>>,
-    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
-    #[serde(rename = "input-rule", skip_serializing_if = "Option::is_none")]
-    pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
     #[serde(rename = "item-custom-fields", skip_serializing_if = "Option::is_none")]
     pub item_custom_fields: Option<std::collections::HashMap<String, String>>,
@@ -50,9 +38,6 @@ pub struct GatewayUpdateProducerCustom {
     /// Dynamic secret name
     #[serde(rename = "new-name", skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
-    #[serde(rename = "output-rule", skip_serializing_if = "Option::is_none")]
-    pub output_rule: Option<Vec<String>>,
     /// Secret payload to be sent with each create/revoke webhook request
     #[serde(rename = "payload", skip_serializing_if = "Option::is_none")]
     pub payload: Option<String>,
@@ -65,9 +50,6 @@ pub struct GatewayUpdateProducerCustom {
     /// URL of an endpoint that implements /sync/rotate method, for example https://webhook.example.com/sync/rotate
     #[serde(rename = "rotate-sync-url", skip_serializing_if = "Option::is_none")]
     pub rotate_sync_url: Option<String>,
-    /// If set, dry-run will be skipped [true/false]
-    #[serde(rename = "skip-dry-run", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub skip_dry_run: Option<Option<bool>>,
     /// Add tags attached to this object
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
@@ -90,23 +72,17 @@ impl GatewayUpdateProducerCustom {
     pub fn new(create_sync_url: String, name: String, revoke_sync_url: String) -> GatewayUpdateProducerCustom {
         GatewayUpdateProducerCustom {
             admin_rotation_interval_days: None,
-            ara_enabled: None,
             create_sync_url,
             delete_protection: None,
             enable_admin_rotation: None,
-            enable_agentic_runtime_authority: None,
-            enable_ai_quorum: None,
-            input_rule: None,
             item_custom_fields: None,
             json: None,
             name,
             new_name: None,
-            output_rule: None,
             payload: None,
             producer_encryption_key_name: None,
             revoke_sync_url,
             rotate_sync_url: None,
-            skip_dry_run: None,
             tags: None,
             timeout_sec: None,
             token: None,

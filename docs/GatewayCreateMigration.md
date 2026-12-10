@@ -42,14 +42,10 @@ Name | Type | Description | Notes
 **conjur_api_key** | Option<**String**> | Conjur API Key for the specified user (relevant only for Conjur migration). | [optional]
 **conjur_url** | Option<**String**> | Conjur server base URL (relevant only for Conjur migration). If conjur-url is HTTPS and Conjur uses a private CA/self-signed certificate, make the CA bundle available on the Gateway and set CONJUR_SSL_CERT_PATH to its path. | [optional]
 **conjur_username** | Option<**String**> | Conjur username used to authenticate (relevant only for Conjur migration). | [optional]
-**delete_remote** | Option<**bool**> | Delete the secret from the remote target as well, relevant only when usc-name is not empty (relevant only for HasiCorp Vault migration) | [optional]
-**enable_password_policy** | Option<**String**> | Enable password policy for rotated secrets created for Local and Domain users (Relevant only for Active Directory migration) | [optional][default to false]
-**exclude_hosts** | Option<**String**> | A comma separated list of IPs, CIDR ranges, or DNS names to exclude from the scan | [optional]
 **expiration_event_in** | Option<**Vec<String>**> | How many days before the expiration of the certificate would you like to be notified. | [optional]
 **gcp_key** | Option<**String**> | Base64-encoded GCP Service Account private key text with sufficient permissions to Secrets Manager, Minimum required permission is Secret Manager Secret Accessor, e.g. 'roles/secretmanager.secretAccessor' (relevant only for GCP migration) | [optional]
 **gcp_project_id** | Option<**String**> | GCP Project ID (cross-project override) | [optional]
 **hashi_json** | Option<**String**> | Import secret key as json value or independent secrets (relevant only for HasiCorp Vault migration) [true/false] | [optional][default to true]
-**hashi_metadata_mode** | Option<**String**> | Controls the amount of HashiCorp Vault secret metadata migrated with each secret value. Options: none|minimal|full | [optional]
 **hashi_ns** | Option<**Vec<String>**> | HashiCorp Vault Namespaces is a comma-separated list of namespaces which need to be imported into Akeyless Vault. For every provided namespace, all its child namespaces are imported as well, e.g. nmsp/subnmsp1/subnmsp2,nmsp/anothernmsp. By default, import all namespaces (relevant only for HasiCorp Vault migration) | [optional]
 **hashi_token** | Option<**String**> | HashiCorp Vault access token with sufficient permissions to preform list & read operations on secrets objects (relevant only for HasiCorp Vault migration) | [optional]
 **hashi_url** | Option<**String**> | HashiCorp Vault API URL, e.g. https://vault-mgr01:8200 (relevant only for HasiCorp Vault migration) | [optional]
@@ -65,10 +61,8 @@ Name | Type | Description | Notes
 **k8s_url** | Option<**String**> | K8s API Server URL, e.g. https://k8s-api.mycompany.com:6443 (relevant only for K8s migration) | [optional]
 **k8s_username** | Option<**String**> | For Password Authentication method K8s Client username with sufficient permission to list and get secrets in the namespace(s) you selected (relevant only for K8s migration with Password Authentication method) | [optional]
 **name** | **String** | Migration name | 
-**password_length** | Option<**String**> | The length of the password to be generated (between 8 and 50). Relevant only for Active Directory migration when enable-password-policy is true. | [optional]
 **port_ranges** | Option<**String**> | A comma separated list of port ranges Examples: \"80,443\" or \"80,443,8080-8090\" or \"443\" | [optional][default to 443]
 **protection_key** | Option<**String**> | The name of the key that protects the classic key value (if empty, the account default key will be used) | [optional]
-**schedule_sync** | Option<**String**> | Runs the migration automatically on the specified schedule in UTC. Accepts standard cron syntax. Limited to at most once every 24 hours. | [optional]
 **si_auto_rotate** | Option<**String**> | Enable/Disable automatic/recurrent rotation for migrated secrets. Default is false: only manual rotation is allowed for migrated secrets. If set to true, this command should be combined with --si-rotation-interval and --si-rotation-hour parameters (Relevant only for Server Inventory migration) | [optional]
 **si_rotation_hour** | Option<**i32**> | The hour of the scheduled rotation in UTC (Relevant only for Server Inventory migration) | [optional]
 **si_rotation_interval** | Option<**i32**> | The number of days to wait between every automatic rotation [1-365] (Relevant only for Server Inventory migration) | [optional]
@@ -77,13 +71,10 @@ Name | Type | Description | Notes
 **si_user_groups** | Option<**String**> | Comma-separated list of groups to migrate users from. If empty, all users from all groups will be migrated (Relevant only for Server Inventory migration) | [optional]
 **si_users_ignore** | Option<**String**> | Comma-separated list of Local Users which should not be migrated (Relevant only for Server Inventory migration) | [optional]
 **si_users_path_template** | **String** | Path location template for migrating users as Rotated Secrets e.g.: .../Users/{{COMPUTER_NAME}}/{{USERNAME}} (Relevant only for Server Inventory migration) | 
-**skip_dry_run** | Option<**String**> | Skip dry-run validation for rotated secrets created for Local and Domain users (Relevant only for Active Directory migration) | [optional][default to false]
 **target_location** | **String** | Target location in Akeyless for imported secrets | 
-**target_name** | Option<**String**> | Name of existing target to use to create the migration | [optional]
 **token** | Option<**String**> | Authentication token (see `/auth` and `/configure`) | [optional]
 **r#type** | Option<**String**> | Migration type (hashi/aws/gcp/k8s/azure_kv/conjur/active_directory/server_inventory/certificate) | [optional]
 **uid_token** | Option<**String**> | The universal identity token, Required only for universal_identity authentication | [optional]
-**usc_name** | Option<**String**> | Universal Secret Connector name | [optional]
 **use_gw_cloud_identity** | Option<**bool**> | Use the GW's Cloud IAM | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

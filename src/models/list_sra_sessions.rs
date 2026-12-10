@@ -11,15 +11,12 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ListSraSessions : listSRASessions is a command that returns the sra sessions the caller is entitled to see
+/// ListSraSessions : listSRASessions is a command that returns sra sessions of the given user
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ListSraSessions {
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
-    /// Next page reference
-    #[serde(rename = "pagination-token", skip_serializing_if = "Option::is_none")]
-    pub pagination_token: Option<String>,
     /// session resource type. In case it is empty, all resources type will be returned. options: [mysql, k8s, ssh, mongodb, mssql, postgres, aws, eks, gke, rdp]
     #[serde(rename = "resource-type", skip_serializing_if = "Option::is_none")]
     pub resource_type: Option<Vec<String>>,
@@ -35,11 +32,10 @@ pub struct ListSraSessions {
 }
 
 impl ListSraSessions {
-    /// listSRASessions is a command that returns the sra sessions the caller is entitled to see
+    /// listSRASessions is a command that returns sra sessions of the given user
     pub fn new() -> ListSraSessions {
         ListSraSessions {
             json: None,
-            pagination_token: None,
             resource_type: None,
             status_type: None,
             token: None,

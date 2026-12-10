@@ -4,7 +4,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**file_info** | Option<[**models::FileInfo**](FileInfo.md)> |  | [optional]
 **format** | Option<**String**> | StaticSecretFormat defines the format of static secret (e.g. Text) | [optional]
 **max_versions** | Option<**i64**> |  | [optional]
 **notify_on_change_event** | Option<**bool**> |  | [optional]

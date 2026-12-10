@@ -14,8 +14,6 @@ use serde::{Deserialize, Serialize};
 /// RotatedSecretDetailsInfo : RotatedSecretDetailsInfo The rotated secret rotator info
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct RotatedSecretDetailsInfo {
-    #[serde(rename = "aws_user_name", skip_serializing_if = "Option::is_none")]
-    pub aws_user_name: Option<String>,
     #[serde(rename = "delete_previous_version_in_days", skip_serializing_if = "Option::is_none")]
     pub delete_previous_version_in_days: Option<i32>,
     #[serde(rename = "enable_custom_password_policy", skip_serializing_if = "Option::is_none")]
@@ -32,9 +30,6 @@ pub struct RotatedSecretDetailsInfo {
     pub gw_cluster_id: Option<i64>,
     #[serde(rename = "iis_apps_details", skip_serializing_if = "Option::is_none")]
     pub iis_apps_details: Option<Vec<models::WindowsService>>,
-    /// SSHKeyAlgorithm identifies the key algorithm an SSH rotated secret uses. Kept apart from Algorithm, which is an encryption-key enum and has no ECDSA-384 or ECDSA-521.
-    #[serde(rename = "key_algorithm", skip_serializing_if = "Option::is_none")]
-    pub key_algorithm: Option<String>,
     #[serde(rename = "last_rotation_error", skip_serializing_if = "Option::is_none")]
     pub last_rotation_error: Option<String>,
     #[serde(rename = "managed_by_akeyless", skip_serializing_if = "Option::is_none")]
@@ -45,9 +40,6 @@ pub struct RotatedSecretDetailsInfo {
     pub next_auto_rotate_type: Option<String>,
     #[serde(rename = "number_of_versions_to_save", skip_serializing_if = "Option::is_none")]
     pub number_of_versions_to_save: Option<i32>,
-    /// PublicKey is the OpenSSH authorized_keys line for an SSH rotated secret. Stored in the clear on item attributes so describe-item can return it under list permission.
-    #[serde(rename = "public_key", skip_serializing_if = "Option::is_none")]
-    pub public_key: Option<String>,
     #[serde(rename = "public_key_remote_path", skip_serializing_if = "Option::is_none")]
     pub public_key_remote_path: Option<String>,
     #[serde(rename = "rotation_hour", skip_serializing_if = "Option::is_none")]
@@ -67,8 +59,6 @@ pub struct RotatedSecretDetailsInfo {
     pub same_password: Option<bool>,
     #[serde(rename = "services_details", skip_serializing_if = "Option::is_none")]
     pub services_details: Option<Vec<models::WindowsService>>,
-    #[serde(rename = "skip_dry_run", skip_serializing_if = "Option::is_none")]
-    pub skip_dry_run: Option<bool>,
     #[serde(rename = "timeout_seconds", skip_serializing_if = "Option::is_none")]
     pub timeout_seconds: Option<i64>,
 }
@@ -77,7 +67,6 @@ impl RotatedSecretDetailsInfo {
     /// RotatedSecretDetailsInfo The rotated secret rotator info
     pub fn new() -> RotatedSecretDetailsInfo {
         RotatedSecretDetailsInfo {
-            aws_user_name: None,
             delete_previous_version_in_days: None,
             enable_custom_password_policy: None,
             grace_rotation: None,
@@ -86,13 +75,11 @@ impl RotatedSecretDetailsInfo {
             grace_rotation_timing: None,
             gw_cluster_id: None,
             iis_apps_details: None,
-            key_algorithm: None,
             last_rotation_error: None,
             managed_by_akeyless: None,
             max_versions: None,
             next_auto_rotate_type: None,
             number_of_versions_to_save: None,
-            public_key: None,
             public_key_remote_path: None,
             rotation_hour: None,
             rotation_interval_min: None,
@@ -102,7 +89,6 @@ impl RotatedSecretDetailsInfo {
             rotator_type: None,
             same_password: None,
             services_details: None,
-            skip_dry_run: None,
             timeout_seconds: None,
         }
     }

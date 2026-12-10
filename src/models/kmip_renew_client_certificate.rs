@@ -13,9 +13,6 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KmipRenewClientCertificate {
-    /// Client certificate TTL in days. If unset, the existing client TTL is kept.
-    #[serde(rename = "certificate-ttl", skip_serializing_if = "Option::is_none")]
-    pub certificate_ttl: Option<i64>,
     #[serde(rename = "client-id", skip_serializing_if = "Option::is_none")]
     pub client_id: Option<String>,
     /// Set output format to JSON
@@ -34,7 +31,6 @@ pub struct KmipRenewClientCertificate {
 impl KmipRenewClientCertificate {
     pub fn new() -> KmipRenewClientCertificate {
         KmipRenewClientCertificate {
-            certificate_ttl: None,
             client_id: None,
             json: None,
             name: None,

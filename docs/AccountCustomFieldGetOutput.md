@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **account_id** | Option<**String**> |  | [optional]
 **creation_date** | Option<**String**> |  | [optional]
-**deletion_date** | Option<**String**> |  | [optional]
+**deletion_date** | Option<[**models::NullTime**](NullTime.md)> |  | [optional]
 **id** | Option<**i64**> |  | [optional]
 **modification_date** | Option<**String**> |  | [optional]
 **name** | Option<**String**> |  | [optional]

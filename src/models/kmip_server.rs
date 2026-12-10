@@ -17,16 +17,12 @@ pub struct KmipServer {
     pub active: Option<bool>,
     #[serde(rename = "ca", skip_serializing_if = "Option::is_none")]
     pub ca: Option<Vec<i32>>,
-    #[serde(rename = "cas", skip_serializing_if = "Option::is_none")]
-    pub cas: Option<Vec<models::Kmipca>>,
     #[serde(rename = "certificate", skip_serializing_if = "Option::is_none")]
     pub certificate: Option<Vec<i32>>,
     #[serde(rename = "certificate_issue_date", skip_serializing_if = "Option::is_none")]
     pub certificate_issue_date: Option<String>,
     #[serde(rename = "certificate_ttl_in_seconds", skip_serializing_if = "Option::is_none")]
     pub certificate_ttl_in_seconds: Option<i64>,
-    #[serde(rename = "expiration_events", skip_serializing_if = "Option::is_none")]
-    pub expiration_events: Option<Vec<models::CertificateExpirationEvent>>,
     #[serde(rename = "hostname", skip_serializing_if = "Option::is_none")]
     pub hostname: Option<String>,
     #[serde(rename = "root", skip_serializing_if = "Option::is_none")]
@@ -38,11 +34,9 @@ impl KmipServer {
         KmipServer {
             active: None,
             ca: None,
-            cas: None,
             certificate: None,
             certificate_issue_date: None,
             certificate_ttl_in_seconds: None,
-            expiration_events: None,
             hostname: None,
             root: None,
         }

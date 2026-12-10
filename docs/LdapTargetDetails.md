@@ -11,7 +11,6 @@ Name | Type | Description | Notes
 **ldap_certificate** | Option<**String**> |  | [optional]
 **ldap_token_expiration** | Option<**String**> |  | [optional]
 **ldap_url** | Option<**String**> |  | [optional]
-**ldap_username** | Option<**String**> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

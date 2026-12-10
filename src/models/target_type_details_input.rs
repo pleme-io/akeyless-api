@@ -13,42 +13,22 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TargetTypeDetailsInput {
-    #[serde(rename = "aerospike_target_details", skip_serializing_if = "Option::is_none")]
-    pub aerospike_target_details: Option<Box<models::AerospikeTargetDetails>>,
-    #[serde(rename = "alicloud_target_details", skip_serializing_if = "Option::is_none")]
-    pub alicloud_target_details: Option<Box<models::AliCloudTargetDetails>>,
-    #[serde(rename = "anthropic_target_details", skip_serializing_if = "Option::is_none")]
-    pub anthropic_target_details: Option<Box<models::AnthropicTargetDetails>>,
     #[serde(rename = "artifactory_target_details", skip_serializing_if = "Option::is_none")]
     pub artifactory_target_details: Option<Box<models::ArtifactoryTargetDetails>>,
-    #[serde(rename = "atlassian_target_details", skip_serializing_if = "Option::is_none")]
-    pub atlassian_target_details: Option<Box<models::AtlassianTargetDetails>>,
     #[serde(rename = "aws_target_details", skip_serializing_if = "Option::is_none")]
     pub aws_target_details: Option<Box<models::AwsTargetDetails>>,
     #[serde(rename = "azure_target_details", skip_serializing_if = "Option::is_none")]
     pub azure_target_details: Option<Box<models::AzureTargetDetails>>,
-    #[serde(rename = "bedrock_target_details", skip_serializing_if = "Option::is_none")]
-    pub bedrock_target_details: Option<Box<models::BedrockTargetDetails>>,
     #[serde(rename = "chef_target_details", skip_serializing_if = "Option::is_none")]
     pub chef_target_details: Option<Box<models::ChefTargetDetails>>,
-    #[serde(rename = "cloudflare_target_details", skip_serializing_if = "Option::is_none")]
-    pub cloudflare_target_details: Option<Box<models::CloudflareTargetDetails>>,
-    #[serde(rename = "custom_dns_target_details", skip_serializing_if = "Option::is_none")]
-    pub custom_dns_target_details: Option<Box<models::CustomDnsTargetDetails>>,
-    #[serde(rename = "custom_llm_target_details", skip_serializing_if = "Option::is_none")]
-    pub custom_llm_target_details: Option<Box<models::CustomLlmTargetDetails>>,
     #[serde(rename = "custom_target_details", skip_serializing_if = "Option::is_none")]
     pub custom_target_details: Option<Box<models::CustomTargetDetails>>,
     #[serde(rename = "db_target_details", skip_serializing_if = "Option::is_none")]
     pub db_target_details: Option<Box<models::DbTargetDetails>>,
-    #[serde(rename = "digicert_target_details", skip_serializing_if = "Option::is_none")]
-    pub digicert_target_details: Option<Box<models::DigiCertTargetDetails>>,
     #[serde(rename = "dockerhub_target_details", skip_serializing_if = "Option::is_none")]
     pub dockerhub_target_details: Option<Box<models::DockerhubTargetDetails>>,
     #[serde(rename = "eks_target_details", skip_serializing_if = "Option::is_none")]
     pub eks_target_details: Option<Box<models::EksTargetDetails>>,
-    #[serde(rename = "f5_big_ip_target_details", skip_serializing_if = "Option::is_none")]
-    pub f5_big_ip_target_details: Option<Box<models::F5BigIpTargetDetails>>,
     #[serde(rename = "gcp_target_details", skip_serializing_if = "Option::is_none")]
     pub gcp_target_details: Option<Box<models::GcpTargetDetails>>,
     #[serde(rename = "gemini_target_details", skip_serializing_if = "Option::is_none")]
@@ -65,14 +45,8 @@ pub struct TargetTypeDetailsInput {
     pub globalsign_target_details: Option<Box<models::GlobalSignGccTargetDetails>>,
     #[serde(rename = "godaddy_target_details", skip_serializing_if = "Option::is_none")]
     pub godaddy_target_details: Option<Box<models::GodaddyTargetDetails>>,
-    #[serde(rename = "google_trust_target_details", skip_serializing_if = "Option::is_none")]
-    pub google_trust_target_details: Option<Box<models::GoogleTrustTargetDetails>>,
-    #[serde(rename = "grok_target_details", skip_serializing_if = "Option::is_none")]
-    pub grok_target_details: Option<Box<models::GrokTargetDetails>>,
     #[serde(rename = "hashi_vault_target_details", skip_serializing_if = "Option::is_none")]
     pub hashi_vault_target_details: Option<Box<models::HashiVaultTargetDetails>>,
-    #[serde(rename = "keycloak_target_details", skip_serializing_if = "Option::is_none")]
-    pub keycloak_target_details: Option<Box<models::KeycloakTargetDetails>>,
     #[serde(rename = "ldap_target_details", skip_serializing_if = "Option::is_none")]
     pub ldap_target_details: Option<Box<models::LdapTargetDetails>>,
     #[serde(rename = "letsencrypt_target_details", skip_serializing_if = "Option::is_none")]
@@ -83,8 +57,6 @@ pub struct TargetTypeDetailsInput {
     pub mongo_db_target_details: Option<Box<models::MongoDbTargetDetails>>,
     #[serde(rename = "native_k8s_target_details", skip_serializing_if = "Option::is_none")]
     pub native_k8s_target_details: Option<Box<models::NativeK8sTargetDetails>>,
-    #[serde(rename = "okta_target_details", skip_serializing_if = "Option::is_none")]
-    pub okta_target_details: Option<Box<models::OktaTargetDetails>>,
     #[serde(rename = "openai_target_details", skip_serializing_if = "Option::is_none")]
     pub openai_target_details: Option<Box<models::OpenAiTargetDetails>>,
     #[serde(rename = "ping_target_details", skip_serializing_if = "Option::is_none")]
@@ -112,24 +84,14 @@ pub struct TargetTypeDetailsInput {
 impl TargetTypeDetailsInput {
     pub fn new() -> TargetTypeDetailsInput {
         TargetTypeDetailsInput {
-            aerospike_target_details: None,
-            alicloud_target_details: None,
-            anthropic_target_details: None,
             artifactory_target_details: None,
-            atlassian_target_details: None,
             aws_target_details: None,
             azure_target_details: None,
-            bedrock_target_details: None,
             chef_target_details: None,
-            cloudflare_target_details: None,
-            custom_dns_target_details: None,
-            custom_llm_target_details: None,
             custom_target_details: None,
             db_target_details: None,
-            digicert_target_details: None,
             dockerhub_target_details: None,
             eks_target_details: None,
-            f5_big_ip_target_details: None,
             gcp_target_details: None,
             gemini_target_details: None,
             github_target_details: None,
@@ -138,16 +100,12 @@ impl TargetTypeDetailsInput {
             globalsign_atlas_target_details: None,
             globalsign_target_details: None,
             godaddy_target_details: None,
-            google_trust_target_details: None,
-            grok_target_details: None,
             hashi_vault_target_details: None,
-            keycloak_target_details: None,
             ldap_target_details: None,
             letsencrypt_target_details: None,
             linked_target_details: None,
             mongo_db_target_details: None,
             native_k8s_target_details: None,
-            okta_target_details: None,
             openai_target_details: None,
             ping_target_details: None,
             rabbit_mq_target_details: None,

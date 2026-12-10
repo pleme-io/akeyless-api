@@ -25,7 +25,7 @@ pub struct SetRoleRule {
     /// The role name to be updated
     #[serde(rename = "role-name")]
     pub role_name: String,
-    /// item-rule, target-rule, role-rule, auth-method-rule, search-rule, reports-rule, gw-reports-rule, sra-reports-rule, ara-reports-rule, sra-rule, ara-rule
+    /// item-rule, target-rule, role-rule, auth-method-rule, search-rule, reports-rule, gw-reports-rule or sra-reports-rule, sra-rule
     #[serde(rename = "rule-type", skip_serializing_if = "Option::is_none")]
     pub rule_type: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)

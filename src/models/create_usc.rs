@@ -14,9 +14,6 @@ use serde::{Deserialize, Serialize};
 /// CreateUsc : CreateUSC is a command that creates a Universal Secrets Connector
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CreateUsc {
-    /// The AWS Organization ID to use for a multi-account connector. Requires a target in the AWS Management Account or a delegated administrator account.
-    #[serde(rename = "aws-organization-id", skip_serializing_if = "Option::is_none")]
-    pub aws_organization_id: Option<String>,
     /// Azure Key Vault name (Relevant only for Azure targets)
     #[serde(rename = "azure-kv-name", skip_serializing_if = "Option::is_none")]
     pub azure_kv_name: Option<String>,
@@ -29,18 +26,9 @@ pub struct CreateUsc {
     /// The environments in repo-name/environment-name format, comma-separated (only relevant for: github-scope=repository-environment)
     #[serde(rename = "environment-names", skip_serializing_if = "Option::is_none")]
     pub environment_names: Option<String>,
-    /// GCP Folder ID (Relevant only for GCP targets with folder scope)
-    #[serde(rename = "gcp-folder-id", skip_serializing_if = "Option::is_none")]
-    pub gcp_folder_id: Option<String>,
-    /// GCP Organization ID (Relevant only for GCP targets with folder or organization scope)
-    #[serde(rename = "gcp-organization-id", skip_serializing_if = "Option::is_none")]
-    pub gcp_organization_id: Option<String>,
-    /// GCP Project ID to manage secrets in (Relevant only for GCP targets with project scope). If empty, the project is taken from the target.
+    /// GCP Project ID (Relevant only for GCP targets)
     #[serde(rename = "gcp-project-id", skip_serializing_if = "Option::is_none")]
     pub gcp_project_id: Option<String>,
-    /// The GCP USC scope [project/folder/organization]. With folder/organization, all projects under the folder/org are manageable. Relevant only for GCP targets. Defaults to project when empty.
-    #[serde(rename = "gcp-scope", skip_serializing_if = "Option::is_none")]
-    pub gcp_scope: Option<String>,
     /// GCP Secret Manager regions to query for regional secrets (comma-separated, e.g., us-east1,us-west1). Max 12 regions. Required when listing with object-type=regional-secrets.
     #[serde(rename = "gcp-sm-regions", skip_serializing_if = "Option::is_none")]
     pub gcp_sm_regions: Option<String>,
@@ -59,7 +47,7 @@ pub struct CreateUsc {
     /// Universal Secrets Connector name
     #[serde(rename = "name")]
     pub name: String,
-    /// The organization name to create the secret in
+    /// The organization name to create the secret in (only relevant for: github-scope=organization)
     #[serde(rename = "organization-name", skip_serializing_if = "Option::is_none")]
     pub organization_name: Option<String>,
     #[serde(rename = "repository-access", skip_serializing_if = "Option::is_none")]
@@ -82,30 +70,20 @@ pub struct CreateUsc {
     /// Prefix for all secrets created in AWS Secrets Manager
     #[serde(rename = "usc-prefix", skip_serializing_if = "Option::is_none")]
     pub usc_prefix: Option<String>,
-    /// Comma-separated list of tags to apply to all secrets created on the remote USC
-    #[serde(rename = "usc-tags", skip_serializing_if = "Option::is_none")]
-    pub usc_tags: Option<String>,
     /// Whether to filter the USC secret list using the specified usc-prefix [true/false]
     #[serde(rename = "use-prefix-as-filter", skip_serializing_if = "Option::is_none")]
     pub use_prefix_as_filter: Option<String>,
-    /// Filter the USC secret list by the value(s) of --usc-tags. [true|false]
-    #[serde(rename = "use-tags-as-filter", skip_serializing_if = "Option::is_none")]
-    pub use_tags_as_filter: Option<bool>,
 }
 
 impl CreateUsc {
     /// CreateUSC is a command that creates a Universal Secrets Connector
     pub fn new(name: String, target_to_associate: String) -> CreateUsc {
         CreateUsc {
-            aws_organization_id: None,
             azure_kv_name: None,
             delete_protection: None,
             description: None,
             environment_names: None,
-            gcp_folder_id: None,
-            gcp_organization_id: None,
             gcp_project_id: None,
-            gcp_scope: None,
             gcp_sm_regions: None,
             github_scope: None,
             item_custom_fields: None,
@@ -120,9 +98,7 @@ impl CreateUsc {
             token: None,
             uid_token: None,
             usc_prefix: None,
-            usc_tags: None,
             use_prefix_as_filter: None,
-            use_tags_as_filter: None,
         }
     }
 }

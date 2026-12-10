@@ -17,8 +17,6 @@ pub struct CacheConfigPart {
     pub cache_enable: Option<bool>,
     #[serde(rename = "cache_encryption_key", skip_serializing_if = "Option::is_none")]
     pub cache_encryption_key: Option<String>,
-    #[serde(rename = "cache_item_metadata", skip_serializing_if = "Option::is_none")]
-    pub cache_item_metadata: Option<bool>,
     #[serde(rename = "cache_ttl", skip_serializing_if = "Option::is_none")]
     pub cache_ttl: Option<String>,
     #[serde(rename = "new_proactive_cache_enable", skip_serializing_if = "Option::is_none")]
@@ -36,7 +34,6 @@ impl CacheConfigPart {
         CacheConfigPart {
             cache_enable: None,
             cache_encryption_key: None,
-            cache_item_metadata: None,
             cache_ttl: None,
             new_proactive_cache_enable: None,
             proactive_cache_dump_interval: None,

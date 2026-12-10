@@ -19,30 +19,18 @@ pub struct GetCertificateValue {
     /// Certificate display ID
     #[serde(rename = "display-id", skip_serializing_if = "Option::is_none")]
     pub display_id: Option<String>,
-    /// Format to download the certificate in [pem/pfx/jks], pfx/jks require a password
-    #[serde(rename = "format", skip_serializing_if = "Option::is_none")]
-    pub format: Option<String>,
     /// Retrieve the Secret value without checking the Gateway's cache [true/false]. This flag is only relevant when using the RestAPI
     #[serde(rename = "ignore-cache", skip_serializing_if = "Option::is_none")]
     pub ignore_cache: Option<String>,
-    /// If set, includes the private key in the pfx/jks file, only relevant when format is pfx or jks
-    #[serde(rename = "include-private-key", skip_serializing_if = "Option::is_none")]
-    pub include_private_key: Option<bool>,
     /// Token for getting the issued certificate
     #[serde(rename = "issuance-token", skip_serializing_if = "Option::is_none")]
     pub issuance_token: Option<String>,
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
-    /// If set, downloads only the leaf certificate instead of the full chain, only available for certificates issued with split certificate chain enabled
-    #[serde(rename = "leaf-only", skip_serializing_if = "Option::is_none")]
-    pub leaf_only: Option<bool>,
     /// Certificate name
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// Password to protect the pfx/jks file, required when format is pfx or jks
-    #[serde(rename = "password", skip_serializing_if = "Option::is_none")]
-    pub password: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -59,14 +47,10 @@ impl GetCertificateValue {
         GetCertificateValue {
             cert_issuer_name: None,
             display_id: None,
-            format: None,
             ignore_cache: None,
-            include_private_key: None,
             issuance_token: None,
             json: None,
-            leaf_only: None,
             name: None,
-            password: None,
             token: None,
             uid_token: None,
             version: None,

@@ -19,7 +19,7 @@ pub struct Configure {
     /// Access Key
     #[serde(rename = "access-key", skip_serializing_if = "Option::is_none")]
     pub access_key: Option<String>,
-    /// Access Type (access_key/password/azure_ad/saml/oidc/aws_iam/alicloud/gcp/k8s/cert/oci/kerberos)
+    /// Access Type (access_key/password/azure_ad/saml/oidc/aws_iam/gcp/k8s/cert)
     #[serde(rename = "access-type", skip_serializing_if = "Option::is_none")]
     pub access_type: Option<String>,
     /// Account id (relevant only for access-type=password where the email address is associated with more than one account)

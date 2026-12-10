@@ -26,9 +26,6 @@ pub struct UpdateAuthMethodUniversalIdentity {
     /// A CIDR whitelist with the IPs that the access is restricted to
     #[serde(rename = "bound-ips", skip_serializing_if = "Option::is_none")]
     pub bound_ips: Option<Vec<String>>,
-    /// Maximum child token ttl allowed in uid-create-child-token. A struct tag cannot hold a constant, so dft must stay equal to types.UniversalIdentityDefaultTTLChildLimit
-    #[serde(rename = "child-ttl-limit", skip_serializing_if = "Option::is_none")]
-    pub child_ttl_limit: Option<i32>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
@@ -62,24 +59,15 @@ pub struct UpdateAuthMethodUniversalIdentity {
     /// Auth Method new name
     #[serde(rename = "new-name", skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner and pass an empty value to clear it
-    #[serde(rename = "owner", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub owner: Option<Option<String>>,
-    /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]
+    /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca]
     #[serde(rename = "product-type", skip_serializing_if = "Option::is_none")]
     pub product_type: Option<Vec<String>>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
-    /// Maximum UID tree depth allowed (child of child of ...)
-    #[serde(rename = "tree-length", skip_serializing_if = "Option::is_none")]
-    pub tree_length: Option<i32>,
     /// Token ttl
     #[serde(rename = "ttl", skip_serializing_if = "Option::is_none")]
     pub ttl: Option<i32>,
-    /// Notify when this percent of the token TTL has elapsed (1-99).
-    #[serde(rename = "uid-expiration-event-at", skip_serializing_if = "Option::is_none")]
-    pub uid_expiration_event_at: Option<Vec<String>>,
     /// The universal identity token, Required only for universal_identity authentication
     #[serde(rename = "uid-token", skip_serializing_if = "Option::is_none")]
     pub uid_token: Option<String>,
@@ -93,7 +81,6 @@ impl UpdateAuthMethodUniversalIdentity {
             allowed_client_type: None,
             audit_logs_claims: None,
             bound_ips: None,
-            child_ttl_limit: None,
             delete_protection: None,
             deny_inheritance: None,
             deny_rotate: None,
@@ -105,12 +92,9 @@ impl UpdateAuthMethodUniversalIdentity {
             jwt_ttl: None,
             name,
             new_name: None,
-            owner: None,
             product_type: None,
             token: None,
-            tree_length: None,
             ttl: None,
-            uid_expiration_event_at: None,
             uid_token: None,
         }
     }

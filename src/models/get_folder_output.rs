@@ -34,8 +34,6 @@ pub struct GetFolderOutput {
     pub modification_date: Option<String>,
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
-    #[serde(rename = "usc_sync_configs", skip_serializing_if = "Option::is_none")]
-    pub usc_sync_configs: Option<Vec<models::FolderUscSyncConfig>>,
 }
 
 impl GetFolderOutput {
@@ -52,7 +50,6 @@ impl GetFolderOutput {
             metadata: None,
             modification_date: None,
             tags: None,
-            usc_sync_configs: None,
         }
     }
 }

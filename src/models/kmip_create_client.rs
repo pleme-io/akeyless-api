@@ -19,9 +19,6 @@ pub struct KmipCreateClient {
     /// Client certificate TTL in days
     #[serde(rename = "certificate-ttl", skip_serializing_if = "Option::is_none")]
     pub certificate_ttl: Option<i64>,
-    /// How many days before the expiration of the certificate would you like to be notified.
-    #[serde(rename = "expiration-event-in", skip_serializing_if = "Option::is_none")]
-    pub expiration_event_in: Option<Vec<String>>,
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
@@ -41,7 +38,6 @@ impl KmipCreateClient {
         KmipCreateClient {
             activate_keys_on_creation: None,
             certificate_ttl: None,
-            expiration_event_in: None,
             json: None,
             name,
             token: None,

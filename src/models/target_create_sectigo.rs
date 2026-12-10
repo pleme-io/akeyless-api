@@ -20,9 +20,6 @@ pub struct TargetCreateSectigo {
     /// Customer Uri of the Sectigo account
     #[serde(rename = "customer-uri")]
     pub customer_uri: String,
-    /// Protection from accidental deletion of this object [true/false]
-    #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
-    pub delete_protection: Option<String>,
     /// Description of the object
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
@@ -35,12 +32,6 @@ pub struct TargetCreateSectigo {
     /// The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)
     #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
-    /// Lock this secret after each successful value read
-    #[serde(rename = "lock-on-read", skip_serializing_if = "Option::is_none")]
-    pub lock_on_read: Option<String>,
-    /// Lock TTL in minutes
-    #[serde(rename = "lock-ttl", skip_serializing_if = "Option::is_none")]
-    pub lock_ttl: Option<String>,
     /// Set the maximum number of versions, limited by the account settings defaults.
     #[serde(rename = "max-versions", skip_serializing_if = "Option::is_none")]
     pub max_versions: Option<String>,
@@ -53,9 +44,6 @@ pub struct TargetCreateSectigo {
     /// Password of the Sectigo account user
     #[serde(rename = "password")]
     pub password: String,
-    /// Rotate this secret after it is unlocked
-    #[serde(rename = "rotate-on-unlock", skip_serializing_if = "Option::is_none")]
-    pub rotate_on_unlock: Option<String>,
     /// Timeout waiting for certificate validation in Duration format (1h - 1 Hour, 20m - 20 Minutes, 33m3s - 33 Minutes and 3 Seconds), maximum 1h.
     #[serde(rename = "timeout", skip_serializing_if = "Option::is_none")]
     pub timeout: Option<String>,
@@ -76,18 +64,14 @@ impl TargetCreateSectigo {
         TargetCreateSectigo {
             certificate_profile_id,
             customer_uri,
-            delete_protection: None,
             description: None,
             external_requester,
             json: None,
             key: None,
-            lock_on_read: None,
-            lock_ttl: None,
             max_versions: None,
             name,
             organization_id,
             password,
-            rotate_on_unlock: None,
             timeout: None,
             token: None,
             uid_token: None,

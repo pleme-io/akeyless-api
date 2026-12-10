@@ -8,7 +8,6 @@ Name | Type | Description | Notes
 **ca_cert** | Option<**Vec<i32>**> |  | [optional]
 **certificate_issue_date** | Option<**String**> |  | [optional]
 **certificate_ttl_in_seconds** | Option<**i64**> |  | [optional]
-**expiration_events** | Option<[**Vec<models::CertificateExpirationEvent>**](CertificateExpirationEvent.md)> |  | [optional]
 **hostname** | Option<**String**> |  | [optional]
 **root** | Option<**String**> |  | [optional]
 

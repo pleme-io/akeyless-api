@@ -15,8 +15,6 @@ use serde::{Deserialize, Serialize};
 pub struct GetCertificateValueOutput {
     #[serde(rename = "certificate_pem", skip_serializing_if = "Option::is_none")]
     pub certificate_pem: Option<String>,
-    #[serde(rename = "encoded_certificate", skip_serializing_if = "Option::is_none")]
-    pub encoded_certificate: Option<String>,
     #[serde(rename = "private_key_pem", skip_serializing_if = "Option::is_none")]
     pub private_key_pem: Option<String>,
 }
@@ -25,7 +23,6 @@ impl GetCertificateValueOutput {
     pub fn new() -> GetCertificateValueOutput {
         GetCertificateValueOutput {
             certificate_pem: None,
-            encoded_certificate: None,
             private_key_pem: None,
         }
     }

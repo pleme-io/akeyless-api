@@ -21,8 +21,6 @@ pub struct WebBastionRdpRecord {
     pub compress: Option<bool>,
     #[serde(rename = "encryption_key", skip_serializing_if = "Option::is_none")]
     pub encryption_key: Option<String>,
-    #[serde(rename = "netapp", skip_serializing_if = "Option::is_none")]
-    pub netapp: Option<Box<models::NetappStorage>>,
     #[serde(rename = "recording_quality", skip_serializing_if = "Option::is_none")]
     pub recording_quality: Option<String>,
     #[serde(rename = "storage_type", skip_serializing_if = "Option::is_none")]
@@ -36,7 +34,6 @@ impl WebBastionRdpRecord {
             azure: None,
             compress: None,
             encryption_key: None,
-            netapp: None,
             recording_quality: None,
             storage_type: None,
         }

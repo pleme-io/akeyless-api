@@ -16,12 +16,6 @@ pub struct CreateRole {
     /// Allow this role to view analytics. Currently only 'none', 'own', 'all' values are supported, allowing associated auth methods to view reports produced by the same auth methods.
     #[serde(rename = "analytics-access", skip_serializing_if = "Option::is_none")]
     pub analytics_access: Option<String>,
-    /// Allow this role to approve Access Requests for items. Currently only 'none', 'scoped' and 'all' values are supported. The tier controls how broadly the approver may list Auth Methods; neither tier lets them grant permissions they do not already hold on the requested item or target.
-    #[serde(rename = "approve-access-request", skip_serializing_if = "Option::is_none")]
-    pub approve_access_request: Option<String>,
-    /// Allow this role to view Agentic Runtime Authority Dashboard. Currently only 'none', 'scoped', 'all' values are supported.
-    #[serde(rename = "ara-reports-access", skip_serializing_if = "Option::is_none")]
-    pub ara_reports_access: Option<String>,
     /// Allow this role to view audit logs. Currently only 'none', 'own', 'scoped' and 'all' values are supported, allowing associated auth methods to view audit logs produced by the same auth methods.
     #[serde(rename = "audit-access", skip_serializing_if = "Option::is_none")]
     pub audit_access: Option<String>,
@@ -46,9 +40,6 @@ pub struct CreateRole {
     /// Allow this role to view gw analytics. Currently only 'none', 'scoped', 'all' values are supported, allowing associated auth methods to view reports produced by the same auth methods.
     #[serde(rename = "gw-analytics-access", skip_serializing_if = "Option::is_none")]
     pub gw_analytics_access: Option<String>,
-    /// Allow this role to access Identity & Secrets Intelligence. Currently only 'none', 'scoped' and 'all' values are supported.
-    #[serde(rename = "isi-access", skip_serializing_if = "Option::is_none")]
-    pub isi_access: Option<String>,
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
@@ -67,9 +58,6 @@ pub struct CreateRole {
     /// The universal identity token, Required only for universal_identity authentication
     #[serde(rename = "uid-token", skip_serializing_if = "Option::is_none")]
     pub uid_token: Option<String>,
-    /// Allow this role to force-unlock locked secrets. Currently only 'none', 'scoped' and 'all' values are supported.
-    #[serde(rename = "unlock-secrets", skip_serializing_if = "Option::is_none")]
-    pub unlock_secrets: Option<String>,
     /// Allow this role to view Usage Report. Currently only 'none' and 'all' values are supported.
     #[serde(rename = "usage-reports-access", skip_serializing_if = "Option::is_none")]
     pub usage_reports_access: Option<String>,
@@ -79,8 +67,6 @@ impl CreateRole {
     pub fn new(name: String) -> CreateRole {
         CreateRole {
             analytics_access: None,
-            approve_access_request: None,
-            ara_reports_access: None,
             audit_access: None,
             comment: None,
             delete_protection: None,
@@ -89,14 +75,12 @@ impl CreateRole {
             event_forwarders_access: None,
             event_forwarders_name: None,
             gw_analytics_access: None,
-            isi_access: None,
             json: None,
             name,
             reverse_rbac_access: None,
             sra_reports_access: None,
             token: None,
             uid_token: None,
-            unlock_secrets: None,
             usage_reports_access: None,
         }
     }

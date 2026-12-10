@@ -41,12 +41,6 @@ pub struct UpdateLdapTarget {
     /// LDAP Server URL
     #[serde(rename = "ldap-url")]
     pub ldap_url: String,
-    /// Lock this secret after each successful value read
-    #[serde(rename = "lock-on-read", skip_serializing_if = "Option::is_none")]
-    pub lock_on_read: Option<String>,
-    /// Lock TTL in minutes
-    #[serde(rename = "lock-ttl", skip_serializing_if = "Option::is_none")]
-    pub lock_ttl: Option<String>,
     /// Set the maximum number of versions, limited by the account settings defaults.
     #[serde(rename = "max-versions", skip_serializing_if = "Option::is_none")]
     pub max_versions: Option<String>,
@@ -56,9 +50,6 @@ pub struct UpdateLdapTarget {
     /// New target name
     #[serde(rename = "new-name", skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Rotate this secret after it is unlocked
-    #[serde(rename = "rotate-on-unlock", skip_serializing_if = "Option::is_none")]
-    pub rotate_on_unlock: Option<String>,
     /// Set Ldap server type, Options:[OpenLDAP, ActiveDirectory]
     #[serde(rename = "server-type", skip_serializing_if = "Option::is_none")]
     pub server_type: Option<String>,
@@ -74,9 +65,6 @@ pub struct UpdateLdapTarget {
     /// Deprecated
     #[serde(rename = "update-version", skip_serializing_if = "Option::is_none")]
     pub update_version: Option<bool>,
-    /// Username returned for Rotated Secrets. Use the format required by your application, such as sAMAccountName, with or without the domain.
-    #[serde(rename = "username", skip_serializing_if = "Option::is_none")]
-    pub username: Option<String>,
 }
 
 impl UpdateLdapTarget {
@@ -92,18 +80,14 @@ impl UpdateLdapTarget {
             key: None,
             ldap_ca_cert: None,
             ldap_url,
-            lock_on_read: None,
-            lock_ttl: None,
             max_versions: None,
             name,
             new_name: None,
-            rotate_on_unlock: None,
             server_type: None,
             token: None,
             token_expiration: None,
             uid_token: None,
             update_version: None,
-            username: None,
         }
     }
 }

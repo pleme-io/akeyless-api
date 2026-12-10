@@ -77,10 +77,7 @@ pub struct UpdateAuthMethodOAuth2 {
     /// Auth Method new name
     #[serde(rename = "new-name", skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner and pass an empty value to clear it
-    #[serde(rename = "owner", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub owner: Option<Option<String>>,
-    /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]
+    /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca]
     #[serde(rename = "product-type", skip_serializing_if = "Option::is_none")]
     pub product_type: Option<Vec<String>>,
     /// A list of additional sub claims delimiters (relevant only for SAML, OIDC, OAuth2/JWT)
@@ -122,7 +119,6 @@ impl UpdateAuthMethodOAuth2 {
             jwt_ttl: None,
             name,
             new_name: None,
-            owner: None,
             product_type: None,
             subclaims_delimiters: None,
             token: None,

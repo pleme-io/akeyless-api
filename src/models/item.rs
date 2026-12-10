@@ -41,8 +41,6 @@ pub struct Item {
     pub deletion_date: Option<String>,
     #[serde(rename = "display_id", skip_serializing_if = "Option::is_none")]
     pub display_id: Option<String>,
-    #[serde(rename = "file_download", skip_serializing_if = "Option::is_none")]
-    pub file_download: Option<Box<models::FileDownloadInstructions>>,
     #[serde(rename = "gateway_details", skip_serializing_if = "Option::is_none")]
     pub gateway_details: Option<Vec<models::GatewayDetailsForItemReplyObj>>,
     #[serde(rename = "is_access_request_enabled", skip_serializing_if = "Option::is_none")]
@@ -76,16 +74,12 @@ pub struct Item {
     pub item_type: Option<String>,
     #[serde(rename = "item_versions", skip_serializing_if = "Option::is_none")]
     pub item_versions: Option<Vec<models::ItemVersion>>,
-    #[serde(rename = "last_access_request_status", skip_serializing_if = "Option::is_none")]
-    pub last_access_request_status: Option<String>,
     #[serde(rename = "last_rotation_date", skip_serializing_if = "Option::is_none")]
     pub last_rotation_date: Option<String>,
     #[serde(rename = "last_version", skip_serializing_if = "Option::is_none")]
     pub last_version: Option<i32>,
     #[serde(rename = "linked_details", skip_serializing_if = "Option::is_none")]
     pub linked_details: Option<Box<models::LinkedDetails>>,
-    #[serde(rename = "locking_info", skip_serializing_if = "Option::is_none")]
-    pub locking_info: Option<Box<models::LockingInfo>>,
     #[serde(rename = "modification_date", skip_serializing_if = "Option::is_none")]
     pub modification_date: Option<String>,
     #[serde(rename = "next_rotation_date", skip_serializing_if = "Option::is_none")]
@@ -126,7 +120,6 @@ impl Item {
             delete_protection: None,
             deletion_date: None,
             display_id: None,
-            file_download: None,
             gateway_details: None,
             is_access_request_enabled: None,
             is_enabled: None,
@@ -143,11 +136,9 @@ impl Item {
             item_targets_assoc: None,
             item_type: None,
             item_versions: None,
-            last_access_request_status: None,
             last_rotation_date: None,
             last_version: None,
             linked_details: None,
-            locking_info: None,
             modification_date: None,
             next_rotation_date: None,
             protection_key_name: None,

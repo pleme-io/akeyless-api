@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **access_id** | Option<**String**> | Access ID | [optional]
 **access_key** | Option<**String**> | Access Key | [optional]
-**access_type** | Option<**String**> | Access Type (access_key/password/azure_ad/saml/oidc/aws_iam/alicloud/gcp/k8s/cert/oci/kerberos) | [optional][default to access_key]
+**access_type** | Option<**String**> | Access Type (access_key/password/azure_ad/saml/oidc/aws_iam/gcp/k8s/cert) | [optional][default to access_key]
 **account_id** | Option<**String**> | Account id (relevant only for access-type=password where the email address is associated with more than one account) | [optional]
 **admin_email** | Option<**String**> | Email (relevant only for access-type=password) | [optional]
 **admin_password** | Option<**String**> | Password (relevant only for access-type=password) | [optional]

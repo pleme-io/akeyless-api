@@ -23,9 +23,6 @@ pub struct GatewayUpdateRemoteAccessRdpRecordings {
     /// The folder name in S3 bucket. For more information refer to https://docs.aws.amazon.com/s3/
     #[serde(rename = "aws-storage-bucket-prefix", skip_serializing_if = "Option::is_none")]
     pub aws_storage_bucket_prefix: Option<String>,
-    /// Custom AWS endpoint URL for S3-compatible storage (e.g. a private AWS endpoint)
-    #[serde(rename = "aws-storage-endpoint-url", skip_serializing_if = "Option::is_none")]
-    pub aws_storage_endpoint_url: Option<String>,
     /// The region where the storage is located
     #[serde(rename = "aws-storage-region", skip_serializing_if = "Option::is_none")]
     pub aws_storage_region: Option<String>,
@@ -80,7 +77,6 @@ impl GatewayUpdateRemoteAccessRdpRecordings {
             aws_storage_access_key_id: None,
             aws_storage_bucket_name: None,
             aws_storage_bucket_prefix: None,
-            aws_storage_endpoint_url: None,
             aws_storage_region: None,
             aws_storage_secret_access_key: None,
             azure_storage_account_name: None,

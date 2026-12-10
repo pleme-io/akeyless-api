@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **auth_methods_event_source_locations** | Option<**Vec<String>**> | Auth Method Event sources | [optional]
 **description** | Option<**String**> | Description of the object | [optional]
 **email_to** | Option<**String**> | A comma seperated list of email addresses to send event to | [optional]
-**event_types** | Option<**Vec<String>**> | List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset] | [optional]
+**event_types** | Option<**Vec<String>**> | List of event types to notify about [request-access, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync] | [optional]
 **every** | Option<**String**> | Rate of periodic runner repetition in hours | [optional]
 **gateways_event_source_locations** | **Vec<String>** | Event sources | 
 **include_error** | Option<**String**> | Set this option to include event errors details [true/false] | [optional]
@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]
 **key** | Option<**String**> | The name of a key that used to encrypt the EventForwarder secret value (if empty, the account default protectionKey key will be used) | [optional]
 **name** | **String** | EventForwarder name | 
-**override_url** | Option<**String**> | Override the Akeyless event link with the cluster URL of an active gateway in this account | [optional]
+**override_url** | Option<**String**> | Override Akeyless default URL with your Gateway url (port 18888) | [optional]
 **runner_type** | **String** |  | 
 **targets_event_source_locations** | Option<**Vec<String>**> | Targets Event sources | [optional]
 **token** | Option<**String**> | Authentication token (see `/auth` and `/configure`) | [optional]

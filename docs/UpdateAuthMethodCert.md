@@ -25,8 +25,7 @@ Name | Type | Description | Notes
 **jwt_ttl** | Option<**i64**> | Jwt TTL | [optional][default to 0]
 **name** | **String** | Auth Method name | 
 **new_name** | Option<**String**> | Auth Method new name | [optional]
-**owner** | Option<**String**> | Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner and pass an empty value to clear it | [optional]
-**product_type** | Option<**Vec<String>**> | Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara] | [optional]
+**product_type** | Option<**Vec<String>**> | Choose the relevant product type for the auth method [sm, sra, pm, dp, ca] | [optional]
 **require_crl_dp** | Option<**bool**> | Require certificate CRL distribution points (CDP) and enforce CRL validation during authentication. | [optional]
 **revoked_cert_ids** | Option<**Vec<String>**> | A list of revoked cert ids | [optional]
 **token** | Option<**String**> | Authentication token (see `/auth` and `/configure`) | [optional]

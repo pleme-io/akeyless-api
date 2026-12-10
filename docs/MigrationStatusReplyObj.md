@@ -6,7 +6,6 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **certificates** | Option<[**models::MigrationItems**](MigrationItems.md)> |  | [optional]
 **computers** | Option<**i64**> |  | [optional]
-**download_report** | Option<[**models::MigrationDownloadReport**](MigrationDownloadReport.md)> |  | [optional]
 **duration_time** | Option<**String**> |  | [optional]
 **error** | Option<**String**> |  | [optional]
 **last_status_message** | Option<**String**> |  | [optional]
@@ -20,7 +19,6 @@ Name | Type | Description | Notes
 **migration_type_name** | Option<**String**> |  | [optional]
 **rotated_secrets** | Option<[**models::MigrationItems**](MigrationItems.md)> |  | [optional]
 **start_time** | Option<**String**> |  | [optional]
-**sync** | Option<[**models::SyncCounters**](SyncCounters.md)> |  | [optional]
 **targets** | Option<[**models::MigrationItems**](MigrationItems.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

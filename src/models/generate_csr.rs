@@ -18,7 +18,7 @@ pub struct GenerateCsr {
     /// A comma-separated list of dns alternative names
     #[serde(rename = "alt-names", skip_serializing_if = "Option::is_none")]
     pub alt_names: Option<String>,
-    /// A comma-separated list of certificate types to include in the CSR certificate (ssl-client/ssl-server/certificate-signing)
+    /// The certificate type to be included in the CSR certificate (ssl-client/ssl-server/certificate-signing)
     #[serde(rename = "certificate-type", skip_serializing_if = "Option::is_none")]
     pub certificate_type: Option<String>,
     /// The city to be included in the CSR certificate
@@ -33,9 +33,6 @@ pub struct GenerateCsr {
     /// Add critical to the key usage extension (will be false if not added)
     #[serde(rename = "critical", skip_serializing_if = "Option::is_none")]
     pub critical: Option<bool>,
-    /// The customer fragment ID that will be used to create the key (if empty, the key will be created independently of a customer fragment)
-    #[serde(rename = "customer-frg-id", skip_serializing_if = "Option::is_none")]
-    pub customer_frg_id: Option<String>,
     /// The department to be included in the CSR certificate
     #[serde(rename = "dep", skip_serializing_if = "Option::is_none")]
     pub dep: Option<String>,
@@ -45,9 +42,6 @@ pub struct GenerateCsr {
     /// The flag to indicate if the private key should be exported
     #[serde(rename = "export-private-key", skip_serializing_if = "Option::is_none")]
     pub export_private_key: Option<bool>,
-    /// A comma-separated list of extended key usages to include in the CSR certificate
-    #[serde(rename = "ext-key-usage", skip_serializing_if = "Option::is_none")]
-    pub ext_key_usage: Option<String>,
     /// Generate a new classic key for the csr
     #[serde(rename = "generate-key", skip_serializing_if = "Option::is_none")]
     pub generate_key: Option<bool>,
@@ -63,9 +57,6 @@ pub struct GenerateCsr {
     /// The type of the key to generate (classic-key/dfc)
     #[serde(rename = "key-type")]
     pub key_type: String,
-    /// A comma-separated list of key usages to include in the CSR certificate
-    #[serde(rename = "key-usage", skip_serializing_if = "Option::is_none")]
-    pub key_usage: Option<String>,
     /// The key name
     #[serde(rename = "name")]
     pub name: String,
@@ -99,17 +90,14 @@ impl GenerateCsr {
             common_name,
             country: None,
             critical: None,
-            customer_frg_id: None,
             dep: None,
             email_addresses: None,
             export_private_key: None,
-            ext_key_usage: None,
             generate_key: None,
             hash_algorithm: None,
             ip_addresses: None,
             json: None,
             key_type,
-            key_usage: None,
             name,
             org: None,
             split_level: None,

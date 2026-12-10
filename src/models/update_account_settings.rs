@@ -58,9 +58,6 @@ pub struct UpdateAccountSettings {
     /// Enable AI insights [true/false]
     #[serde(rename = "enable-ai-insights", skip_serializing_if = "Option::is_none")]
     pub enable_ai_insights: Option<String>,
-    /// Enable AI Quorum checks account-wide [true/false]
-    #[serde(rename = "enable-ai-quorum", skip_serializing_if = "Option::is_none")]
-    pub enable_ai_quorum: Option<String>,
     /// How many days before the expiration of the certificate would you like to be notified. [true/false]
     #[serde(rename = "enable-default-certificate-expiration-event", skip_serializing_if = "Option::is_none")]
     pub enable_default_certificate_expiration_event: Option<String>,
@@ -85,9 +82,6 @@ pub struct UpdateAccountSettings {
     /// Characters that cannot be used for items/targets/roles/auths/event_forwarder names. Empty string will enforce nothing.
     #[serde(rename = "invalid-characters", skip_serializing_if = "Option::is_none")]
     pub invalid_characters: Option<String>,
-    /// Enable item locking feature [true/false]
-    #[serde(rename = "item-locking-enabled", skip_serializing_if = "Option::is_none")]
-    pub item_locking_enabled: Option<String>,
     /// VersionSettingsObjectType defines object types for account version settings
     #[serde(rename = "item-type", skip_serializing_if = "Option::is_none")]
     pub item_type: Option<String>,
@@ -118,9 +112,6 @@ pub struct UpdateAccountSettings {
     /// Lock gw-bound-ips setting in the account.
     #[serde(rename = "lock-gw-bound-ips", skip_serializing_if = "Option::is_none")]
     pub lock_gw_bound_ips: Option<String>,
-    /// Set the maximum TTL for item/target locks in minutes
-    #[serde(rename = "lock-max-ttl", skip_serializing_if = "Option::is_none")]
-    pub lock_max_ttl: Option<i64>,
     /// Set the maximum rotation interval for rotated secrets auto rotation settings
     #[serde(rename = "max-rotation-interval", skip_serializing_if = "Option::is_none")]
     pub max_rotation_interval: Option<i32>,
@@ -145,9 +136,6 @@ pub struct UpdateAccountSettings {
     /// Postal code
     #[serde(rename = "postal-code", skip_serializing_if = "Option::is_none")]
     pub postal_code: Option<String>,
-    /// Require an owner when creating or updating authentication methods [true/false]
-    #[serde(rename = "require-auth-method-owner", skip_serializing_if = "Option::is_none")]
-    pub require_auth_method_owner: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -163,15 +151,16 @@ pub struct UpdateAccountSettings {
     /// Usage event is supported for auth method or secrets-and-keys [auth/item]
     #[serde(rename = "usage-event-object-type", skip_serializing_if = "Option::is_none")]
     pub usage_event_object_type: Option<String>,
-    /// Specifies whether the generated temporary password must contain at least one uppercase character from the ISO basic Latin alphabet (A to Z). [true/false]
+    /// Password must contain capital letters [true/false]
     #[serde(rename = "use-capital-letters", skip_serializing_if = "Option::is_none")]
     pub use_capital_letters: Option<String>,
-    /// Specifies whether the generated temporary password must contain at least one lowercase character from the ISO basic Latin alphabet (a to z). [true/false]
+    /// Password must contain lower case letters [true/false]
     #[serde(rename = "use-lower-letters", skip_serializing_if = "Option::is_none")]
     pub use_lower_letters: Option<String>,
-    /// Specifies whether the generated temporary password must contain at least one numeric character (0 to 9). [true/false]
+    /// Password must contain numbers [true/false]
     #[serde(rename = "use-numbers", skip_serializing_if = "Option::is_none")]
     pub use_numbers: Option<String>,
+    /// Password must contain special characters [true/false]
     #[serde(rename = "use-special-characters", skip_serializing_if = "Option::is_none")]
     pub use_special_characters: Option<String>,
 }
@@ -194,7 +183,6 @@ impl UpdateAccountSettings {
             dynamic_secret_max_ttl: None,
             dynamic_secret_max_ttl_enable: None,
             enable_ai_insights: None,
-            enable_ai_quorum: None,
             enable_default_certificate_expiration_event: None,
             enable_item_sharing: None,
             enable_password_expiration: None,
@@ -203,7 +191,6 @@ impl UpdateAccountSettings {
             hide_personal_folder: None,
             hide_static_password: None,
             invalid_characters: None,
-            item_locking_enabled: None,
             item_type: None,
             items_deletion_protection: None,
             json: None,
@@ -214,7 +201,6 @@ impl UpdateAccountSettings {
             lock_bound_ips: None,
             lock_default_key: None,
             lock_gw_bound_ips: None,
-            lock_max_ttl: None,
             max_rotation_interval: None,
             max_rotation_interval_enable: None,
             max_versions: None,
@@ -223,7 +209,6 @@ impl UpdateAccountSettings {
             password_length: None,
             phone: None,
             postal_code: None,
-            require_auth_method_owner: None,
             token: None,
             uid_token: None,
             usage_event_enable: None,

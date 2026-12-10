@@ -19,8 +19,6 @@ pub struct ShareItemOutput {
     pub items_error: Option<Vec<models::ResponseStopShareItem>>,
     #[serde(rename = "s_token", skip_serializing_if = "Option::is_none")]
     pub s_token: Option<String>,
-    #[serde(rename = "shared_token_id", skip_serializing_if = "Option::is_none")]
-    pub shared_token_id: Option<String>,
     #[serde(rename = "shared_users", skip_serializing_if = "Option::is_none")]
     pub shared_users: Option<Vec<String>>,
     #[serde(rename = "shared_users_full_info", skip_serializing_if = "Option::is_none")]
@@ -35,7 +33,6 @@ impl ShareItemOutput {
             email_error: None,
             items_error: None,
             s_token: None,
-            shared_token_id: None,
             shared_users: None,
             shared_users_full_info: None,
             sharing_url: None,

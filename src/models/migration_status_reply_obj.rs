@@ -17,8 +17,6 @@ pub struct MigrationStatusReplyObj {
     pub certificates: Option<Box<models::MigrationItems>>,
     #[serde(rename = "computers", skip_serializing_if = "Option::is_none")]
     pub computers: Option<i64>,
-    #[serde(rename = "download_report", skip_serializing_if = "Option::is_none")]
-    pub download_report: Option<Box<models::MigrationDownloadReport>>,
     #[serde(rename = "duration_time", skip_serializing_if = "Option::is_none")]
     pub duration_time: Option<String>,
     #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
@@ -45,8 +43,6 @@ pub struct MigrationStatusReplyObj {
     pub rotated_secrets: Option<Box<models::MigrationItems>>,
     #[serde(rename = "start_time", skip_serializing_if = "Option::is_none")]
     pub start_time: Option<String>,
-    #[serde(rename = "sync", skip_serializing_if = "Option::is_none")]
-    pub sync: Option<Box<models::SyncCounters>>,
     #[serde(rename = "targets", skip_serializing_if = "Option::is_none")]
     pub targets: Option<Box<models::MigrationItems>>,
 }
@@ -56,7 +52,6 @@ impl MigrationStatusReplyObj {
         MigrationStatusReplyObj {
             certificates: None,
             computers: None,
-            download_report: None,
             duration_time: None,
             error: None,
             last_status_message: None,
@@ -70,7 +65,6 @@ impl MigrationStatusReplyObj {
             migration_type_name: None,
             rotated_secrets: None,
             start_time: None,
-            sync: None,
             targets: None,
         }
     }

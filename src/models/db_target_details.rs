@@ -14,15 +14,6 @@ use serde::{Deserialize, Serialize};
 /// DbTargetDetails : DbTargetDetails
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DbTargetDetails {
-    /// (Optional) ClientCertificate defines the client certificate for mutual TLS. Must be base64 certificate loaded by UI using file loader field
-    #[serde(rename = "client_certificate", skip_serializing_if = "Option::is_none")]
-    pub client_certificate: Option<String>,
-    /// (Optional) ClientKeyPassphrase defines the passphrase for the client private key
-    #[serde(rename = "client_key_passphrase", skip_serializing_if = "Option::is_none")]
-    pub client_key_passphrase: Option<String>,
-    /// (Optional) ClientPrivateKey defines the client private key for mutual TLS. Must be base64 private key loaded by UI using file loader field
-    #[serde(rename = "client_private_key", skip_serializing_if = "Option::is_none")]
-    pub client_private_key: Option<String>,
     #[serde(rename = "cloud_service_provider", skip_serializing_if = "Option::is_none")]
     pub cloud_service_provider: Option<String>,
     #[serde(rename = "cluster_mode", skip_serializing_if = "Option::is_none")]
@@ -56,16 +47,10 @@ pub struct DbTargetDetails {
     pub db_tenant_id: Option<String>,
     #[serde(rename = "db_user_name", skip_serializing_if = "Option::is_none")]
     pub db_user_name: Option<String>,
-    /// (Optional) EnableMTLS defines if mutual TLS will be used to connect to DB
-    #[serde(rename = "enable_mtls", skip_serializing_if = "Option::is_none")]
-    pub enable_mtls: Option<bool>,
     #[serde(rename = "oracle_wallet_details", skip_serializing_if = "Option::is_none")]
     pub oracle_wallet_details: Option<Box<models::WalletDetails>>,
     #[serde(rename = "sf_account", skip_serializing_if = "Option::is_none")]
     pub sf_account: Option<String>,
-    /// (Optional) SkipServerNameValidation disables server name verification while still validating the certificate chain. Postgres treats empty as legacy \"skip hostname validation\"; MySQL treats empty as false.
-    #[serde(rename = "skip_server_name_validation", skip_serializing_if = "Option::is_none")]
-    pub skip_server_name_validation: Option<String>,
     /// (Optional) SSLConnectionCertificate defines the certificate for SSL connection. Must be base64 certificate loaded by UI using file loader field
     #[serde(rename = "ssl_connection_certificate", skip_serializing_if = "Option::is_none")]
     pub ssl_connection_certificate: Option<String>,
@@ -78,9 +63,6 @@ impl DbTargetDetails {
     /// DbTargetDetails
     pub fn new() -> DbTargetDetails {
         DbTargetDetails {
-            client_certificate: None,
-            client_key_passphrase: None,
-            client_private_key: None,
             cloud_service_provider: None,
             cluster_mode: None,
             connection_type: None,
@@ -96,10 +78,8 @@ impl DbTargetDetails {
             db_server_name: None,
             db_tenant_id: None,
             db_user_name: None,
-            enable_mtls: None,
             oracle_wallet_details: None,
             sf_account: None,
-            skip_server_name_validation: None,
             ssl_connection_certificate: None,
             ssl_connection_mode: None,
         }

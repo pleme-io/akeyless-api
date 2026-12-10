@@ -13,8 +13,6 @@ Name | Type | Description | Notes
 **allowed_ip_sans** | Option<**Vec<String>**> |  | [optional]
 **allowed_uri_sans** | Option<**Vec<String>**> |  | [optional]
 **auto_renew_certificate** | Option<**bool**> |  | [optional]
-**basic_constraints** | Option<**String**> |  | [optional]
-**basic_constraints_critical** | Option<**bool**> |  | [optional]
 **basic_constraints_valid_for_non_ca** | Option<**bool**> |  | [optional]
 **certificate_authority_mode** | Option<**String**> |  | [optional]
 **client_flag** | Option<**bool**> |  | [optional]
@@ -47,10 +45,7 @@ Name | Type | Description | Notes
 **province** | Option<**Vec<String>**> |  | [optional]
 **renew_before_expiration_in_days** | Option<**i64**> |  | [optional]
 **require_cn** | Option<**bool**> |  | [optional]
-**scep_challenge_mode** | Option<**String**> | ScepChallengeMode is the SCEP challenge mode. Stage 1 supports only \"static\". | [optional]
-**scep_enabled** | Option<**bool**> | ScepEnabled turns on SCEP enrollment for this dedicated PKI issuer. | [optional]
 **server_flag** | Option<**bool**> |  | [optional]
-**split_certificate_chain** | Option<**bool**> | SplitCertificateChain, when enabled, separates the leaf certificate from the certificate chain. | [optional]
 **street_address** | Option<**Vec<String>**> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

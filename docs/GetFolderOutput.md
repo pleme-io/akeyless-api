@@ -14,7 +14,6 @@ Name | Type | Description | Notes
 **metadata** | Option<**String**> |  | [optional]
 **modification_date** | Option<**String**> |  | [optional]
 **tags** | Option<**Vec<String>**> |  | [optional]
-**usc_sync_configs** | Option<[**Vec<models::FolderUscSyncConfig>**](FolderUSCSyncConfig.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -13,7 +13,6 @@ Name | Type | Description | Notes
 **allowed_ip_sans** | Option<**String**> | A list of the allowed CIDRs for ips that clients can request to be included in the certificate as part of the IP Subject Alternative Names (in a comma-delimited list) | [optional]
 **allowed_uri_sans** | Option<**String**> | A list of the allowed URIs that clients can request to be included in the certificate as part of the URI Subject Alternative Names (in a comma-delimited list) | [optional]
 **auto_renew** | Option<**bool**> | Automatically renew certificates before expiration | [optional]
-**basic_constraints** | Option<**String**> | Defines the X.509 Basic Constraints extension for certificates issued by this PKI issuer template | [optional]
 **client_flag** | Option<**bool**> | If set, certificates will be flagged for client auth use | [optional]
 **code_signing_flag** | Option<**bool**> | If set, certificates will be flagged for code signing use | [optional]
 **country** | Option<**String**> | A comma-separated list of countries that will be set in the issued certificate | [optional]
@@ -27,7 +26,6 @@ Name | Type | Description | Notes
 **destination_path** | Option<**String**> | A path in which to save generated certificates | [optional]
 **disable_wildcards** | Option<**bool**> | If set, generation of wildcard certificates will be disabled. | [optional]
 **enable_acme** | Option<**bool**> | If set, the cert issuer will support the acme protocol | [optional]
-**enable_scep** | Option<**bool**> | If set, the cert issuer will support the scep protocol | [optional]
 **expiration_event_in** | Option<**Vec<String>**> | How many days before the expiration of the certificate would you like to be notified. | [optional]
 **gw_cluster_url** | Option<**String**> | The GW cluster URL to issue the certificate from. Required in Public CA mode, to allow CRLs on private CA, or to enable ACME | [optional]
 **is_ca** | Option<**bool**> | If set, the basic constraints extension will be added to certificate | [optional]
@@ -48,15 +46,12 @@ Name | Type | Description | Notes
 **protect_certificates** | Option<**bool**> | Whether to protect generated certificates from deletion | [optional]
 **province** | Option<**String**> | A comma-separated list of provinces that will be set in the issued certificate | [optional]
 **rm_tag** | Option<**Vec<String>**> | List of the existent tags that will be removed from this item | [optional]
-**scep_challenge_type** | Option<**String**> | SCEP challenge type. Only static is supported in this stage | [optional]
-**scep_password** | Option<**String**> | SCEP static challenge password. Request-only; never returned by Describe | [optional]
 **scheduled_renew** | Option<**i64**> | Number of days before expiration to renew certificates | [optional]
 **server_flag** | Option<**bool**> | If set, certificates will be flagged for server auth use | [optional]
 **signer_key_name** | Option<**String**> | A key to sign the certificate with, required in Private CA mode | [optional]
-**split_certificate_chain** | Option<**bool**> | If set, separates the leaf certificate from the certificate chain. | [optional]
 **street_address** | Option<**String**> | A comma-separated list of street addresses that will be set in the issued certificate | [optional]
 **token** | Option<**String**> | Authentication token (see `/auth` and `/configure`) | [optional]
-**ttl** | **String** | The maximum requested Time To Live for issued certificates, in seconds. In case of Public CA, this is based on the CA target's supported maximum TTLs. Not supported for Let's Encrypt, which always uses the CA default lifetime (about 90 days). | 
+**ttl** | **String** | The maximum requested Time To Live for issued certificates, in seconds. In case of Public CA, this is based on the CA target's supported maximum TTLs | 
 **uid_token** | Option<**String**> | The universal identity token, Required only for universal_identity authentication | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

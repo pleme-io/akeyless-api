@@ -14,17 +14,11 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct RotatedSecretSync {
     /// Delete the secret from remote secret manager (for association create/update)
-    #[serde(rename = "delete-remote", skip_serializing_if = "Option::is_none")]
+    #[serde(rename = "DeleteRemote", skip_serializing_if = "Option::is_none")]
     pub delete_remote: Option<bool>,
-    /// GitHub environments to sync to. Relevant only for GitHub targets. Syncs to all environments defined on the selected USC by default, or to one or more specific repositories associated with that USC item when specified (e.g. --environments repo1/env1,repo2/env2).
-    #[serde(rename = "environments", skip_serializing_if = "Option::is_none")]
-    pub environments: Option<String>,
     /// JQ expression to filter or transform the secret value
     #[serde(rename = "filter-secret-value", skip_serializing_if = "Option::is_none")]
     pub filter_secret_value: Option<String>,
-    /// GCP project to sync the secret to. Relevant only for GCP USCs; must be a project available on the USC
-    #[serde(rename = "gcp-project-id", skip_serializing_if = "Option::is_none")]
-    pub gcp_project_id: Option<String>,
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
@@ -37,9 +31,6 @@ pub struct RotatedSecretSync {
     /// Remote Secret Name that will be synced on the remote endpoint
     #[serde(rename = "remote-secret-name", skip_serializing_if = "Option::is_none")]
     pub remote_secret_name: Option<String>,
-    /// GitHub repositories to sync to. Relevant only for GitHub targets. Syncs to all repositories defined on the selected USC by default, or to one or more specific repositories associated with that USC item when specified (e.g. --repositories repo1,repo2).
-    #[serde(rename = "repositories", skip_serializing_if = "Option::is_none")]
-    pub repositories: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -55,14 +46,11 @@ impl RotatedSecretSync {
     pub fn new(name: String) -> RotatedSecretSync {
         RotatedSecretSync {
             delete_remote: None,
-            environments: None,
             filter_secret_value: None,
-            gcp_project_id: None,
             json: None,
             name,
             namespace: None,
             remote_secret_name: None,
-            repositories: None,
             token: None,
             uid_token: None,
             usc_name: None,

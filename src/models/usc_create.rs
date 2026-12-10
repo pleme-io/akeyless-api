@@ -14,18 +14,12 @@ use serde::{Deserialize, Serialize};
 /// UscCreate : uscCreate is a command that creates a new secret in a Universal Secrets Connector
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UscCreate {
-    /// The AWS account ID to create the secret in. Required when the connector spans multiple account IDs.
-    #[serde(rename = "aws-account-id", skip_serializing_if = "Option::is_none")]
-    pub aws_account_id: Option<String>,
     /// Use this option if the universal secrets value is a base64 encoded binary
     #[serde(rename = "binary-value", skip_serializing_if = "Option::is_none")]
     pub binary_value: Option<bool>,
     /// Description of the universal secrets
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// The GCP project to create the secret in (GCP only). Required when the connector spans multiple projects or uses folder/organization scope.
-    #[serde(rename = "gcp-project-id", skip_serializing_if = "Option::is_none")]
-    pub gcp_project_id: Option<String>,
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
@@ -37,20 +31,12 @@ pub struct UscCreate {
     /// Optional, the passphrase that protects the private key within the pfx certificate (Relevant only for Azure KV certificates)
     #[serde(rename = "pfx-password", skip_serializing_if = "Option::is_none")]
     pub pfx_password: Option<String>,
-    /// AWS Organization scope region or GCP regional secret location. GCP creates a global secret when empty.
+    /// Optional, create secret in a specific region (GCP only). If empty, a global secret will be created (provider default).
     #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
     pub region: Option<String>,
-    /// Activation date for the secret on the remote endpoint, in UTC format: YYYY-MM-DDTHH:MM:SSZ
-    #[serde(rename = "remote-secret-activation-date", skip_serializing_if = "Option::is_none")]
-    pub remote_secret_activation_date: Option<String>,
-    /// Expiration time for the secret on the remote endpoint, in UTC format: YYYY-MM-DDTHH:MM:SSZ
-    #[serde(rename = "remote-secret-expires", skip_serializing_if = "Option::is_none")]
-    pub remote_secret_expires: Option<String>,
     /// Name for the new universal secrets
     #[serde(rename = "secret-name")]
     pub secret_name: String,
-    #[serde(rename = "selected-repositories", skip_serializing_if = "Option::is_none")]
-    pub selected_repositories: Option<String>,
     /// Tags for the universal secrets
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<std::collections::HashMap<String, String>>,
@@ -75,19 +61,14 @@ impl UscCreate {
     /// uscCreate is a command that creates a new secret in a Universal Secrets Connector
     pub fn new(secret_name: String, usc_name: String, value: String) -> UscCreate {
         UscCreate {
-            aws_account_id: None,
             binary_value: None,
             description: None,
-            gcp_project_id: None,
             json: None,
             namespace: None,
             object_type: None,
             pfx_password: None,
             region: None,
-            remote_secret_activation_date: None,
-            remote_secret_expires: None,
             secret_name,
-            selected_repositories: None,
             tags: None,
             token: None,
             uid_token: None,

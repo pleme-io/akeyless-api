@@ -14,21 +14,12 @@ use serde::{Deserialize, Serialize};
 /// GatewayCreateProducerHanaDb : gatewayCreateProducerHanaDb is a command that creates hanadb producer [Deprecated: Use dynamic-secret-create-hanadb command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GatewayCreateProducerHanaDb {
-    /// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
-    #[serde(rename = "ara-enabled", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub ara_enabled: Option<Option<bool>>,
     /// Customize how temporary usernames are generated using go template
     #[serde(rename = "custom-username-template", skip_serializing_if = "Option::is_none")]
     pub custom_username_template: Option<String>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
-    #[serde(rename = "enable-agentic-runtime-authority", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub enable_agentic_runtime_authority: Option<Option<bool>>,
-    /// Turns on AI Quorum checks for this item.
-    #[serde(rename = "enable-ai-quorum", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub enable_ai_quorum: Option<Option<bool>>,
     /// HanaDb Name
     #[serde(rename = "hana-dbname", skip_serializing_if = "Option::is_none")]
     pub hana_dbname: Option<String>,
@@ -50,9 +41,6 @@ pub struct GatewayCreateProducerHanaDb {
     /// HanaDb Username
     #[serde(rename = "hanadb-username", skip_serializing_if = "Option::is_none")]
     pub hanadb_username: Option<String>,
-    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
-    #[serde(rename = "input-rule", skip_serializing_if = "Option::is_none")]
-    pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
     #[serde(rename = "item-custom-fields", skip_serializing_if = "Option::is_none")]
     pub item_custom_fields: Option<std::collections::HashMap<String, String>>,
@@ -62,9 +50,6 @@ pub struct GatewayCreateProducerHanaDb {
     /// Dynamic secret name
     #[serde(rename = "name")]
     pub name: String,
-    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
-    #[serde(rename = "output-rule", skip_serializing_if = "Option::is_none")]
-    pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated
     #[serde(rename = "password-length", skip_serializing_if = "Option::is_none")]
     pub password_length: Option<String>,
@@ -92,9 +77,6 @@ pub struct GatewayCreateProducerHanaDb {
     /// Enable Web Secure Remote Access
     #[serde(rename = "secure-access-web", skip_serializing_if = "Option::is_none")]
     pub secure_access_web: Option<bool>,
-    /// If set, dry-run will be skipped [true/false]
-    #[serde(rename = "skip-dry-run", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub skip_dry_run: Option<Option<bool>>,
     /// Add tags attached to this object
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
@@ -107,17 +89,6 @@ pub struct GatewayCreateProducerHanaDb {
     /// The universal identity token, Required only for universal_identity authentication
     #[serde(rename = "uid-token", skip_serializing_if = "Option::is_none")]
     pub uid_token: Option<String>,
-    /// Specifies whether the generated temporary password must contain at least one uppercase character from the ISO basic Latin alphabet (A to Z). [true/false]
-    #[serde(rename = "use-capital-letters", skip_serializing_if = "Option::is_none")]
-    pub use_capital_letters: Option<String>,
-    /// Specifies whether the generated temporary password must contain at least one lowercase character from the ISO basic Latin alphabet (a to z). [true/false]
-    #[serde(rename = "use-lower-letters", skip_serializing_if = "Option::is_none")]
-    pub use_lower_letters: Option<String>,
-    /// Specifies whether the generated temporary password must contain at least one numeric character (0 to 9). [true/false]
-    #[serde(rename = "use-numbers", skip_serializing_if = "Option::is_none")]
-    pub use_numbers: Option<String>,
-    #[serde(rename = "use-special-characters", skip_serializing_if = "Option::is_none")]
-    pub use_special_characters: Option<String>,
     /// User TTL
     #[serde(rename = "user-ttl", skip_serializing_if = "Option::is_none")]
     pub user_ttl: Option<String>,
@@ -127,11 +98,8 @@ impl GatewayCreateProducerHanaDb {
     /// gatewayCreateProducerHanaDb is a command that creates hanadb producer [Deprecated: Use dynamic-secret-create-hanadb command]
     pub fn new(name: String) -> GatewayCreateProducerHanaDb {
         GatewayCreateProducerHanaDb {
-            ara_enabled: None,
             custom_username_template: None,
             delete_protection: None,
-            enable_agentic_runtime_authority: None,
-            enable_ai_quorum: None,
             hana_dbname: None,
             hanadb_create_statements: None,
             hanadb_host: None,
@@ -139,11 +107,9 @@ impl GatewayCreateProducerHanaDb {
             hanadb_port: None,
             hanadb_revocation_statements: None,
             hanadb_username: None,
-            input_rule: None,
             item_custom_fields: None,
             json: None,
             name,
-            output_rule: None,
             password_length: None,
             producer_encryption_key_name: None,
             secure_access_bastion_issuer: None,
@@ -153,15 +119,10 @@ impl GatewayCreateProducerHanaDb {
             secure_access_enable: None,
             secure_access_host: None,
             secure_access_web: None,
-            skip_dry_run: None,
             tags: None,
             target_name: None,
             token: None,
             uid_token: None,
-            use_capital_letters: None,
-            use_lower_letters: None,
-            use_numbers: None,
-            use_special_characters: None,
             user_ttl: None,
         }
     }

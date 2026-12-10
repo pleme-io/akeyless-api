@@ -22,8 +22,6 @@ pub struct AwsStorage {
     pub auth_type: Option<String>,
     #[serde(rename = "bucket", skip_serializing_if = "Option::is_none")]
     pub bucket: Option<String>,
-    #[serde(rename = "endpoint_url", skip_serializing_if = "Option::is_none")]
-    pub endpoint_url: Option<String>,
     #[serde(rename = "prefix", skip_serializing_if = "Option::is_none")]
     pub prefix: Option<String>,
     #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
@@ -37,7 +35,6 @@ impl AwsStorage {
             access_key_secret: None,
             auth_type: None,
             bucket: None,
-            endpoint_url: None,
             prefix: None,
             region: None,
         }

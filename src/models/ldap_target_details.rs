@@ -28,8 +28,6 @@ pub struct LdapTargetDetails {
     pub ldap_token_expiration: Option<String>,
     #[serde(rename = "ldap_url", skip_serializing_if = "Option::is_none")]
     pub ldap_url: Option<String>,
-    #[serde(rename = "ldap_username", skip_serializing_if = "Option::is_none")]
-    pub ldap_username: Option<String>,
 }
 
 impl LdapTargetDetails {
@@ -43,7 +41,6 @@ impl LdapTargetDetails {
             ldap_certificate: None,
             ldap_token_expiration: None,
             ldap_url: None,
-            ldap_username: None,
         }
     }
 }

@@ -14,29 +14,11 @@ use serde::{Deserialize, Serialize};
 /// UscList : uscList is a command that lists the secrets of a Universal Secrets Connector
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UscList {
-    /// The AWS account ID to list secrets from. Required when the connector spans multiple account IDs.
-    #[serde(rename = "aws-account-id", skip_serializing_if = "Option::is_none")]
-    pub aws_account_id: Option<String>,
-    /// The GCP project to list secrets from (GCP only). Required when the connector spans multiple projects or uses folder/organization scope.
-    #[serde(rename = "gcp-project-id", skip_serializing_if = "Option::is_none")]
-    pub gcp_project_id: Option<String>,
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
     #[serde(rename = "object-type", skip_serializing_if = "Option::is_none")]
     pub object_type: Option<String>,
-    /// Optional: number of items requested per response. When set, response may include next_token
-    #[serde(rename = "page-size", skip_serializing_if = "Option::is_none")]
-    pub page_size: Option<i64>,
-    /// Optional: continuation token returned by a previous usc list --page-size call
-    #[serde(rename = "page-token", skip_serializing_if = "Option::is_none")]
-    pub page_token: Option<String>,
-    /// The AWS region to list secrets from (AWS only). If empty, the target's region is used.
-    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
-    pub region: Option<String>,
-    /// Search query used to match secret names and paths.
-    #[serde(rename = "search", skip_serializing_if = "Option::is_none")]
-    pub search: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -52,14 +34,8 @@ impl UscList {
     /// uscList is a command that lists the secrets of a Universal Secrets Connector
     pub fn new(usc_name: String) -> UscList {
         UscList {
-            aws_account_id: None,
-            gcp_project_id: None,
             json: None,
             object_type: None,
-            page_size: None,
-            page_token: None,
-            region: None,
-            search: None,
             token: None,
             uid_token: None,
             usc_name,

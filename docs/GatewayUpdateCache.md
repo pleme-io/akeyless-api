@@ -5,7 +5,6 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **backup_interval** | Option<**String**> | Secure backup interval in minutes. To ensure service continuity in case of power cycle and network outage secrets will be backed up periodically per backup interval | [optional][default to 1]
-**cache_item_metadata** | Option<**String**> | Serve item metadata (describe-item and classic key details) from an on-demand cache, refreshed after the minimum fetching interval [true/false] | [optional]
 **enable_cache** | Option<**String**> | Enable cache [true/false] | [optional]
 **enable_proactive** | Option<**String**> | Enable proactive caching [true/false] | [optional]
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]

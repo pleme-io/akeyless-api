@@ -21,11 +21,8 @@ Name | Type | Description | Notes
 **expiration_events** | Option<[**Vec<models::CertificateExpirationEvent>**](CertificateExpirationEvent.md)> |  | [optional]
 **external_ca_id** | Option<[**models::NullString**](NullString.md)> |  | [optional]
 **issuance_status** | Option<**String**> |  | [optional]
-**leaf_certificate_pem** | Option<**String**> | LeafCertificatePem contains only the leaf certificate, derived from CertificatePem. Populated only when the certificate was issued with SplitCertificateChain enabled. | [optional]
-**next_auto_renewal_date** | Option<**String**> | NextAutoRenewalDate is when auto-renewal will next renew the certificate. It is worked out when the certificate is described and never stored, and it is empty when the certificate will not be auto-renewed. | [optional]
 **not_before** | Option<**String**> |  | [optional]
 **renew_before_expiration_in_days** | Option<**i64**> |  | [optional]
-**split_certificate_chain** | Option<**bool**> | SplitCertificateChain reflects whether this certificate was issued while its PKI Cert Issuer had split-certificate-chain enabled. When true, LeafCertificatePem is populated in addition to CertificatePem (which always holds the full chain). | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

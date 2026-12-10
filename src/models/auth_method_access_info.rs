@@ -18,8 +18,6 @@ pub struct AuthMethodAccessInfo {
     /// for accounts where AccessId holds encrypted email this field will hold generated AccessId, for accounts based on regular AccessId it will be equal to accessId itself
     #[serde(rename = "access_id_alias", skip_serializing_if = "Option::is_none")]
     pub access_id_alias: Option<String>,
-    #[serde(rename = "alicloud_access_rules", skip_serializing_if = "Option::is_none")]
-    pub alicloud_access_rules: Option<Box<models::AliCloudAccessRules>>,
     #[serde(rename = "allowed_client_type", skip_serializing_if = "Option::is_none")]
     pub allowed_client_type: Option<Vec<String>>,
     #[serde(rename = "api_key_access_rules", skip_serializing_if = "Option::is_none")]
@@ -36,9 +34,6 @@ pub struct AuthMethodAccessInfo {
     pub cidr_whitelist: Option<String>,
     #[serde(rename = "email_pass_access_rules", skip_serializing_if = "Option::is_none")]
     pub email_pass_access_rules: Option<Box<models::EmailPassAccessRules>>,
-    /// EnforceClientType mirrors the SaaS Auth client-type enforcement decision (GwAuthEligibilityReply.EnforceClientType) captured online, so Gateway-owned offline auth and cached-creds usage honor the same enforce flag SaaS uses (see base_access.AuthenticateClientType). When false, client-type mismatches are not rejected.
-    #[serde(rename = "enforce_client_type", skip_serializing_if = "Option::is_none")]
-    pub enforce_client_type: Option<bool>,
     /// if true the role associated with this auth method must include sub claims
     #[serde(rename = "force_sub_claims", skip_serializing_if = "Option::is_none")]
     pub force_sub_claims: Option<bool>,
@@ -69,13 +64,8 @@ pub struct AuthMethodAccessInfo {
     pub rules_type: Option<String>,
     #[serde(rename = "saml_access_rules", skip_serializing_if = "Option::is_none")]
     pub saml_access_rules: Option<Box<models::SamlAccessRules>>,
-    #[serde(rename = "scim", skip_serializing_if = "Option::is_none")]
-    pub scim: Option<Box<models::ScimSettings>>,
     #[serde(rename = "sub_claims_delimiters", skip_serializing_if = "Option::is_none")]
     pub sub_claims_delimiters: Option<Vec<String>>,
-    /// Relevant only for Universal Identity auth methods: token about-to-expire notification thresholds.
-    #[serde(rename = "uid_expiration_events", skip_serializing_if = "Option::is_none")]
-    pub uid_expiration_events: Option<Vec<models::UidExpirationEvent>>,
     #[serde(rename = "universal_identity_access_rules", skip_serializing_if = "Option::is_none")]
     pub universal_identity_access_rules: Option<Box<models::UniversalIdentityAccessRules>>,
 }
@@ -85,7 +75,6 @@ impl AuthMethodAccessInfo {
         AuthMethodAccessInfo {
             access_expires: None,
             access_id_alias: None,
-            alicloud_access_rules: None,
             allowed_client_type: None,
             api_key_access_rules: None,
             audit_logs_claims: None,
@@ -94,7 +83,6 @@ impl AuthMethodAccessInfo {
             cert_access_rules: None,
             cidr_whitelist: None,
             email_pass_access_rules: None,
-            enforce_client_type: None,
             force_sub_claims: None,
             gcp_access_rules: None,
             gw_cidr_whitelist: None,
@@ -109,9 +97,7 @@ impl AuthMethodAccessInfo {
             product_types: None,
             rules_type: None,
             saml_access_rules: None,
-            scim: None,
             sub_claims_delimiters: None,
-            uid_expiration_events: None,
             universal_identity_access_rules: None,
         }
     }

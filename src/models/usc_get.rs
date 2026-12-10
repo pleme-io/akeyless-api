@@ -14,29 +14,15 @@ use serde::{Deserialize, Serialize};
 /// UscGet : uscGet is a command that gets the value and internal details of a secret from a Universal Secrets Connector
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UscGet {
-    /// The AWS account ID that contains the secret. Required when the connector spans multiple account IDs.
-    #[serde(rename = "aws-account-id", skip_serializing_if = "Option::is_none")]
-    pub aws_account_id: Option<String>,
-    /// The GCP project the secret resides in (GCP only). Used when getting a secret by name in a connector that spans multiple projects or uses folder/organization scope.
-    #[serde(rename = "gcp-project-id", skip_serializing_if = "Option::is_none")]
-    pub gcp_project_id: Option<String>,
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
     /// The namespace (relevant for Hashi vault target)
     #[serde(rename = "namespace", skip_serializing_if = "Option::is_none")]
     pub namespace: Option<String>,
-    #[serde(rename = "object-type", skip_serializing_if = "Option::is_none")]
-    pub object_type: Option<String>,
-    /// The AWS region that contains the secret (AWS only). If empty, uses the target region.
-    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
-    pub region: Option<String>,
     /// The secret id (or name, for AWS, Azure, K8s or Hashi vault targets) to get from the Universal Secrets Connector
     #[serde(rename = "secret-id")]
     pub secret_id: String,
-    /// GitHub selected repositories. For repository scope: repo name. For repository-environment scope: repo/env (format: repo-name/env-name). Required when multiple repos/envs configured.
-    #[serde(rename = "selected-repositories", skip_serializing_if = "Option::is_none")]
-    pub selected_repositories: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -55,14 +41,9 @@ impl UscGet {
     /// uscGet is a command that gets the value and internal details of a secret from a Universal Secrets Connector
     pub fn new(secret_id: String, usc_name: String) -> UscGet {
         UscGet {
-            aws_account_id: None,
-            gcp_project_id: None,
             json: None,
             namespace: None,
-            object_type: None,
-            region: None,
             secret_id,
-            selected_repositories: None,
             token: None,
             uid_token: None,
             usc_name,

@@ -59,10 +59,7 @@ pub struct AuthMethodCreateEmail {
     /// Auth Method name
     #[serde(rename = "name")]
     pub name: String,
-    /// Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner and pass an empty value to clear it
-    #[serde(rename = "owner", skip_serializing_if = "Option::is_none")]
-    pub owner: Option<String>,
-    /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]
+    /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca]
     #[serde(rename = "product-type", skip_serializing_if = "Option::is_none")]
     pub product_type: Option<Vec<String>>,
     /// Authentication token (see `/auth` and `/configure`)
@@ -92,7 +89,6 @@ impl AuthMethodCreateEmail {
             jwt_ttl: None,
             mfa_type: None,
             name,
-            owner: None,
             product_type: None,
             token: None,
             uid_token: None,

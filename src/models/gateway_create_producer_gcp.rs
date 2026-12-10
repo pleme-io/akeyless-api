@@ -16,21 +16,12 @@ use serde::{Deserialize, Serialize};
 pub struct GatewayCreateProducerGcp {
     #[serde(rename = "access-type", skip_serializing_if = "Option::is_none")]
     pub access_type: Option<String>,
-    /// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
-    #[serde(rename = "ara-enabled", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub ara_enabled: Option<Option<bool>>,
     /// Customize how temporary usernames are generated using go template
     #[serde(rename = "custom-username-template", skip_serializing_if = "Option::is_none")]
     pub custom_username_template: Option<String>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
-    #[serde(rename = "enable-agentic-runtime-authority", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub enable_agentic_runtime_authority: Option<Option<bool>>,
-    /// Turns on AI Quorum checks for this item.
-    #[serde(rename = "enable-ai-quorum", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub enable_ai_quorum: Option<Option<bool>>,
     /// For externally provided users, denotes the key-name of IdP claim to extract the username from (Relevant only when --access-type=external)
     #[serde(rename = "fixed-user-claim-keyname", skip_serializing_if = "Option::is_none")]
     pub fixed_user_claim_keyname: Option<String>,
@@ -51,9 +42,6 @@ pub struct GatewayCreateProducerGcp {
     /// Access token scopes list, e.g. scope1,scope2 (Relevant only when --access-type=sa; required when --gcp-cred-type=token)
     #[serde(rename = "gcp-token-scopes", skip_serializing_if = "Option::is_none")]
     pub gcp_token_scopes: Option<String>,
-    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
-    #[serde(rename = "input-rule", skip_serializing_if = "Option::is_none")]
-    pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
     #[serde(rename = "item-custom-fields", skip_serializing_if = "Option::is_none")]
     pub item_custom_fields: Option<std::collections::HashMap<String, String>>,
@@ -63,9 +51,6 @@ pub struct GatewayCreateProducerGcp {
     /// Dynamic secret name
     #[serde(rename = "name")]
     pub name: String,
-    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
-    #[serde(rename = "output-rule", skip_serializing_if = "Option::is_none")]
-    pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
     #[serde(rename = "producer-encryption-key-name", skip_serializing_if = "Option::is_none")]
     pub producer_encryption_key_name: Option<String>,
@@ -93,9 +78,6 @@ pub struct GatewayCreateProducerGcp {
     /// The type of the GCP service account. Options [fixed, dynamic] (Relevant only when --access-type=sa)
     #[serde(rename = "service-account-type", skip_serializing_if = "Option::is_none")]
     pub service_account_type: Option<String>,
-    /// If set, dry-run will be skipped [true/false]
-    #[serde(rename = "skip-dry-run", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub skip_dry_run: Option<Option<bool>>,
     /// Add tags attached to this object
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
@@ -118,11 +100,8 @@ impl GatewayCreateProducerGcp {
     pub fn new(name: String) -> GatewayCreateProducerGcp {
         GatewayCreateProducerGcp {
             access_type: None,
-            ara_enabled: None,
             custom_username_template: None,
             delete_protection: None,
-            enable_agentic_runtime_authority: None,
-            enable_ai_quorum: None,
             fixed_user_claim_keyname: None,
             gcp_cred_type: None,
             gcp_key: None,
@@ -130,11 +109,9 @@ impl GatewayCreateProducerGcp {
             gcp_project_id: None,
             gcp_sa_email: None,
             gcp_token_scopes: None,
-            input_rule: None,
             item_custom_fields: None,
             json: None,
             name,
-            output_rule: None,
             producer_encryption_key_name: None,
             role_binding: None,
             role_names: None,
@@ -144,7 +121,6 @@ impl GatewayCreateProducerGcp {
             secure_access_web_browsing: None,
             secure_access_web_proxy: None,
             service_account_type: None,
-            skip_dry_run: None,
             tags: None,
             target_name: None,
             token: None,
