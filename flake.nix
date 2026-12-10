@@ -5,7 +5,31 @@
 
   outputs =
     { substrate, ... }:
-    substrate.rust.library {
-      src = ./.;
+    let
+      library = substrate.rust.library {
+        src = ./.;
+      };
+      noopCarry =
+        system:
+        import ./nix/noop-carry {
+          pkgs = substrate.inputs.nixpkgs.legacyPackages.${system};
+          src = ./.;
+        };
+    in
+    library
+    // {
+      checks = builtins.mapAttrs (
+        system: checks: checks // { noop-carry = (noopCarry system).check; }
+      ) library.checks;
+      apps = builtins.mapAttrs (
+        system: _:
+        (library.apps.${system} or { })
+        // {
+          generate = {
+            type = "app";
+            program = "${(noopCarry system).generate}/bin/akeyless-api-generate";
+          };
+        }
+      ) library.checks;
     };
 }

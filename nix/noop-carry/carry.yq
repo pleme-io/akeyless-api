@@ -1,0 +1,7 @@
+(.. | select(tag == "!!map" and has("properties") and has("required"))) |= (
+  . as $schema
+  | .required |= map(select(. as $name | $schema.properties[$name] | has("x-pleme-noop") | not))
+  | with(select(.required | length == 0); del(.required))
+)
+| (.. | select(tag == "!!map" and has("x-pleme-deprecated-enum"))) |= (.enum = ((.enum // []) + .["x-pleme-deprecated-enum"] | unique))
+| (.. | select(tag == "!!map" and has("in") and has("x-pleme-noop"))) |= (.required = false)
