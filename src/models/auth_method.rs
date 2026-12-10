@@ -33,6 +33,9 @@ pub struct AuthMethod {
     pub auth_method_name: Option<String>,
     #[serde(rename = "auth_method_roles_assoc", skip_serializing_if = "Option::is_none")]
     pub auth_method_roles_assoc: Option<Vec<models::AuthMethodRoleAssociation>>,
+    /// BookmarkLoginURLTemplate is an OIDC/SAML login URL template for console bookmarks. SaaS-owned methods use {redirect_uri} for client substitution; AuthViaGw embeds the GW console callback.
+    #[serde(rename = "bookmark_login_url_template", skip_serializing_if = "Option::is_none")]
+    pub bookmark_login_url_template: Option<String>,
     #[serde(rename = "client_permissions", skip_serializing_if = "Option::is_none")]
     pub client_permissions: Option<Vec<String>>,
     #[serde(rename = "creation_date", skip_serializing_if = "Option::is_none")]
@@ -47,6 +50,10 @@ pub struct AuthMethod {
     pub is_approved: Option<bool>,
     #[serde(rename = "modification_date", skip_serializing_if = "Option::is_none")]
     pub modification_date: Option<String>,
+    #[serde(rename = "owner", skip_serializing_if = "Option::is_none")]
+    pub owner: Option<String>,
+    #[serde(rename = "uid_expiration_events", skip_serializing_if = "Option::is_none")]
+    pub uid_expiration_events: Option<Vec<models::UidExpirationEvent>>,
 }
 
 impl AuthMethod {
@@ -62,6 +69,7 @@ impl AuthMethod {
             auth_method_id: None,
             auth_method_name: None,
             auth_method_roles_assoc: None,
+            bookmark_login_url_template: None,
             client_permissions: None,
             creation_date: None,
             delete_protection: None,
@@ -69,6 +77,8 @@ impl AuthMethod {
             expiration_events: None,
             is_approved: None,
             modification_date: None,
+            owner: None,
+            uid_expiration_events: None,
         }
     }
 }

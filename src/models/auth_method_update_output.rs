@@ -17,6 +17,9 @@ pub struct AuthMethodUpdateOutput {
     pub name: Option<String>,
     #[serde(rename = "prv_key", skip_serializing_if = "Option::is_none")]
     pub prv_key: Option<String>,
+    /// SCIM Base URL the IdP calls, set when SCIM flags were given
+    #[serde(rename = "scim_base_url", skip_serializing_if = "Option::is_none")]
+    pub scim_base_url: Option<String>,
 }
 
 impl AuthMethodUpdateOutput {
@@ -24,6 +27,7 @@ impl AuthMethodUpdateOutput {
         AuthMethodUpdateOutput {
             name: None,
             prv_key: None,
+            scim_base_url: None,
         }
     }
 }

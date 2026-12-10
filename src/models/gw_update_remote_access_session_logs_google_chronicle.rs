@@ -35,7 +35,7 @@ pub struct GwUpdateRemoteAccessSessionLogsGoogleChronicle {
     /// Pull interval in seconds
     #[serde(rename = "pull-interval", skip_serializing_if = "Option::is_none")]
     pub pull_interval: Option<String>,
-    /// Google chronicle region [eu_multi_region/london/us_multi_region/singapore/tel_aviv]
+    /// Google chronicle region [eu_multi_region/london/us_multi_region/singapore/tel_aviv/toronto/sydney/frankfurt/zurich/dammam/mumbai/tokyo]
     #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
     pub region: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)

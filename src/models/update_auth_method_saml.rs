@@ -41,6 +41,9 @@ pub struct UpdateAuthMethodSaml {
     /// if true: enforce role-association must include sub claims
     #[serde(rename = "force-sub-claims", skip_serializing_if = "Option::is_none")]
     pub force_sub_claims: Option<bool>,
+    /// Akeyless Gateway URL (Configuration Management port). Relevant only when working with Gateway mode
+    #[serde(rename = "gateway-url", skip_serializing_if = "Option::is_none")]
+    pub gateway_url: Option<String>,
     /// A CIDR whitelist with the GW IPs that the access is restricted to
     #[serde(rename = "gw-bound-ips", skip_serializing_if = "Option::is_none")]
     pub gw_bound_ips: Option<Vec<String>>,
@@ -62,7 +65,10 @@ pub struct UpdateAuthMethodSaml {
     /// Auth Method new name
     #[serde(rename = "new-name", skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca]
+    /// Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner and pass an empty value to clear it
+    #[serde(rename = "owner", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub owner: Option<Option<String>>,
+    /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]
     #[serde(rename = "product-type", skip_serializing_if = "Option::is_none")]
     pub product_type: Option<Vec<String>>,
     /// A list of additional sub claims delimiters (relevant only for SAML, OIDC, OAuth2/JWT)
@@ -77,6 +83,9 @@ pub struct UpdateAuthMethodSaml {
     /// A unique identifier (ID) value should be configured for OAuth2, LDAP and SAML authentication method types and is usually a value such as the email, username, or upn for example. Whenever a user logs in with a token, these authentication types issue a \"sub claim\" that contains details uniquely identifying that user. This sub claim includes a key containing the ID value that you configured, and is used to distinguish between different users from within the same organization.
     #[serde(rename = "unique-identifier")]
     pub unique_identifier: String,
+    /// Use dedicated per-access-id SP URLs for login
+    #[serde(rename = "use-dedicated-saml-urls", skip_serializing_if = "Option::is_none")]
+    pub use_dedicated_saml_urls: Option<bool>,
 }
 
 impl UpdateAuthMethodSaml {
@@ -92,6 +101,7 @@ impl UpdateAuthMethodSaml {
             description: None,
             expiration_event_in: None,
             force_sub_claims: None,
+            gateway_url: None,
             gw_bound_ips: None,
             idp_metadata_url: None,
             idp_metadata_xml_data: None,
@@ -99,11 +109,13 @@ impl UpdateAuthMethodSaml {
             jwt_ttl: None,
             name,
             new_name: None,
+            owner: None,
             product_type: None,
             subclaims_delimiters: None,
             token: None,
             uid_token: None,
             unique_identifier,
+            use_dedicated_saml_urls: None,
         }
     }
 }

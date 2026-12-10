@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct Connect {
     #[serde(rename = "Helper", skip_serializing_if = "Option::is_none")]
     pub helper: Option<serde_json::Value>,
-    /// used to override .akeyless-connect.rc in tests
+    /// test only: the rc file to read instead of the home rc files
     #[serde(rename = "RcFileOverride", skip_serializing_if = "Option::is_none")]
     pub rc_file_override: Option<String>,
     /// Deprecated. use bastion-ctrl-path
@@ -48,6 +48,9 @@ pub struct Connect {
     /// The Secret name (for database and AWS producers - producer name)
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// For how long to grant the requested access, in minutes
+    #[serde(rename = "requested-ttl", skip_serializing_if = "Option::is_none")]
+    pub requested_ttl: Option<i64>,
     /// The Bastion API path
     #[serde(rename = "sra-ctrl-path", skip_serializing_if = "Option::is_none")]
     pub sra_ctrl_path: Option<String>,
@@ -105,6 +108,7 @@ impl Connect {
             json: None,
             justification: None,
             name: None,
+            requested_ttl: None,
             sra_ctrl_path: None,
             sra_ctrl_port: None,
             sra_ctrl_proto: None,

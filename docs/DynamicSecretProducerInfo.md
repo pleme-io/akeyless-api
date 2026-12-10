@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **producer_metadata** | Option<**String**> |  | [optional]
 **producer_status** | Option<**String**> | RotationStatus defines types of rotation Status | [optional]
 **producer_type** | Option<**String**> |  | [optional]
+**skip_dry_run** | Option<**bool**> |  | [optional]
 **user_ttl** | Option<**String**> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

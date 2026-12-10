@@ -14,6 +14,9 @@ use serde::{Deserialize, Serialize};
 /// UscDelete : uscDelete is a command that deletes a secret from a Universal Secrets Connector
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UscDelete {
+    /// The AWS account ID that contains the secret. Required when the connector spans multiple account IDs.
+    #[serde(rename = "aws-account-id", skip_serializing_if = "Option::is_none")]
+    pub aws_account_id: Option<String>,
     /// Force delete objects that are soft deleted by default (relavent only for Azure target)
     #[serde(rename = "force-delete", skip_serializing_if = "Option::is_none")]
     pub force_delete: Option<bool>,
@@ -23,9 +26,17 @@ pub struct UscDelete {
     /// The namespace (relevant for Hashi vault target)
     #[serde(rename = "namespace", skip_serializing_if = "Option::is_none")]
     pub namespace: Option<String>,
+    #[serde(rename = "object-type", skip_serializing_if = "Option::is_none")]
+    pub object_type: Option<String>,
+    /// The AWS region that contains the secret (AWS only). If empty, uses the target region.
+    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
     /// The universal secrets id (or name, for AWS, Azure, K8s or Hashi vault targets) to delete
     #[serde(rename = "secret-id")]
     pub secret_id: String,
+    /// GitHub selected repositories. For repository scope: repo name. For repository-environment scope: repo/env (format: repo-name/env-name). Required when multiple repos/envs configured.
+    #[serde(rename = "selected-repositories", skip_serializing_if = "Option::is_none")]
+    pub selected_repositories: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -41,10 +52,14 @@ impl UscDelete {
     /// uscDelete is a command that deletes a secret from a Universal Secrets Connector
     pub fn new(secret_id: String, usc_name: String) -> UscDelete {
         UscDelete {
+            aws_account_id: None,
             force_delete: None,
             json: None,
             namespace: None,
+            object_type: None,
+            region: None,
             secret_id,
+            selected_repositories: None,
             token: None,
             uid_token: None,
             usc_name,

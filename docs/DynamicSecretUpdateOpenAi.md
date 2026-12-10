@@ -4,15 +4,21 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**ara_enabled** | Option<**bool**> | Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled. | [optional]
 **custom_username_template** | Option<**String**> | Customize how temporary usernames are generated using go template | [optional]
 **delete_protection** | Option<**String**> | Protection from accidental deletion of this object [true/false] | [optional]
 **description** | Option<**String**> | Description of the object | [optional]
+**enable_agentic_runtime_authority** | Option<**bool**> | EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias. | [optional]
+**enable_ai_quorum** | Option<**bool**> | Turns on AI Quorum checks for this item. | [optional]
+**input_rule** | Option<**Vec<String>**> | Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout). | [optional]
 **item_custom_fields** | Option<**std::collections::HashMap<String, String>**> | Additional custom fields to associate with the item | [optional]
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]
 **name** | **String** | Dynamic secret name | 
 **new_name** | Option<**String**> | Dynamic secret name | [optional]
+**output_rule** | Option<**Vec<String>**> | Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets) | [optional]
 **producer_encryption_key_name** | Option<**String**> | Dynamic producer encryption key | [optional]
 **project_id** | Option<**String**> | Project ID | [optional]
+**skip_dry_run** | Option<**bool**> | If set, dry-run will be skipped [true/false] | [optional]
 **tags** | Option<**Vec<String>**> | Add tags attached to this object | [optional]
 **target_name** | Option<**String**> | Name of existing target to use in producer creation | [optional]
 **token** | Option<**String**> | Authentication token (see `/auth` and `/configure`) | [optional]

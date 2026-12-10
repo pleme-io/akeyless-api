@@ -28,10 +28,16 @@ pub struct Target {
     pub comment: Option<String>,
     #[serde(rename = "creation_date", skip_serializing_if = "Option::is_none")]
     pub creation_date: Option<String>,
+    #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
+    pub delete_protection: Option<bool>,
     #[serde(rename = "is_access_request_enabled", skip_serializing_if = "Option::is_none")]
     pub is_access_request_enabled: Option<bool>,
+    #[serde(rename = "last_access_request_status", skip_serializing_if = "Option::is_none")]
+    pub last_access_request_status: Option<String>,
     #[serde(rename = "last_version", skip_serializing_if = "Option::is_none")]
     pub last_version: Option<i32>,
+    #[serde(rename = "locking_info", skip_serializing_if = "Option::is_none")]
+    pub locking_info: Option<Box<models::LockingInfo>>,
     #[serde(rename = "modification_date", skip_serializing_if = "Option::is_none")]
     pub modification_date: Option<String>,
     #[serde(rename = "parent_target_name", skip_serializing_if = "Option::is_none")]
@@ -66,8 +72,11 @@ impl Target {
             client_permissions: None,
             comment: None,
             creation_date: None,
+            delete_protection: None,
             is_access_request_enabled: None,
+            last_access_request_status: None,
             last_version: None,
+            locking_info: None,
             modification_date: None,
             parent_target_name: None,
             protection_key_name: None,

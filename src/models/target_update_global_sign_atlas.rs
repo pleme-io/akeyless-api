@@ -19,6 +19,9 @@ pub struct TargetUpdateGlobalSignAtlas {
     /// API Secret of the GlobalSign Atlas account
     #[serde(rename = "api-secret")]
     pub api_secret: String,
+    /// Protection from accidental deletion of this object [true/false]
+    #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
+    pub delete_protection: Option<String>,
     /// Description of the object
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
@@ -31,6 +34,12 @@ pub struct TargetUpdateGlobalSignAtlas {
     /// The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)
     #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
+    /// Lock this secret after each successful value read
+    #[serde(rename = "lock-on-read", skip_serializing_if = "Option::is_none")]
+    pub lock_on_read: Option<String>,
+    /// Lock TTL in minutes
+    #[serde(rename = "lock-ttl", skip_serializing_if = "Option::is_none")]
+    pub lock_ttl: Option<String>,
     /// Set the maximum number of versions, limited by the account settings defaults.
     #[serde(rename = "max-versions", skip_serializing_if = "Option::is_none")]
     pub max_versions: Option<String>,
@@ -46,6 +55,9 @@ pub struct TargetUpdateGlobalSignAtlas {
     /// New target name
     #[serde(rename = "new-name", skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
+    /// Rotate this secret after it is unlocked
+    #[serde(rename = "rotate-on-unlock", skip_serializing_if = "Option::is_none")]
+    pub rotate_on_unlock: Option<String>,
     /// Timeout waiting for certificate validation in Duration format (1h - 1 Hour, 20m - 20 Minutes, 33m3s - 33 Minutes and 3 Seconds), maximum 1h.
     #[serde(rename = "timeout", skip_serializing_if = "Option::is_none")]
     pub timeout: Option<String>,
@@ -62,15 +74,19 @@ impl TargetUpdateGlobalSignAtlas {
         TargetUpdateGlobalSignAtlas {
             api_key,
             api_secret,
+            delete_protection: None,
             description: None,
             json: None,
             keep_prev_version: None,
             key: None,
+            lock_on_read: None,
+            lock_ttl: None,
             max_versions: None,
             mtls_cert_data_base64: None,
             mtls_key_data_base64: None,
             name,
             new_name: None,
+            rotate_on_unlock: None,
             timeout: None,
             token: None,
             uid_token: None,

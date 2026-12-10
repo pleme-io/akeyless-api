@@ -18,6 +18,9 @@ pub struct SystemAccessCredentialsReplyObj {
     /// Temporary credentials for accessing Auth
     #[serde(rename = "auth_creds", skip_serializing_if = "Option::is_none")]
     pub auth_creds: Option<String>,
+    /// CSRF token for synchronizer-token pattern (only populated for WebUI clients)
+    #[serde(rename = "csrf_token", skip_serializing_if = "Option::is_none")]
+    pub csrf_token: Option<String>,
     /// Credentials expiration date
     #[serde(rename = "expiry", skip_serializing_if = "Option::is_none")]
     pub expiry: Option<i64>,
@@ -27,14 +30,23 @@ pub struct SystemAccessCredentialsReplyObj {
     /// If the user didn't complete to configure the MFA app
     #[serde(rename = "need_mfa_app_first_config", skip_serializing_if = "Option::is_none")]
     pub need_mfa_app_first_config: Option<bool>,
+    /// RecoveryKeyID identifies the DPoP-bound recovery key for WebUI session recovery.
+    #[serde(rename = "recovery_key_id", skip_serializing_if = "Option::is_none")]
+    pub recovery_key_id: Option<String>,
     #[serde(rename = "required_mfa", skip_serializing_if = "Option::is_none")]
     pub required_mfa: Option<String>,
+    /// SubClaims carries the IdP-verified RBAC claims for offline placeholder creds (empty UAM JWT); parsed from the ID token at callback time.
+    #[serde(rename = "sub_claims", skip_serializing_if = "Option::is_none")]
+    pub sub_claims: Option<std::collections::HashMap<String, Vec<String>>>,
     /// Credentials tmp token
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
     /// Temporary credentials for accessing the UAM service
     #[serde(rename = "uam_creds", skip_serializing_if = "Option::is_none")]
     pub uam_creds: Option<String>,
+    /// UniqueId is set only on Gateway-minted offline placeholder creds (empty UAM JWT), carrying the IdP unique identifier so usage-time RBAC can resolve identity.
+    #[serde(rename = "unique_id", skip_serializing_if = "Option::is_none")]
+    pub unique_id: Option<String>,
 }
 
 impl SystemAccessCredentialsReplyObj {
@@ -42,12 +54,16 @@ impl SystemAccessCredentialsReplyObj {
         SystemAccessCredentialsReplyObj {
             access_id: None,
             auth_creds: None,
+            csrf_token: None,
             expiry: None,
             kfm_creds: None,
             need_mfa_app_first_config: None,
+            recovery_key_id: None,
             required_mfa: None,
+            sub_claims: None,
             token: None,
             uam_creds: None,
+            unique_id: None,
         }
     }
 }

@@ -37,6 +37,9 @@ pub struct CreatePkiCertIssuer {
     /// Automatically renew certificates before expiration
     #[serde(rename = "auto-renew", skip_serializing_if = "Option::is_none")]
     pub auto_renew: Option<bool>,
+    /// Defines the X.509 Basic Constraints extension for certificates issued by this PKI issuer template
+    #[serde(rename = "basic-constraints", skip_serializing_if = "Option::is_none")]
+    pub basic_constraints: Option<String>,
     /// The name of an existing CA target to attach this PKI Certificate Issuer to, required in Public CA mode
     #[serde(rename = "ca-target", skip_serializing_if = "Option::is_none")]
     pub ca_target: Option<String>,
@@ -79,6 +82,9 @@ pub struct CreatePkiCertIssuer {
     /// If set, the cert issuer will support the acme protocol
     #[serde(rename = "enable-acme", skip_serializing_if = "Option::is_none")]
     pub enable_acme: Option<bool>,
+    /// If set, the cert issuer will support the scep protocol
+    #[serde(rename = "enable-scep", skip_serializing_if = "Option::is_none")]
+    pub enable_scep: Option<bool>,
     /// How many days before the expiration of the certificate would you like to be notified.
     #[serde(rename = "expiration-event-in", skip_serializing_if = "Option::is_none")]
     pub expiration_event_in: Option<Vec<String>>,
@@ -133,6 +139,12 @@ pub struct CreatePkiCertIssuer {
     /// A comma-separated list of provinces that will be set in the issued certificate
     #[serde(rename = "province", skip_serializing_if = "Option::is_none")]
     pub province: Option<String>,
+    /// SCEP challenge type. Only static is supported in this stage
+    #[serde(rename = "scep-challenge-type", skip_serializing_if = "Option::is_none")]
+    pub scep_challenge_type: Option<String>,
+    /// SCEP static challenge password. Request-only; never returned by Describe
+    #[serde(rename = "scep-password", skip_serializing_if = "Option::is_none")]
+    pub scep_password: Option<String>,
     /// Number of days before expiration to renew certificates
     #[serde(rename = "scheduled-renew", skip_serializing_if = "Option::is_none")]
     pub scheduled_renew: Option<i64>,
@@ -142,6 +154,9 @@ pub struct CreatePkiCertIssuer {
     /// A key to sign the certificate with, required in Private CA mode
     #[serde(rename = "signer-key-name", skip_serializing_if = "Option::is_none")]
     pub signer_key_name: Option<String>,
+    /// If set, separates the leaf certificate from the certificate chain.
+    #[serde(rename = "split-certificate-chain", skip_serializing_if = "Option::is_none")]
+    pub split_certificate_chain: Option<bool>,
     /// A comma-separated list of street addresses that will be set in the issued certificate
     #[serde(rename = "street-address", skip_serializing_if = "Option::is_none")]
     pub street_address: Option<String>,
@@ -151,7 +166,7 @@ pub struct CreatePkiCertIssuer {
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
-    /// The maximum requested Time To Live for issued certificates, in seconds. In case of Public CA, this is based on the CA target's supported maximum TTLs
+    /// The maximum requested Time To Live for issued certificates, in seconds. In case of Public CA, this is based on the CA target's supported maximum TTLs. Not supported for Let's Encrypt, which always uses the CA default lifetime (about 90 days).
     #[serde(rename = "ttl")]
     pub ttl: String,
     /// The universal identity token, Required only for universal_identity authentication
@@ -170,6 +185,7 @@ impl CreatePkiCertIssuer {
             allowed_ip_sans: None,
             allowed_uri_sans: None,
             auto_renew: None,
+            basic_constraints: None,
             ca_target: None,
             client_flag: None,
             code_signing_flag: None,
@@ -184,6 +200,7 @@ impl CreatePkiCertIssuer {
             destination_path: None,
             disable_wildcards: None,
             enable_acme: None,
+            enable_scep: None,
             expiration_event_in: None,
             gw_cluster_url: None,
             is_ca: None,
@@ -202,9 +219,12 @@ impl CreatePkiCertIssuer {
             postal_code: None,
             protect_certificates: None,
             province: None,
+            scep_challenge_type: None,
+            scep_password: None,
             scheduled_renew: None,
             server_flag: None,
             signer_key_name: None,
+            split_certificate_chain: None,
             street_address: None,
             tag: None,
             token: None,

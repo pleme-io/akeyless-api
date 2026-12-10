@@ -16,9 +16,15 @@ pub struct GenCustomerFragment {
     /// Description of the object
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// The label of the hsm key to use for customer fragment operations (relevant for hsm_wrapped/hsm_protected customer fragments)
+    /// The label of the hsm key to use for customer fragment operations (relevant for hsm wrap customer fragments)
     #[serde(rename = "hsm-key-label", skip_serializing_if = "Option::is_none")]
     pub hsm_key_label: Option<String>,
+    /// The HSM provider to use for hsm wrap customer fragments
+    #[serde(rename = "hsm-provider", skip_serializing_if = "Option::is_none")]
+    pub hsm_provider: Option<String>,
+    /// The HSM wrap algorithm to use for hsm_wrap_encrypt  default for hsm_wrap_encrypt: rsa-oaep-sha256
+    #[serde(rename = "hsm-wrap-alg", skip_serializing_if = "Option::is_none")]
+    pub hsm_wrap_alg: Option<String>,
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
@@ -28,7 +34,7 @@ pub struct GenCustomerFragment {
     /// Customer fragment name
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// Customer fragment type [standard/hsm_wrapped/hsm_secured]
+    /// Customer fragment type [standard/hsm_wrap_hmac/hsm_wrap_encrypt/hsm_secured]
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
 }
@@ -38,6 +44,8 @@ impl GenCustomerFragment {
         GenCustomerFragment {
             description: None,
             hsm_key_label: None,
+            hsm_provider: None,
+            hsm_wrap_alg: None,
             json: None,
             metadata: None,
             name: None,

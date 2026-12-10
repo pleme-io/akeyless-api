@@ -13,9 +13,14 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CreateSecret {
+    #[serde(rename = "ProviderType", skip_serializing_if = "Option::is_none")]
+    pub provider_type: Option<String>,
     /// for personal password manager
     #[serde(rename = "accessibility", skip_serializing_if = "Option::is_none")]
     pub accessibility: Option<String>,
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.
+    #[serde(rename = "ara-enabled", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub ara_enabled: Option<Option<bool>>,
     /// Trigger an event when a secret value changed [true/false] (Relevant only for Static Secret)
     #[serde(rename = "change-event", skip_serializing_if = "Option::is_none")]
     pub change_event: Option<String>,
@@ -28,18 +33,39 @@ pub struct CreateSecret {
     /// Description of the object
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    /// EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.
+    #[serde(rename = "enable-agentic-runtime-authority", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub enable_agentic_runtime_authority: Option<Option<bool>>,
+    /// Turns on AI Quorum checks for this item.
+    #[serde(rename = "enable-ai-quorum", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub enable_ai_quorum: Option<Option<bool>>,
     /// Secret format [text/json/key-value] (relevant only for type 'generic')
     #[serde(rename = "format", skip_serializing_if = "Option::is_none")]
     pub format: Option<String>,
+    /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
+    #[serde(rename = "host-provider", skip_serializing_if = "Option::is_none")]
+    pub host_provider: Option<String>,
     /// For Password Management use, reflect the website context
     #[serde(rename = "inject-url", skip_serializing_if = "Option::is_none")]
     pub inject_url: Option<Vec<String>>,
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    #[serde(rename = "input-rule", skip_serializing_if = "Option::is_none")]
+    pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
     #[serde(rename = "item-custom-fields", skip_serializing_if = "Option::is_none")]
     pub item_custom_fields: Option<std::collections::HashMap<String, String>>,
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
+    /// Lock this secret for read/update while an SRA session is active
+    #[serde(rename = "lock-during-sra-session", skip_serializing_if = "Option::is_none")]
+    pub lock_during_sra_session: Option<String>,
+    /// Lock this secret after each successful value read
+    #[serde(rename = "lock-on-read", skip_serializing_if = "Option::is_none")]
+    pub lock_on_read: Option<String>,
+    /// Lock TTL in minutes
+    #[serde(rename = "lock-ttl", skip_serializing_if = "Option::is_none")]
+    pub lock_ttl: Option<String>,
     /// Set the maximum number of versions, limited by the account settings defaults.
     #[serde(rename = "max-versions", skip_serializing_if = "Option::is_none")]
     pub max_versions: Option<String>,
@@ -52,6 +78,9 @@ pub struct CreateSecret {
     /// Secret name
     #[serde(rename = "name")]
     pub name: String,
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    #[serde(rename = "output-rule", skip_serializing_if = "Option::is_none")]
+    pub output_rule: Option<Vec<String>>,
     /// For Password Management use, additional fields
     #[serde(rename = "password", skip_serializing_if = "Option::is_none")]
     pub password: Option<String>,
@@ -67,6 +96,9 @@ pub struct CreateSecret {
     /// Enable/Disable secure remote access [true/false]
     #[serde(rename = "secure-access-enable", skip_serializing_if = "Option::is_none")]
     pub secure_access_enable: Option<String>,
+    /// Enforce connections only to allowed SRA hosts
+    #[serde(rename = "secure-access-enforce-hosts-restriction", skip_serializing_if = "Option::is_none")]
+    pub secure_access_enforce_hosts_restriction: Option<bool>,
     #[serde(rename = "secure-access-gateway", skip_serializing_if = "Option::is_none")]
     pub secure_access_gateway: Option<String>,
     /// Target servers for connections (In case of Linked Target association, host(s) will inherit Linked Target hosts - Relevant only for Dynamic Secrets/producers)
@@ -93,6 +125,9 @@ pub struct CreateSecret {
     /// Add tags attached to this object
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
+    /// A list of targets to be associated with an SRA item, To specify multiple targets use argument multiple times
+    #[serde(rename = "target", skip_serializing_if = "Option::is_none")]
+    pub target: Option<Vec<String>>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -113,24 +148,35 @@ pub struct CreateSecret {
 impl CreateSecret {
     pub fn new(name: String, value: String) -> CreateSecret {
         CreateSecret {
+            provider_type: None,
             accessibility: None,
+            ara_enabled: None,
             change_event: None,
             custom_field: None,
             delete_protection: None,
             description: None,
+            enable_agentic_runtime_authority: None,
+            enable_ai_quorum: None,
             format: None,
+            host_provider: None,
             inject_url: None,
+            input_rule: None,
             item_custom_fields: None,
             json: None,
+            lock_during_sra_session: None,
+            lock_on_read: None,
+            lock_ttl: None,
             max_versions: None,
             metadata: None,
             multiline_value: None,
             name,
+            output_rule: None,
             password: None,
             protection_key: None,
             secure_access_bastion_issuer: None,
             secure_access_certificate_issuer: None,
             secure_access_enable: None,
+            secure_access_enforce_hosts_restriction: None,
             secure_access_gateway: None,
             secure_access_host: None,
             secure_access_rdp_user: None,
@@ -140,6 +186,7 @@ impl CreateSecret {
             secure_access_web_browsing: None,
             secure_access_web_proxy: None,
             tags: None,
+            target: None,
             token: None,
             r#type: None,
             uid_token: None,

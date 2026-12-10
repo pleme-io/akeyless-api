@@ -74,7 +74,10 @@ pub struct AuthMethodCreateCert {
     /// Auth Method name
     #[serde(rename = "name")]
     pub name: String,
-    /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca]
+    /// Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner and pass an empty value to clear it
+    #[serde(rename = "owner", skip_serializing_if = "Option::is_none")]
+    pub owner: Option<String>,
+    /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]
     #[serde(rename = "product-type", skip_serializing_if = "Option::is_none")]
     pub product_type: Option<Vec<String>>,
     /// Require certificate CRL distribution points (CDP) and enforce CRL validation during authentication.
@@ -118,6 +121,7 @@ impl AuthMethodCreateCert {
             json: None,
             jwt_ttl: None,
             name,
+            owner: None,
             product_type: None,
             require_crl_dp: None,
             revoked_cert_ids: None,

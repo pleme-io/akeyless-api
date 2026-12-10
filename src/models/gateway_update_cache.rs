@@ -17,6 +17,9 @@ pub struct GatewayUpdateCache {
     /// Secure backup interval in minutes. To ensure service continuity in case of power cycle and network outage secrets will be backed up periodically per backup interval
     #[serde(rename = "backup-interval", skip_serializing_if = "Option::is_none")]
     pub backup_interval: Option<String>,
+    /// Serve item metadata (describe-item and classic key details) from an on-demand cache, refreshed after the minimum fetching interval [true/false]
+    #[serde(rename = "cache-item-metadata", skip_serializing_if = "Option::is_none")]
+    pub cache_item_metadata: Option<String>,
     /// Enable cache [true/false]
     #[serde(rename = "enable-cache", skip_serializing_if = "Option::is_none")]
     pub enable_cache: Option<String>,
@@ -45,6 +48,7 @@ impl GatewayUpdateCache {
     pub fn new() -> GatewayUpdateCache {
         GatewayUpdateCache {
             backup_interval: None,
+            cache_item_metadata: None,
             enable_cache: None,
             enable_proactive: None,
             json: None,

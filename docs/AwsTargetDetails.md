@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **aws_region** | Option<**String**> |  | [optional]
 **aws_secret_access_key** | Option<**String**> |  | [optional]
 **aws_session_token** | Option<**String**> |  | [optional]
+**aws_user_name** | Option<**String**> |  | [optional]
 **gw_cloud_identity_external_id_opt** | Option<[**models::AwsGatewayCloudIdentityExternalIdOpt**](AWSGatewayCloudIdentityExternalIdOpt.md)> |  | [optional]
 **use_gw_cloud_identity** | Option<**bool**> |  | [optional]
 

@@ -18,6 +18,21 @@ pub struct OpenAiTargetDetails {
     pub api_key: Option<String>,
     #[serde(rename = "api_key_id", skip_serializing_if = "Option::is_none")]
     pub api_key_id: Option<String>,
+    /// AuthMode selects how this target authenticates. Empty (default) uses ApiKey as a static bearer token against BaseURL, matching all pre-existing behavior. OpenAIAuthModeChatGPTOAuth instead uses the OAuth* fields below.
+    #[serde(rename = "auth_mode", skip_serializing_if = "Option::is_none")]
+    pub auth_mode: Option<String>,
+    /// OAuthAccessToken is the current ChatGPT-issued access token (the `tokens.access_token` field of the customer's local auth.json). Akeyless refreshes this automatically; do not treat it as long-lived.
+    #[serde(rename = "oauth_access_token", skip_serializing_if = "Option::is_none")]
+    pub oauth_access_token: Option<String>,
+    /// OAuthAccountID is the ChatGPT workspace/account id (`tokens.account_id` in auth.json), required on every request to the ChatGPT backend.
+    #[serde(rename = "oauth_account_id", skip_serializing_if = "Option::is_none")]
+    pub oauth_account_id: Option<String>,
+    /// OAuthLastRefresh is the RFC3339 timestamp of the last successful Akeyless-performed refresh; used as a fallback expiry heuristic when the access token's JWT exp claim can't be parsed.
+    #[serde(rename = "oauth_last_refresh", skip_serializing_if = "Option::is_none")]
+    pub oauth_last_refresh: Option<String>,
+    /// OAuthRefreshToken mints new access tokens. It rotates on every refresh - Akeyless persists the new value after each successful refresh, so the previous value becomes invalid.
+    #[serde(rename = "oauth_refresh_token", skip_serializing_if = "Option::is_none")]
+    pub oauth_refresh_token: Option<String>,
     #[serde(rename = "openai_url", skip_serializing_if = "Option::is_none")]
     pub openai_url: Option<String>,
     #[serde(rename = "organization_id", skip_serializing_if = "Option::is_none")]
@@ -32,6 +47,11 @@ impl OpenAiTargetDetails {
         OpenAiTargetDetails {
             api_key: None,
             api_key_id: None,
+            auth_mode: None,
+            oauth_access_token: None,
+            oauth_account_id: None,
+            oauth_last_refresh: None,
+            oauth_refresh_token: None,
             openai_url: None,
             organization_id: None,
             project_id: None,

@@ -47,6 +47,8 @@ pub struct ConfigHash {
     pub rotators: Option<Option<serde_json::Value>>,
     #[serde(rename = "saml", skip_serializing_if = "Option::is_none")]
     pub saml: Option<String>,
+    #[serde(rename = "saml_sp", skip_serializing_if = "Option::is_none")]
+    pub saml_sp: Option<String>,
     #[serde(rename = "universal_identity", skip_serializing_if = "Option::is_none")]
     pub universal_identity: Option<String>,
 }
@@ -71,6 +73,7 @@ impl ConfigHash {
             producers_status: None,
             rotators: None,
             saml: None,
+            saml_sp: None,
             universal_identity: None,
         }
     }

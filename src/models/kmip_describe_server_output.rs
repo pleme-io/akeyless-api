@@ -21,6 +21,8 @@ pub struct KmipDescribeServerOutput {
     pub certificate_issue_date: Option<String>,
     #[serde(rename = "certificate_ttl_in_seconds", skip_serializing_if = "Option::is_none")]
     pub certificate_ttl_in_seconds: Option<i64>,
+    #[serde(rename = "expiration_events", skip_serializing_if = "Option::is_none")]
+    pub expiration_events: Option<Vec<models::CertificateExpirationEvent>>,
     #[serde(rename = "hostname", skip_serializing_if = "Option::is_none")]
     pub hostname: Option<String>,
     #[serde(rename = "root", skip_serializing_if = "Option::is_none")]
@@ -34,6 +36,7 @@ impl KmipDescribeServerOutput {
             ca_cert: None,
             certificate_issue_date: None,
             certificate_ttl_in_seconds: None,
+            expiration_events: None,
             hostname: None,
             root: None,
         }

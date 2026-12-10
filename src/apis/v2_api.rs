@@ -88,6 +88,14 @@ pub enum AuthError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`auth_method_create_ali_cloud`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AuthMethodCreateAliCloudError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`auth_method_create_api_key`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -224,6 +232,14 @@ pub enum AuthMethodListError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`auth_method_update_ali_cloud`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AuthMethodUpdateAliCloudError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`auth_method_update_api_key`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -356,6 +372,14 @@ pub enum CertificateDiscoveryError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ChangeAdminAccountPasswordError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`client_event`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClientEventError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -584,6 +608,14 @@ pub enum CreateEventForwarderError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_f5_big_ip_target`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateF5BigIpTargetError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_gcp_target`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -668,6 +700,30 @@ pub enum CreateKeyError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateLinkedTargetError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_mcp_secret_bearer_token`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateMcpSecretBearerTokenError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_mcp_secret_o_auth_auth_code`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateMcpSecretOAuthAuthCodeError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_mcp_secret_o_auth_client_creds`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateMcpSecretOAuthClientCredsError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -1049,6 +1105,22 @@ pub enum DetokenizeBatchError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`dynamic_secret_create_aerospike`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DynamicSecretCreateAerospikeError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`dynamic_secret_create_ali_cloud`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DynamicSecretCreateAliCloudError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`dynamic_secret_create_artifactory`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1325,6 +1397,22 @@ pub enum DynamicSecretTmpCredsGetError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DynamicSecretTmpCredsUpdateError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`dynamic_secret_update_aerospike`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DynamicSecretUpdateAerospikeError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`dynamic_secret_update_ali_cloud`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DynamicSecretUpdateAliCloudError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -1753,10 +1841,34 @@ pub enum FolderDeleteError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`folder_delete_sync`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum FolderDeleteSyncError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`folder_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum FolderGetError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`folder_sync`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum FolderSyncError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`folder_sync_all`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum FolderSyncAllError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -2625,6 +2737,14 @@ pub enum GenerateCsrError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`generate_intermediate_ca`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GenerateIntermediateCaError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_account_logo`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -2742,6 +2862,14 @@ pub enum GetRotatedSecretValueError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetRsaPublicError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_scim_status`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetScimStatusError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -2906,6 +3034,14 @@ pub enum KmipClientSetRuleError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`kmip_client_update`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum KmipClientUpdateError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`kmip_create_client`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -2946,6 +3082,22 @@ pub enum KmipDescribeServerError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`kmip_get_ca_bundle`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum KmipGetCaBundleError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`kmip_list_cas`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum KmipListCasError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`kmip_list_clients`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -2978,6 +3130,14 @@ pub enum KmipRenewServerCertificateError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`kmip_rotate_ca`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum KmipRotateCaError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`kmip_server_setup`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -2986,10 +3146,26 @@ pub enum KmipServerSetupError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`kmip_server_update`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum KmipServerUpdateError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`kmip_set_server_state`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum KmipSetServerStateError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`kmip_sunset_ca`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum KmipSunsetCaError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -3078,6 +3254,22 @@ pub enum ListSraSessionsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListTargetsError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`lock_item`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum LockItemError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`lock_target`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum LockTargetError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -3234,6 +3426,22 @@ pub enum RotateSecretError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`rotated_secret_create_aerospike`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RotatedSecretCreateAerospikeError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`rotated_secret_create_ali_cloud`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RotatedSecretCreateAliCloudError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`rotated_secret_create_aws`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -3274,6 +3482,14 @@ pub enum RotatedSecretCreateDockerhubError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`rotated_secret_create_f5_big_ip`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RotatedSecretCreateF5BigIpError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`rotated_secret_create_gcp`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -3286,6 +3502,14 @@ pub enum RotatedSecretCreateGcpError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum RotatedSecretCreateHanadbError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`rotated_secret_create_hashi_vault`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RotatedSecretCreateHashiVaultError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -3318,6 +3542,14 @@ pub enum RotatedSecretCreateMssqlError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum RotatedSecretCreateMysqlError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`rotated_secret_create_okta`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RotatedSecretCreateOktaError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -3426,10 +3658,58 @@ pub enum RotatedSecretListError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`rotated_secret_provision_create`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RotatedSecretProvisionCreateError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`rotated_secret_provision_delete`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RotatedSecretProvisionDeleteError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`rotated_secret_provision_push`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RotatedSecretProvisionPushError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`rotated_secret_provision_update`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RotatedSecretProvisionUpdateError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`rotated_secret_sync`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum RotatedSecretSyncError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`rotated_secret_update_aerospike`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RotatedSecretUpdateAerospikeError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`rotated_secret_update_ali_cloud`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RotatedSecretUpdateAliCloudError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -3490,6 +3770,14 @@ pub enum RotatedSecretUpdateHanadbError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`rotated_secret_update_hashi_vault`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RotatedSecretUpdateHashiVaultError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`rotated_secret_update_ldap`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -3518,6 +3806,14 @@ pub enum RotatedSecretUpdateMssqlError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum RotatedSecretUpdateMysqlError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`rotated_secret_update_okta`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RotatedSecretUpdateOktaError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -3590,6 +3886,14 @@ pub enum RotatedSecretUpdateSshError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum RotatedSecretUpdateWindowsError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`runtime_authority`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RuntimeAuthorityError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -3698,10 +4002,42 @@ pub enum StaticSecretSyncError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`target_create_aerospike`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetCreateAerospikeError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_create_ali_cloud`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetCreateAliCloudError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_create_anthropic`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetCreateAnthropicError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`target_create_artifactory`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum TargetCreateArtifactoryError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_create_atlassian`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetCreateAtlassianError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -3722,10 +4058,50 @@ pub enum TargetCreateAzureError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`target_create_bedrock`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetCreateBedrockError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_create_cloudflare`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetCreateCloudflareError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_create_custom_dns`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetCreateCustomDnsError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_create_custom_llm`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetCreateCustomLlmError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`target_create_db`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum TargetCreateDbError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_create_digi_cert`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetCreateDigiCertError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -3742,6 +4118,14 @@ pub enum TargetCreateDockerhubError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum TargetCreateEksError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_create_f5_big_ip`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetCreateF5BigIpError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -3810,6 +4194,22 @@ pub enum TargetCreateGodaddyError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`target_create_google_trust`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetCreateGoogleTrustError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_create_grok`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetCreateGrokError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`target_create_hashi_vault`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -3822,6 +4222,14 @@ pub enum TargetCreateHashiVaultError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum TargetCreateK8sError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_create_keycloak`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetCreateKeycloakError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -3846,6 +4254,14 @@ pub enum TargetCreateLetsEncryptError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum TargetCreateLinkedError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_create_okta`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetCreateOktaError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -3962,10 +4378,42 @@ pub enum TargetListError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`target_update_aerospike`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetUpdateAerospikeError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_update_ali_cloud`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetUpdateAliCloudError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_update_anthropic`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetUpdateAnthropicError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`target_update_artifactory`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum TargetUpdateArtifactoryError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_update_atlassian`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetUpdateAtlassianError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -3986,10 +4434,50 @@ pub enum TargetUpdateAzureError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`target_update_bedrock`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetUpdateBedrockError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_update_cloudflare`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetUpdateCloudflareError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_update_custom_dns`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetUpdateCustomDnsError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_update_custom_llm`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetUpdateCustomLlmError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`target_update_db`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum TargetUpdateDbError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_update_digi_cert`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetUpdateDigiCertError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -4006,6 +4494,14 @@ pub enum TargetUpdateDockerhubError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum TargetUpdateEksError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_update_f5_big_ip`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetUpdateF5BigIpError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -4074,6 +4570,22 @@ pub enum TargetUpdateGodaddyError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`target_update_google_trust`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetUpdateGoogleTrustError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_update_grok`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetUpdateGrokError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`target_update_hashi_vault`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -4086,6 +4598,14 @@ pub enum TargetUpdateHashiVaultError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum TargetUpdateK8sError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_update_keycloak`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetUpdateKeycloakError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -4110,6 +4630,14 @@ pub enum TargetUpdateLetsEncryptError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum TargetUpdateLinkedError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_update_okta`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetUpdateOktaError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -4238,6 +4766,22 @@ pub enum UidRevokeTokenError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UidRotateTokenError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`unlock_item`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UnlockItemError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`unlock_target`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UnlockTargetError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -4450,6 +4994,14 @@ pub enum UpdateEventForwarderError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`update_f5_big_ip_target`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateF5BigIpTargetError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`update_gcp_target`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -4550,6 +5102,30 @@ pub enum UpdateLdapTargetDetailsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdateLinkedTargetError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_mcp_secret_bearer_token`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateMcpSecretBearerTokenError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_mcp_secret_o_auth_auth_code`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateMcpSecretOAuthAuthCodeError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_mcp_secret_o_auth_client_creds`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateMcpSecretOAuthClientCredsError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -4964,7 +5540,7 @@ pub async fn account_custom_field_get(configuration: &configuration::Configurati
 }
 
 /// Returns a list of all custom fields configured for the account, optionally filtered by object and object type.
-pub async fn account_custom_field_list(configuration: &configuration::Configuration, account_custom_field_list: models::AccountCustomFieldList) -> Result<serde_json::Value, Error<AccountCustomFieldListError>> {
+pub async fn account_custom_field_list(configuration: &configuration::Configuration, account_custom_field_list: models::AccountCustomFieldList) -> Result<Vec<models::AccountCustomField>, Error<AccountCustomFieldListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_account_custom_field_list = account_custom_field_list;
 
@@ -4991,8 +5567,8 @@ pub async fn account_custom_field_list(configuration: &configuration::Configurat
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `Vec&lt;models::AccountCustomField&gt;`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `Vec&lt;models::AccountCustomField&gt;`")))),
         }
     } else {
         let content = resp.text().await?;
@@ -5182,6 +5758,43 @@ pub async fn auth(configuration: &configuration::Configuration, auth: models::Au
     } else {
         let content = resp.text().await?;
         let entity: Option<AuthError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn auth_method_create_ali_cloud(configuration: &configuration::Configuration, auth_method_create_ali_cloud: models::AuthMethodCreateAliCloud) -> Result<models::AuthMethodCreateOutput, Error<AuthMethodCreateAliCloudError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_auth_method_create_ali_cloud = auth_method_create_ali_cloud;
+
+    let uri_str = format!("{}/auth-method-create-alicloud", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_auth_method_create_ali_cloud);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AuthMethodCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AuthMethodCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AuthMethodCreateAliCloudError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -5815,6 +6428,43 @@ pub async fn auth_method_list(configuration: &configuration::Configuration, auth
     }
 }
 
+pub async fn auth_method_update_ali_cloud(configuration: &configuration::Configuration, auth_method_update_ali_cloud: models::AuthMethodUpdateAliCloud) -> Result<models::AuthMethodUpdateOutput, Error<AuthMethodUpdateAliCloudError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_auth_method_update_ali_cloud = auth_method_update_ali_cloud;
+
+    let uri_str = format!("{}/auth-method-update-alicloud", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_auth_method_update_ali_cloud);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AuthMethodUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AuthMethodUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AuthMethodUpdateAliCloudError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn auth_method_update_api_key(configuration: &configuration::Configuration, auth_method_update_api_key: models::AuthMethodUpdateApiKey) -> Result<models::AuthMethodUpdateOutput, Error<AuthMethodUpdateApiKeyError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_auth_method_update_api_key = auth_method_update_api_key;
@@ -6440,6 +7090,43 @@ pub async fn change_admin_account_password(configuration: &configuration::Config
     } else {
         let content = resp.text().await?;
         let entity: Option<ChangeAdminAccountPasswordError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn client_event(configuration: &configuration::Configuration, client_event: models::ClientEvent) -> Result<models::ClientEventOutput, Error<ClientEventError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_client_event = client_event;
+
+    let uri_str = format!("{}/client-event", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_client_event);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClientEventOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClientEventOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClientEventError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -7480,6 +8167,43 @@ pub async fn create_event_forwarder(configuration: &configuration::Configuration
     }
 }
 
+pub async fn create_f5_big_ip_target(configuration: &configuration::Configuration, create_f5_big_ip_target: models::CreateF5BigIpTarget) -> Result<models::CreateF5BigIpTargetOutput, Error<CreateF5BigIpTargetError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_create_f5_big_ip_target = create_f5_big_ip_target;
+
+    let uri_str = format!("{}/create-f5-big-ip-target", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_create_f5_big_ip_target);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateF5BigIpTargetOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateF5BigIpTargetOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<CreateF5BigIpTargetError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn create_gcp_target(configuration: &configuration::Configuration, create_gcp_target: models::CreateGcpTarget) -> Result<models::CreateGcpTargetOutput, Error<CreateGcpTargetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_create_gcp_target = create_gcp_target;
@@ -7883,6 +8607,117 @@ pub async fn create_linked_target(configuration: &configuration::Configuration, 
     } else {
         let content = resp.text().await?;
         let entity: Option<CreateLinkedTargetError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn create_mcp_secret_bearer_token(configuration: &configuration::Configuration, create_mcp_secret_bearer_token: models::CreateMcpSecretBearerToken) -> Result<models::CreateSecretOutput, Error<CreateMcpSecretBearerTokenError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_create_mcp_secret_bearer_token = create_mcp_secret_bearer_token;
+
+    let uri_str = format!("{}/create-mcp-secret-bearer-token", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_create_mcp_secret_bearer_token);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateSecretOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateSecretOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<CreateMcpSecretBearerTokenError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn create_mcp_secret_o_auth_auth_code(configuration: &configuration::Configuration, create_mcp_secret_o_auth_auth_code: models::CreateMcpSecretOAuthAuthCode) -> Result<models::CreateSecretOutput, Error<CreateMcpSecretOAuthAuthCodeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_create_mcp_secret_o_auth_auth_code = create_mcp_secret_o_auth_auth_code;
+
+    let uri_str = format!("{}/create-mcp-secret-oauth-authorization-code", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_create_mcp_secret_o_auth_auth_code);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateSecretOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateSecretOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<CreateMcpSecretOAuthAuthCodeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn create_mcp_secret_o_auth_client_creds(configuration: &configuration::Configuration, create_mcp_secret_o_auth_client_creds: models::CreateMcpSecretOAuthClientCreds) -> Result<models::CreateSecretOutput, Error<CreateMcpSecretOAuthClientCredsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_create_mcp_secret_o_auth_client_creds = create_mcp_secret_o_auth_client_creds;
+
+    let uri_str = format!("{}/create-mcp-secret-oauth-client-credentials", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_create_mcp_secret_o_auth_client_creds);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateSecretOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateSecretOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<CreateMcpSecretOAuthClientCredsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -9626,6 +10461,80 @@ pub async fn detokenize_batch(configuration: &configuration::Configuration, batc
     }
 }
 
+pub async fn dynamic_secret_create_aerospike(configuration: &configuration::Configuration, dynamic_secret_create_aerospike: models::DynamicSecretCreateAerospike) -> Result<models::DynamicSecretCreateOutput, Error<DynamicSecretCreateAerospikeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_dynamic_secret_create_aerospike = dynamic_secret_create_aerospike;
+
+    let uri_str = format!("{}/dynamic-secret-create-aerospike", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_dynamic_secret_create_aerospike);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::DynamicSecretCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::DynamicSecretCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<DynamicSecretCreateAerospikeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn dynamic_secret_create_ali_cloud(configuration: &configuration::Configuration, dynamic_secret_create_ali_cloud: models::DynamicSecretCreateAliCloud) -> Result<models::DynamicSecretCreateOutput, Error<DynamicSecretCreateAliCloudError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_dynamic_secret_create_ali_cloud = dynamic_secret_create_ali_cloud;
+
+    let uri_str = format!("{}/dynamic-secret-create-alicloud", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_dynamic_secret_create_ali_cloud);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::DynamicSecretCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::DynamicSecretCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<DynamicSecretCreateAliCloudError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn dynamic_secret_create_artifactory(configuration: &configuration::Configuration, dynamic_secret_create_artifactory: models::DynamicSecretCreateArtifactory) -> Result<models::DynamicSecretCreateOutput, Error<DynamicSecretCreateArtifactoryError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_dynamic_secret_create_artifactory = dynamic_secret_create_artifactory;
@@ -10333,7 +11242,7 @@ pub async fn dynamic_secret_create_oracle_db(configuration: &configuration::Conf
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_dynamic_secret_create_oracle_db = dynamic_secret_create_oracle_db;
 
-    let uri_str = format!("{}/dynamic-secret-create-oracle", configuration.base_path);
+    let uri_str = format!("{}/dynamic-secret-create-oracledb", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -10840,7 +11749,7 @@ pub async fn dynamic_secret_tmp_creds_get(configuration: &configuration::Configu
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_dynamic_secret_tmp_creds_get = dynamic_secret_tmp_creds_get;
 
-    let uri_str = format!("{}/dynamic-secret-tmp-creds-Get", configuration.base_path);
+    let uri_str = format!("{}/dynamic-secret-tmp-creds-get", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -10895,6 +11804,80 @@ pub async fn dynamic_secret_tmp_creds_update(configuration: &configuration::Conf
     } else {
         let content = resp.text().await?;
         let entity: Option<DynamicSecretTmpCredsUpdateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn dynamic_secret_update_aerospike(configuration: &configuration::Configuration, dynamic_secret_update_aerospike: models::DynamicSecretUpdateAerospike) -> Result<models::DynamicSecretUpdateOutput, Error<DynamicSecretUpdateAerospikeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_dynamic_secret_update_aerospike = dynamic_secret_update_aerospike;
+
+    let uri_str = format!("{}/dynamic-secret-update-aerospike", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_dynamic_secret_update_aerospike);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::DynamicSecretUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::DynamicSecretUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<DynamicSecretUpdateAerospikeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn dynamic_secret_update_ali_cloud(configuration: &configuration::Configuration, dynamic_secret_update_ali_cloud: models::DynamicSecretUpdateAliCloud) -> Result<models::DynamicSecretUpdateOutput, Error<DynamicSecretUpdateAliCloudError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_dynamic_secret_update_ali_cloud = dynamic_secret_update_ali_cloud;
+
+    let uri_str = format!("{}/dynamic-secret-update-alicloud", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_dynamic_secret_update_ali_cloud);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::DynamicSecretUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::DynamicSecretUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<DynamicSecretUpdateAliCloudError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -11347,7 +12330,7 @@ pub async fn dynamic_secret_update_hana_db(configuration: &configuration::Config
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_dynamic_secret_update_hana_db = dynamic_secret_update_hana_db;
 
-    let uri_str = format!("{}/dynamic-secret-update-hana", configuration.base_path);
+    let uri_str = format!("{}/dynamic-secret-update-hanadb", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -11458,7 +12441,7 @@ pub async fn dynamic_secret_update_mongo_db(configuration: &configuration::Confi
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_dynamic_secret_update_mongo_db = dynamic_secret_update_mongo_db;
 
-    let uri_str = format!("{}/dynamic-secret-update-mongo", configuration.base_path);
+    let uri_str = format!("{}/dynamic-secret-update-mongodb", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -11606,7 +12589,7 @@ pub async fn dynamic_secret_update_oracle_db(configuration: &configuration::Conf
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_dynamic_secret_update_oracle_db = dynamic_secret_update_oracle_db;
 
-    let uri_str = format!("{}/dynamic-secret-update-oracle", configuration.base_path);
+    let uri_str = format!("{}/dynamic-secret-update-oracledb", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -12860,6 +13843,43 @@ pub async fn folder_delete(configuration: &configuration::Configuration, folder_
     }
 }
 
+pub async fn folder_delete_sync(configuration: &configuration::Configuration, folder_delete_sync: models::FolderDeleteSync) -> Result<models::FolderDeleteSyncOutput, Error<FolderDeleteSyncError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_folder_delete_sync = folder_delete_sync;
+
+    let uri_str = format!("{}/folder-delete-sync", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_folder_delete_sync);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::FolderDeleteSyncOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::FolderDeleteSyncOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<FolderDeleteSyncError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn folder_get(configuration: &configuration::Configuration, folder_get: models::FolderGet) -> Result<models::FolderGetOutput, Error<FolderGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_folder_get = folder_get;
@@ -12893,6 +13913,80 @@ pub async fn folder_get(configuration: &configuration::Configuration, folder_get
     } else {
         let content = resp.text().await?;
         let entity: Option<FolderGetError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn folder_sync(configuration: &configuration::Configuration, folder_sync: models::FolderSync) -> Result<models::FolderSyncOutput, Error<FolderSyncError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_folder_sync = folder_sync;
+
+    let uri_str = format!("{}/folder-sync", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_folder_sync);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::FolderSyncOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::FolderSyncOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<FolderSyncError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn folder_sync_all(configuration: &configuration::Configuration, folder_sync_all: models::FolderSyncAll) -> Result<models::FolderSyncAllOutput, Error<FolderSyncAllError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_folder_sync_all = folder_sync_all;
+
+    let uri_str = format!("{}/folder-sync-all", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_folder_sync_all);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::FolderSyncAllOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::FolderSyncAllOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<FolderSyncAllError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -16871,6 +17965,43 @@ pub async fn generate_csr(configuration: &configuration::Configuration, generate
     }
 }
 
+pub async fn generate_intermediate_ca(configuration: &configuration::Configuration, generate_intermediate_ca: models::GenerateIntermediateCa) -> Result<models::GenerateIntermediateCaOutput, Error<GenerateIntermediateCaError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_generate_intermediate_ca = generate_intermediate_ca;
+
+    let uri_str = format!("{}/generate-intermediate-ca", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_generate_intermediate_ca);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GenerateIntermediateCaOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GenerateIntermediateCaOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GenerateIntermediateCaError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn get_account_logo(configuration: &configuration::Configuration, ) -> Result<std::collections::HashMap<String, String>, Error<GetAccountLogoError>> {
 
     let uri_str = format!("{}/get-account-logo", configuration.base_path);
@@ -17419,6 +18550,43 @@ pub async fn get_rsa_public(configuration: &configuration::Configuration, get_rs
     } else {
         let content = resp.text().await?;
         let entity: Option<GetRsaPublicError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn get_scim_status(configuration: &configuration::Configuration, get_scim_status: models::GetScimStatus) -> Result<models::ScimStatus, Error<GetScimStatusError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_get_scim_status = get_scim_status;
+
+    let uri_str = format!("{}/get-scim-status", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_get_scim_status);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ScimStatus`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ScimStatus`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetScimStatusError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -18163,6 +19331,43 @@ pub async fn kmip_client_set_rule(configuration: &configuration::Configuration, 
     }
 }
 
+pub async fn kmip_client_update(configuration: &configuration::Configuration, kmip_client_update: Option<models::KmipClientUpdate>) -> Result<models::KmipClientUpdateOutput, Error<KmipClientUpdateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_kmip_client_update = kmip_client_update;
+
+    let uri_str = format!("{}/kmip-client-update", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_kmip_client_update);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::KmipClientUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::KmipClientUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<KmipClientUpdateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn kmip_create_client(configuration: &configuration::Configuration, kmip_create_client: Option<models::KmipCreateClient>) -> Result<models::KmipCreateClientOutput, Error<KmipCreateClientError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_kmip_create_client = kmip_create_client;
@@ -18348,6 +19553,80 @@ pub async fn kmip_describe_server(configuration: &configuration::Configuration, 
     }
 }
 
+pub async fn kmip_get_ca_bundle(configuration: &configuration::Configuration, kmip_get_ca_bundle: Option<models::KmipGetCaBundle>) -> Result<models::KmipGetCaBundleOutput, Error<KmipGetCaBundleError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_kmip_get_ca_bundle = kmip_get_ca_bundle;
+
+    let uri_str = format!("{}/kmip-get-ca-bundle", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_kmip_get_ca_bundle);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::KmipGetCaBundleOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::KmipGetCaBundleOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<KmipGetCaBundleError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn kmip_list_cas(configuration: &configuration::Configuration, kmip_list_cas: Option<models::KmipListCas>) -> Result<models::KmipListCasOutput, Error<KmipListCasError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_kmip_list_cas = kmip_list_cas;
+
+    let uri_str = format!("{}/kmip-list-cas", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_kmip_list_cas);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::KmipListCasOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::KmipListCasOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<KmipListCasError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn kmip_list_clients(configuration: &configuration::Configuration, kmip_list_clients: Option<models::KmipListClients>) -> Result<models::KmipClientListResponse, Error<KmipListClientsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_kmip_list_clients = kmip_list_clients;
@@ -18426,7 +19705,7 @@ pub async fn kmip_renew_client_certificate(configuration: &configuration::Config
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_kmip_renew_client_certificate = kmip_renew_client_certificate;
 
-    let uri_str = format!("{}/kmip-renew-client", configuration.base_path);
+    let uri_str = format!("{}/kmip-renew-client-certificate", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -18496,6 +19775,43 @@ pub async fn kmip_renew_server_certificate(configuration: &configuration::Config
     }
 }
 
+pub async fn kmip_rotate_ca(configuration: &configuration::Configuration, kmip_rotate_ca: Option<models::KmipRotateCa>) -> Result<models::KmipRotateCaOutput, Error<KmipRotateCaError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_kmip_rotate_ca = kmip_rotate_ca;
+
+    let uri_str = format!("{}/kmip-rotate-ca", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_kmip_rotate_ca);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::KmipRotateCaOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::KmipRotateCaOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<KmipRotateCaError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn kmip_server_setup(configuration: &configuration::Configuration, kmip_server_setup: Option<models::KmipServerSetup>) -> Result<models::KmipEnvironmentCreateResponse, Error<KmipServerSetupError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_kmip_server_setup = kmip_server_setup;
@@ -18533,6 +19849,43 @@ pub async fn kmip_server_setup(configuration: &configuration::Configuration, kmi
     }
 }
 
+pub async fn kmip_server_update(configuration: &configuration::Configuration, kmip_server_update: Option<models::KmipServerUpdate>) -> Result<models::KmipServerUpdateOutput, Error<KmipServerUpdateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_kmip_server_update = kmip_server_update;
+
+    let uri_str = format!("{}/kmip-server-update", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_kmip_server_update);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::KmipServerUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::KmipServerUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<KmipServerUpdateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn kmip_set_server_state(configuration: &configuration::Configuration, kmip_set_server_state: Option<models::KmipSetServerState>) -> Result<models::KmipSetServerStateOutput, Error<KmipSetServerStateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_kmip_set_server_state = kmip_set_server_state;
@@ -18566,6 +19919,43 @@ pub async fn kmip_set_server_state(configuration: &configuration::Configuration,
     } else {
         let content = resp.text().await?;
         let entity: Option<KmipSetServerStateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn kmip_sunset_ca(configuration: &configuration::Configuration, kmip_sunset_ca: Option<models::KmipSunsetCa>) -> Result<models::KmipSunsetCaOutput, Error<KmipSunsetCaError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_kmip_sunset_ca = kmip_sunset_ca;
+
+    let uri_str = format!("{}/kmip-sunset-ca", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_kmip_sunset_ca);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::KmipSunsetCaOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::KmipSunsetCaOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<KmipSunsetCaError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -18889,6 +20279,7 @@ pub async fn list_sra_bastions(configuration: &configuration::Configuration, lis
     }
 }
 
+/// Results are returned newest first, ordered by start time, then by session ID. Responses contain up to 1000 sessions.  Pagination: Pass the response's `next_page` value as the `pagination-token` in subsequent requests to fetch the next page. Pagination is complete when `next_page` is empty. Sending an empty `pagination-token` retrieves the first page. Filters must remain identical across paginated requests to maintain cursor validity.
 pub async fn list_sra_sessions(configuration: &configuration::Configuration, list_sra_sessions: models::ListSraSessions) -> Result<models::ListSraSessionsOutput, Error<ListSraSessionsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_list_sra_sessions = list_sra_sessions;
@@ -18959,6 +20350,80 @@ pub async fn list_targets(configuration: &configuration::Configuration, list_tar
     } else {
         let content = resp.text().await?;
         let entity: Option<ListTargetsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn lock_item(configuration: &configuration::Configuration, lock_item: models::LockItem) -> Result<serde_json::Value, Error<LockItemError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_lock_item = lock_item;
+
+    let uri_str = format!("{}/lock-item", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_lock_item);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<LockItemError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn lock_target(configuration: &configuration::Configuration, lock_target: models::LockTarget) -> Result<serde_json::Value, Error<LockTargetError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_lock_target = lock_target;
+
+    let uri_str = format!("{}/lock-target", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_lock_target);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<LockTargetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -19663,6 +21128,80 @@ pub async fn rotate_secret(configuration: &configuration::Configuration, rotate_
     }
 }
 
+pub async fn rotated_secret_create_aerospike(configuration: &configuration::Configuration, rotated_secret_create_aerospike: models::RotatedSecretCreateAerospike) -> Result<models::RotatedSecretCreateOutput, Error<RotatedSecretCreateAerospikeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_rotated_secret_create_aerospike = rotated_secret_create_aerospike;
+
+    let uri_str = format!("{}/rotated-secret-create-aerospike", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_rotated_secret_create_aerospike);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::RotatedSecretCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::RotatedSecretCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<RotatedSecretCreateAerospikeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn rotated_secret_create_ali_cloud(configuration: &configuration::Configuration, rotated_secret_create_ali_cloud: models::RotatedSecretCreateAliCloud) -> Result<models::RotatedSecretCreateOutput, Error<RotatedSecretCreateAliCloudError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_rotated_secret_create_ali_cloud = rotated_secret_create_ali_cloud;
+
+    let uri_str = format!("{}/rotated-secret-create-alicloud", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_rotated_secret_create_ali_cloud);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::RotatedSecretCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::RotatedSecretCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<RotatedSecretCreateAliCloudError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn rotated_secret_create_aws(configuration: &configuration::Configuration, rotated_secret_create_aws: models::RotatedSecretCreateAws) -> Result<models::RotatedSecretCreateOutput, Error<RotatedSecretCreateAwsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_rotated_secret_create_aws = rotated_secret_create_aws;
@@ -19848,6 +21387,43 @@ pub async fn rotated_secret_create_dockerhub(configuration: &configuration::Conf
     }
 }
 
+pub async fn rotated_secret_create_f5_big_ip(configuration: &configuration::Configuration, rotated_secret_create_f5_big_ip: models::RotatedSecretCreateF5BigIp) -> Result<models::RotatedSecretCreateOutput, Error<RotatedSecretCreateF5BigIpError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_rotated_secret_create_f5_big_ip = rotated_secret_create_f5_big_ip;
+
+    let uri_str = format!("{}/rotated-secret-create-f5-big-ip", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_rotated_secret_create_f5_big_ip);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::RotatedSecretCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::RotatedSecretCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<RotatedSecretCreateF5BigIpError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn rotated_secret_create_gcp(configuration: &configuration::Configuration, rotated_secret_create_gcp: models::RotatedSecretCreateGcp) -> Result<models::RotatedSecretCreateOutput, Error<RotatedSecretCreateGcpError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_rotated_secret_create_gcp = rotated_secret_create_gcp;
@@ -19918,6 +21494,43 @@ pub async fn rotated_secret_create_hanadb(configuration: &configuration::Configu
     } else {
         let content = resp.text().await?;
         let entity: Option<RotatedSecretCreateHanadbError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn rotated_secret_create_hashi_vault(configuration: &configuration::Configuration, rotated_secret_create_hashi_vault: models::RotatedSecretCreateHashiVault) -> Result<models::RotatedSecretCreateOutput, Error<RotatedSecretCreateHashiVaultError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_rotated_secret_create_hashi_vault = rotated_secret_create_hashi_vault;
+
+    let uri_str = format!("{}/rotated-secret-create-hashi-vault", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_rotated_secret_create_hashi_vault);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::RotatedSecretCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::RotatedSecretCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<RotatedSecretCreateHashiVaultError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -20066,6 +21679,43 @@ pub async fn rotated_secret_create_mysql(configuration: &configuration::Configur
     } else {
         let content = resp.text().await?;
         let entity: Option<RotatedSecretCreateMysqlError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn rotated_secret_create_okta(configuration: &configuration::Configuration, rotated_secret_create_okta: models::RotatedSecretCreateOkta) -> Result<models::RotatedSecretCreateOutput, Error<RotatedSecretCreateOktaError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_rotated_secret_create_okta = rotated_secret_create_okta;
+
+    let uri_str = format!("{}/rotated-secret-create-okta", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_rotated_secret_create_okta);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::RotatedSecretCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::RotatedSecretCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<RotatedSecretCreateOktaError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -20551,6 +22201,154 @@ pub async fn rotated_secret_list(configuration: &configuration::Configuration, r
     }
 }
 
+pub async fn rotated_secret_provision_create(configuration: &configuration::Configuration, rotated_secret_provision_create: models::RotatedSecretProvisionCreate) -> Result<models::RotatedSecretProvisionAssocOutput, Error<RotatedSecretProvisionCreateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_rotated_secret_provision_create = rotated_secret_provision_create;
+
+    let uri_str = format!("{}/rotated-secret-provision-create", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_rotated_secret_provision_create);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::RotatedSecretProvisionAssocOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::RotatedSecretProvisionAssocOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<RotatedSecretProvisionCreateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn rotated_secret_provision_delete(configuration: &configuration::Configuration, rotated_secret_provision_delete: models::RotatedSecretProvisionDelete) -> Result<models::RotatedSecretProvisionAssocOutput, Error<RotatedSecretProvisionDeleteError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_rotated_secret_provision_delete = rotated_secret_provision_delete;
+
+    let uri_str = format!("{}/rotated-secret-provision-delete", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_rotated_secret_provision_delete);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::RotatedSecretProvisionAssocOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::RotatedSecretProvisionAssocOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<RotatedSecretProvisionDeleteError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn rotated_secret_provision_push(configuration: &configuration::Configuration, rotated_secret_provision_push: models::RotatedSecretProvisionPush) -> Result<models::ProvisionSshRotatedSecretOutput, Error<RotatedSecretProvisionPushError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_rotated_secret_provision_push = rotated_secret_provision_push;
+
+    let uri_str = format!("{}/rotated-secret-provision-push", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_rotated_secret_provision_push);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ProvisionSshRotatedSecretOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ProvisionSshRotatedSecretOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<RotatedSecretProvisionPushError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn rotated_secret_provision_update(configuration: &configuration::Configuration, rotated_secret_provision_update: models::RotatedSecretProvisionUpdate) -> Result<models::RotatedSecretProvisionAssocOutput, Error<RotatedSecretProvisionUpdateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_rotated_secret_provision_update = rotated_secret_provision_update;
+
+    let uri_str = format!("{}/rotated-secret-provision-update", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_rotated_secret_provision_update);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::RotatedSecretProvisionAssocOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::RotatedSecretProvisionAssocOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<RotatedSecretProvisionUpdateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn rotated_secret_sync(configuration: &configuration::Configuration, rotated_secret_sync: models::RotatedSecretSync) -> Result<serde_json::Value, Error<RotatedSecretSyncError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_rotated_secret_sync = rotated_secret_sync;
@@ -20584,6 +22382,80 @@ pub async fn rotated_secret_sync(configuration: &configuration::Configuration, r
     } else {
         let content = resp.text().await?;
         let entity: Option<RotatedSecretSyncError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn rotated_secret_update_aerospike(configuration: &configuration::Configuration, rotated_secret_update_aerospike: models::RotatedSecretUpdateAerospike) -> Result<models::RotatedSecretUpdateOutput, Error<RotatedSecretUpdateAerospikeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_rotated_secret_update_aerospike = rotated_secret_update_aerospike;
+
+    let uri_str = format!("{}/rotated-secret-update-aerospike", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_rotated_secret_update_aerospike);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::RotatedSecretUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::RotatedSecretUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<RotatedSecretUpdateAerospikeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn rotated_secret_update_ali_cloud(configuration: &configuration::Configuration, rotated_secret_update_ali_cloud: models::RotatedSecretUpdateAliCloud) -> Result<models::RotatedSecretUpdateOutput, Error<RotatedSecretUpdateAliCloudError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_rotated_secret_update_ali_cloud = rotated_secret_update_ali_cloud;
+
+    let uri_str = format!("{}/rotated-secret-update-alicloud", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_rotated_secret_update_ali_cloud);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::RotatedSecretUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::RotatedSecretUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<RotatedSecretUpdateAliCloudError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -20847,6 +22719,43 @@ pub async fn rotated_secret_update_hanadb(configuration: &configuration::Configu
     }
 }
 
+pub async fn rotated_secret_update_hashi_vault(configuration: &configuration::Configuration, rotated_secret_update_hashi_vault: models::RotatedSecretUpdateHashiVault) -> Result<models::RotatedSecretUpdateOutput, Error<RotatedSecretUpdateHashiVaultError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_rotated_secret_update_hashi_vault = rotated_secret_update_hashi_vault;
+
+    let uri_str = format!("{}/rotated-secret-update-hashi-vault", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_rotated_secret_update_hashi_vault);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::RotatedSecretUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::RotatedSecretUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<RotatedSecretUpdateHashiVaultError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn rotated_secret_update_ldap(configuration: &configuration::Configuration, rotated_secret_update_ldap: models::RotatedSecretUpdateLdap) -> Result<models::RotatedSecretUpdateOutput, Error<RotatedSecretUpdateLdapError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_rotated_secret_update_ldap = rotated_secret_update_ldap;
@@ -20991,6 +22900,43 @@ pub async fn rotated_secret_update_mysql(configuration: &configuration::Configur
     } else {
         let content = resp.text().await?;
         let entity: Option<RotatedSecretUpdateMysqlError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn rotated_secret_update_okta(configuration: &configuration::Configuration, rotated_secret_update_okta: models::RotatedSecretUpdateOkta) -> Result<models::RotatedSecretUpdateOutput, Error<RotatedSecretUpdateOktaError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_rotated_secret_update_okta = rotated_secret_update_okta;
+
+    let uri_str = format!("{}/rotated-secret-update-okta", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_rotated_secret_update_okta);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::RotatedSecretUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::RotatedSecretUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<RotatedSecretUpdateOktaError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -21324,6 +23270,43 @@ pub async fn rotated_secret_update_windows(configuration: &configuration::Config
     } else {
         let content = resp.text().await?;
         let entity: Option<RotatedSecretUpdateWindowsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn runtime_authority(configuration: &configuration::Configuration, runtime_authority_command: models::RuntimeAuthorityCommand) -> Result<Vec<i32>, Error<RuntimeAuthorityError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_runtime_authority_command = runtime_authority_command;
+
+    let uri_str = format!("{}/runtime-authority", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_runtime_authority_command);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `Vec&lt;i32&gt;`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `Vec&lt;i32&gt;`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<RuntimeAuthorityError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -21809,6 +23792,117 @@ pub async fn static_secret_sync(configuration: &configuration::Configuration, st
     }
 }
 
+pub async fn target_create_aerospike(configuration: &configuration::Configuration, target_create_aerospike: models::TargetCreateAerospike) -> Result<models::TargetCreateOutput, Error<TargetCreateAerospikeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_create_aerospike = target_create_aerospike;
+
+    let uri_str = format!("{}/target-create-aerospike", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_create_aerospike);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetCreateAerospikeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_create_ali_cloud(configuration: &configuration::Configuration, target_create_ali_cloud: models::TargetCreateAliCloud) -> Result<models::TargetCreateOutput, Error<TargetCreateAliCloudError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_create_ali_cloud = target_create_ali_cloud;
+
+    let uri_str = format!("{}/target-create-alicloud", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_create_ali_cloud);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetCreateAliCloudError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_create_anthropic(configuration: &configuration::Configuration, target_create_anthropic: models::TargetCreateAnthropic) -> Result<models::TargetCreateOutput, Error<TargetCreateAnthropicError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_create_anthropic = target_create_anthropic;
+
+    let uri_str = format!("{}/target-create-anthropic", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_create_anthropic);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetCreateAnthropicError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn target_create_artifactory(configuration: &configuration::Configuration, target_create_artifactory: models::TargetCreateArtifactory) -> Result<models::TargetCreateOutput, Error<TargetCreateArtifactoryError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_target_create_artifactory = target_create_artifactory;
@@ -21842,6 +23936,43 @@ pub async fn target_create_artifactory(configuration: &configuration::Configurat
     } else {
         let content = resp.text().await?;
         let entity: Option<TargetCreateArtifactoryError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_create_atlassian(configuration: &configuration::Configuration, target_create_atlassian: models::TargetCreateAtlassian) -> Result<models::TargetCreateOutput, Error<TargetCreateAtlassianError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_create_atlassian = target_create_atlassian;
+
+    let uri_str = format!("{}/target-create-atlassian", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_create_atlassian);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetCreateAtlassianError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -21920,6 +24051,154 @@ pub async fn target_create_azure(configuration: &configuration::Configuration, t
     }
 }
 
+pub async fn target_create_bedrock(configuration: &configuration::Configuration, target_create_bedrock: models::TargetCreateBedrock) -> Result<models::TargetCreateOutput, Error<TargetCreateBedrockError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_create_bedrock = target_create_bedrock;
+
+    let uri_str = format!("{}/target-create-bedrock", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_create_bedrock);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetCreateBedrockError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_create_cloudflare(configuration: &configuration::Configuration, target_create_cloudflare: models::TargetCreateCloudflare) -> Result<models::TargetCreateOutput, Error<TargetCreateCloudflareError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_create_cloudflare = target_create_cloudflare;
+
+    let uri_str = format!("{}/target-create-cloudflare", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_create_cloudflare);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetCreateCloudflareError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_create_custom_dns(configuration: &configuration::Configuration, target_create_custom_dns: models::TargetCreateCustomDns) -> Result<models::TargetCreateOutput, Error<TargetCreateCustomDnsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_create_custom_dns = target_create_custom_dns;
+
+    let uri_str = format!("{}/target-create-custom-dns", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_create_custom_dns);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetCreateCustomDnsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_create_custom_llm(configuration: &configuration::Configuration, target_create_custom_llm: models::TargetCreateCustomLlm) -> Result<models::TargetCreateOutput, Error<TargetCreateCustomLlmError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_create_custom_llm = target_create_custom_llm;
+
+    let uri_str = format!("{}/target-create-custom-llm", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_create_custom_llm);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetCreateCustomLlmError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn target_create_db(configuration: &configuration::Configuration, target_create_db: models::TargetCreateDb) -> Result<models::TargetCreateOutput, Error<TargetCreateDbError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_target_create_db = target_create_db;
@@ -21953,6 +24232,43 @@ pub async fn target_create_db(configuration: &configuration::Configuration, targ
     } else {
         let content = resp.text().await?;
         let entity: Option<TargetCreateDbError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_create_digi_cert(configuration: &configuration::Configuration, target_create_digi_cert: models::TargetCreateDigiCert) -> Result<models::TargetCreateOutput, Error<TargetCreateDigiCertError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_create_digi_cert = target_create_digi_cert;
+
+    let uri_str = format!("{}/target-create-digicert", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_create_digi_cert);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetCreateDigiCertError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -22027,6 +24343,43 @@ pub async fn target_create_eks(configuration: &configuration::Configuration, tar
     } else {
         let content = resp.text().await?;
         let entity: Option<TargetCreateEksError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_create_f5_big_ip(configuration: &configuration::Configuration, target_create_f5_big_ip: models::TargetCreateF5BigIp) -> Result<models::TargetCreateOutput, Error<TargetCreateF5BigIpError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_create_f5_big_ip = target_create_f5_big_ip;
+
+    let uri_str = format!("{}/target-create-f5-big-ip", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_create_f5_big_ip);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetCreateF5BigIpError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -22327,6 +24680,80 @@ pub async fn target_create_godaddy(configuration: &configuration::Configuration,
     }
 }
 
+pub async fn target_create_google_trust(configuration: &configuration::Configuration, target_create_google_trust: models::TargetCreateGoogleTrust) -> Result<models::TargetCreateOutput, Error<TargetCreateGoogleTrustError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_create_google_trust = target_create_google_trust;
+
+    let uri_str = format!("{}/target-create-google-trust", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_create_google_trust);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetCreateGoogleTrustError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_create_grok(configuration: &configuration::Configuration, target_create_grok: models::TargetCreateGrok) -> Result<models::TargetCreateOutput, Error<TargetCreateGrokError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_create_grok = target_create_grok;
+
+    let uri_str = format!("{}/target-create-grok", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_create_grok);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetCreateGrokError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn target_create_hashi_vault(configuration: &configuration::Configuration, target_create_hashi_vault: models::TargetCreateHashiVault) -> Result<models::TargetCreateOutput, Error<TargetCreateHashiVaultError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_target_create_hashi_vault = target_create_hashi_vault;
@@ -22397,6 +24824,43 @@ pub async fn target_create_k8s(configuration: &configuration::Configuration, tar
     } else {
         let content = resp.text().await?;
         let entity: Option<TargetCreateK8sError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_create_keycloak(configuration: &configuration::Configuration, target_create_keycloak: models::TargetCreateKeycloak) -> Result<models::TargetCreateOutput, Error<TargetCreateKeycloakError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_create_keycloak = target_create_keycloak;
+
+    let uri_str = format!("{}/target-create-keycloak", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_create_keycloak);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetCreateKeycloakError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -22508,6 +24972,43 @@ pub async fn target_create_linked(configuration: &configuration::Configuration, 
     } else {
         let content = resp.text().await?;
         let entity: Option<TargetCreateLinkedError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_create_okta(configuration: &configuration::Configuration, target_create_okta: models::TargetCreateOkta) -> Result<models::TargetCreateOutput, Error<TargetCreateOktaError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_create_okta = target_create_okta;
+
+    let uri_str = format!("{}/target-create-okta", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_create_okta);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetCreateOktaError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -23030,6 +25531,117 @@ pub async fn target_list(configuration: &configuration::Configuration, target_li
     }
 }
 
+pub async fn target_update_aerospike(configuration: &configuration::Configuration, target_update_aerospike: models::TargetUpdateAerospike) -> Result<models::TargetUpdateOutput, Error<TargetUpdateAerospikeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_update_aerospike = target_update_aerospike;
+
+    let uri_str = format!("{}/target-update-aerospike", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_update_aerospike);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetUpdateAerospikeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_update_ali_cloud(configuration: &configuration::Configuration, target_update_ali_cloud: models::TargetUpdateAliCloud) -> Result<models::TargetUpdateOutput, Error<TargetUpdateAliCloudError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_update_ali_cloud = target_update_ali_cloud;
+
+    let uri_str = format!("{}/target-update-alicloud", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_update_ali_cloud);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetUpdateAliCloudError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_update_anthropic(configuration: &configuration::Configuration, target_update_anthropic: models::TargetUpdateAnthropic) -> Result<models::TargetUpdateOutput, Error<TargetUpdateAnthropicError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_update_anthropic = target_update_anthropic;
+
+    let uri_str = format!("{}/target-update-anthropic", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_update_anthropic);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetUpdateAnthropicError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn target_update_artifactory(configuration: &configuration::Configuration, target_update_artifactory: models::TargetUpdateArtifactory) -> Result<models::TargetUpdateOutput, Error<TargetUpdateArtifactoryError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_target_update_artifactory = target_update_artifactory;
@@ -23063,6 +25675,43 @@ pub async fn target_update_artifactory(configuration: &configuration::Configurat
     } else {
         let content = resp.text().await?;
         let entity: Option<TargetUpdateArtifactoryError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_update_atlassian(configuration: &configuration::Configuration, target_update_atlassian: models::TargetUpdateAtlassian) -> Result<models::TargetUpdateOutput, Error<TargetUpdateAtlassianError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_update_atlassian = target_update_atlassian;
+
+    let uri_str = format!("{}/target-update-atlassian", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_update_atlassian);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetUpdateAtlassianError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -23141,6 +25790,154 @@ pub async fn target_update_azure(configuration: &configuration::Configuration, t
     }
 }
 
+pub async fn target_update_bedrock(configuration: &configuration::Configuration, target_update_bedrock: models::TargetUpdateBedrock) -> Result<models::TargetUpdateOutput, Error<TargetUpdateBedrockError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_update_bedrock = target_update_bedrock;
+
+    let uri_str = format!("{}/target-update-bedrock", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_update_bedrock);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetUpdateBedrockError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_update_cloudflare(configuration: &configuration::Configuration, target_update_cloudflare: models::TargetUpdateCloudflare) -> Result<models::TargetUpdateOutput, Error<TargetUpdateCloudflareError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_update_cloudflare = target_update_cloudflare;
+
+    let uri_str = format!("{}/target-update-cloudflare", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_update_cloudflare);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetUpdateCloudflareError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_update_custom_dns(configuration: &configuration::Configuration, target_update_custom_dns: models::TargetUpdateCustomDns) -> Result<models::TargetUpdateOutput, Error<TargetUpdateCustomDnsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_update_custom_dns = target_update_custom_dns;
+
+    let uri_str = format!("{}/target-update-custom-dns", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_update_custom_dns);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetUpdateCustomDnsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_update_custom_llm(configuration: &configuration::Configuration, target_update_custom_llm: models::TargetUpdateCustomLlm) -> Result<models::TargetUpdateOutput, Error<TargetUpdateCustomLlmError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_update_custom_llm = target_update_custom_llm;
+
+    let uri_str = format!("{}/target-update-custom-llm", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_update_custom_llm);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetUpdateCustomLlmError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn target_update_db(configuration: &configuration::Configuration, target_update_db: models::TargetUpdateDb) -> Result<models::TargetUpdateOutput, Error<TargetUpdateDbError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_target_update_db = target_update_db;
@@ -23174,6 +25971,43 @@ pub async fn target_update_db(configuration: &configuration::Configuration, targ
     } else {
         let content = resp.text().await?;
         let entity: Option<TargetUpdateDbError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_update_digi_cert(configuration: &configuration::Configuration, target_update_digi_cert: models::TargetUpdateDigiCert) -> Result<models::TargetUpdateOutput, Error<TargetUpdateDigiCertError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_update_digi_cert = target_update_digi_cert;
+
+    let uri_str = format!("{}/target-update-digicert", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_update_digi_cert);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetUpdateDigiCertError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -23248,6 +26082,43 @@ pub async fn target_update_eks(configuration: &configuration::Configuration, tar
     } else {
         let content = resp.text().await?;
         let entity: Option<TargetUpdateEksError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_update_f5_big_ip(configuration: &configuration::Configuration, target_update_f5_big_ip: models::TargetUpdateF5BigIp) -> Result<models::TargetUpdateOutput, Error<TargetUpdateF5BigIpError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_update_f5_big_ip = target_update_f5_big_ip;
+
+    let uri_str = format!("{}/target-update-f5-big-ip", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_update_f5_big_ip);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetUpdateF5BigIpError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -23548,6 +26419,80 @@ pub async fn target_update_godaddy(configuration: &configuration::Configuration,
     }
 }
 
+pub async fn target_update_google_trust(configuration: &configuration::Configuration, target_update_google_trust: models::TargetUpdateGoogleTrust) -> Result<models::TargetUpdateOutput, Error<TargetUpdateGoogleTrustError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_update_google_trust = target_update_google_trust;
+
+    let uri_str = format!("{}/target-update-google-trust", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_update_google_trust);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetUpdateGoogleTrustError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_update_grok(configuration: &configuration::Configuration, target_update_grok: models::TargetUpdateGrok) -> Result<models::TargetUpdateOutput, Error<TargetUpdateGrokError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_update_grok = target_update_grok;
+
+    let uri_str = format!("{}/target-update-grok", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_update_grok);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetUpdateGrokError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn target_update_hashi_vault(configuration: &configuration::Configuration, target_update_hashi_vault: models::TargetUpdateHashiVault) -> Result<models::TargetUpdateOutput, Error<TargetUpdateHashiVaultError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_target_update_hashi_vault = target_update_hashi_vault;
@@ -23618,6 +26563,43 @@ pub async fn target_update_k8s(configuration: &configuration::Configuration, tar
     } else {
         let content = resp.text().await?;
         let entity: Option<TargetUpdateK8sError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_update_keycloak(configuration: &configuration::Configuration, target_update_keycloak: models::TargetUpdateKeycloak) -> Result<models::TargetUpdateOutput, Error<TargetUpdateKeycloakError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_update_keycloak = target_update_keycloak;
+
+    let uri_str = format!("{}/target-update-keycloak", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_update_keycloak);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetUpdateKeycloakError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -23729,6 +26711,43 @@ pub async fn target_update_linked(configuration: &configuration::Configuration, 
     } else {
         let content = resp.text().await?;
         let entity: Option<TargetUpdateLinkedError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_update_okta(configuration: &configuration::Configuration, target_update_okta: models::TargetUpdateOkta) -> Result<models::TargetUpdateOutput, Error<TargetUpdateOktaError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_update_okta = target_update_okta;
+
+    let uri_str = format!("{}/target-update-okta", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_update_okta);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetUpdateOktaError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -24321,6 +27340,80 @@ pub async fn uid_rotate_token(configuration: &configuration::Configuration, uid_
     } else {
         let content = resp.text().await?;
         let entity: Option<UidRotateTokenError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn unlock_item(configuration: &configuration::Configuration, unlock_item: models::UnlockItem) -> Result<serde_json::Value, Error<UnlockItemError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_unlock_item = unlock_item;
+
+    let uri_str = format!("{}/unlock-item", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_unlock_item);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<UnlockItemError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn unlock_target(configuration: &configuration::Configuration, unlock_target: models::UnlockTarget) -> Result<serde_json::Value, Error<UnlockTargetError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_unlock_target = unlock_target;
+
+    let uri_str = format!("{}/unlock-target", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_unlock_target);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<UnlockTargetError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -25287,6 +28380,43 @@ pub async fn update_event_forwarder(configuration: &configuration::Configuration
     }
 }
 
+pub async fn update_f5_big_ip_target(configuration: &configuration::Configuration, update_f5_big_ip_target: models::UpdateF5BigIpTarget) -> Result<models::UpdateF5BigIpTargetOutput, Error<UpdateF5BigIpTargetError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_update_f5_big_ip_target = update_f5_big_ip_target;
+
+    let uri_str = format!("{}/update-f5-big-ip-target", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_update_f5_big_ip_target);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UpdateF5BigIpTargetOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UpdateF5BigIpTargetOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<UpdateF5BigIpTargetError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn update_gcp_target(configuration: &configuration::Configuration, update_gcp_target: models::UpdateGcpTarget) -> Result<models::UpdateGcpTargetOutput, Error<UpdateGcpTargetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_update_gcp_target = update_gcp_target;
@@ -25764,6 +28894,117 @@ pub async fn update_linked_target(configuration: &configuration::Configuration, 
     } else {
         let content = resp.text().await?;
         let entity: Option<UpdateLinkedTargetError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn update_mcp_secret_bearer_token(configuration: &configuration::Configuration, update_mcp_secret_bearer_token: models::UpdateMcpSecretBearerToken) -> Result<models::UpdateSecretValOutput, Error<UpdateMcpSecretBearerTokenError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_update_mcp_secret_bearer_token = update_mcp_secret_bearer_token;
+
+    let uri_str = format!("{}/update-mcp-secret-bearer-token", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_update_mcp_secret_bearer_token);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UpdateSecretValOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UpdateSecretValOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<UpdateMcpSecretBearerTokenError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn update_mcp_secret_o_auth_auth_code(configuration: &configuration::Configuration, update_mcp_secret_o_auth_auth_code: models::UpdateMcpSecretOAuthAuthCode) -> Result<models::UpdateSecretValOutput, Error<UpdateMcpSecretOAuthAuthCodeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_update_mcp_secret_o_auth_auth_code = update_mcp_secret_o_auth_auth_code;
+
+    let uri_str = format!("{}/update-mcp-secret-oauth-authorization-code", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_update_mcp_secret_o_auth_auth_code);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UpdateSecretValOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UpdateSecretValOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<UpdateMcpSecretOAuthAuthCodeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn update_mcp_secret_o_auth_client_creds(configuration: &configuration::Configuration, update_mcp_secret_o_auth_client_creds: models::UpdateMcpSecretOAuthClientCreds) -> Result<models::UpdateSecretValOutput, Error<UpdateMcpSecretOAuthClientCredsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_update_mcp_secret_o_auth_client_creds = update_mcp_secret_o_auth_client_creds;
+
+    let uri_str = format!("{}/update-mcp-secret-oauth-client-credentials", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_update_mcp_secret_o_auth_client_creds);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UpdateSecretValOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UpdateSecretValOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<UpdateMcpSecretOAuthClientCredsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **helper** | Option<[**serde_json::Value**](.md)> |  | [optional]
-**rc_file_override** | Option<**String**> | used to override .akeyless-connect.rc in tests | [optional]
+**rc_file_override** | Option<**String**> | test only: the rc file to read instead of the home rc files | [optional]
 **bastion_ctrl_path** | Option<**String**> | Deprecated. use bastion-ctrl-path | [optional]
 **bastion_ctrl_port** | Option<**String**> | Deprecated. use sra-ctrl-port | [optional]
 **bastion_ctrl_proto** | Option<**String**> | Deprecated. use sra-ctrl-proto | [optional]
@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]
 **justification** | Option<**String**> |  | [optional]
 **name** | Option<**String**> | The Secret name (for database and AWS producers - producer name) | [optional]
+**requested_ttl** | Option<**i64**> | For how long to grant the requested access, in minutes | [optional]
 **sra_ctrl_path** | Option<**String**> | The Bastion API path | [optional]
 **sra_ctrl_port** | Option<**String**> | The Bastion API Port | [optional][default to 9900]
 **sra_ctrl_proto** | Option<**String**> | The SRA API protocol | [optional][default to http]

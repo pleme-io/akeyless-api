@@ -17,6 +17,9 @@ pub struct CertificateDiscovery {
     /// Debug mode
     #[serde(rename = "debug", skip_serializing_if = "Option::is_none")]
     pub debug: Option<bool>,
+    /// A comma separated list of IP addresses, CIDR ranges, or DNS names to exclude from the scan
+    #[serde(rename = "exclude-hosts", skip_serializing_if = "Option::is_none")]
+    pub exclude_hosts: Option<String>,
     /// How many days before the expiration of the certificate would you like to be notified.
     #[serde(rename = "expiration-event-in", skip_serializing_if = "Option::is_none")]
     pub expiration_event_in: Option<Vec<String>>,
@@ -48,6 +51,7 @@ impl CertificateDiscovery {
     pub fn new(hosts: String, target_location: String) -> CertificateDiscovery {
         CertificateDiscovery {
             debug: None,
+            exclude_hosts: None,
             expiration_event_in: None,
             hosts,
             json: None,

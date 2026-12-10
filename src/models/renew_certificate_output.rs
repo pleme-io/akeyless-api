@@ -23,6 +23,9 @@ pub struct RenewCertificateOutput {
     pub parent_cert: Option<String>,
     #[serde(rename = "private_key", skip_serializing_if = "Option::is_none")]
     pub private_key: Option<String>,
+    /// ProvisioningScheduleErrors lists the targets whose provisioning could not be scheduled, as \"<target>: <error>\". The renewal itself succeeded.
+    #[serde(rename = "provisioning_schedule_errors", skip_serializing_if = "Option::is_none")]
+    pub provisioning_schedule_errors: Option<Vec<String>>,
     #[serde(rename = "reading_token", skip_serializing_if = "Option::is_none")]
     pub reading_token: Option<String>,
 }
@@ -35,6 +38,7 @@ impl RenewCertificateOutput {
             item_id: None,
             parent_cert: None,
             private_key: None,
+            provisioning_schedule_errors: None,
             reading_token: None,
         }
     }

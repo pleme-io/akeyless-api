@@ -23,7 +23,7 @@ pub struct EventForwarderCreateEmail {
     /// A comma seperated list of email addresses to send event to
     #[serde(rename = "email-to", skip_serializing_if = "Option::is_none")]
     pub email_to: Option<String>,
-    /// List of event types to notify about [request-access, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync]
+    /// List of event types to notify about [request-access, access-request-expired, access-request-approved, access-request-denied, certificate-pending-expiration, certificate-expired, certificate-provisioning-success, certificate-provisioning-failure, ssh-key-provisioning-success, ssh-key-provisioning-failure, auth-method-pending-expiration, auth-method-expired, next-automatic-rotation, rotated-secret-success, rotated-secret-failure, dynamic-secret-failure, multi-auth-failure, uid-rotation-failure, apply-justification, email-auth-method-approved, usage, rotation-usage, gateway-inactive, static-secret-updated, rate-limiting, usage-report, secret-sync, locked-user, unlocked-user, password-reset]
     #[serde(rename = "event-types", skip_serializing_if = "Option::is_none")]
     pub event_types: Option<Vec<String>>,
     /// Rate of periodic runner repetition in hours
@@ -47,7 +47,7 @@ pub struct EventForwarderCreateEmail {
     /// EventForwarder name
     #[serde(rename = "name")]
     pub name: String,
-    /// Override Akeyless default URL with your Gateway url (port 18888)
+    /// Override the Akeyless event link with the cluster URL of an active gateway in this account
     #[serde(rename = "override-url", skip_serializing_if = "Option::is_none")]
     pub override_url: Option<String>,
     #[serde(rename = "runner-type")]

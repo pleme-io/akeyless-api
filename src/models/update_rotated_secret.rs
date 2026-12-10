@@ -43,7 +43,7 @@ pub struct UpdateRotatedSecret {
     /// Create a new access key without deleting the old key from AWS for backup (relevant only for AWS) [true/false]
     #[serde(rename = "grace-rotation", skip_serializing_if = "Option::is_none")]
     pub grace_rotation: Option<String>,
-    /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for Secure Remote Access of ssh cert issuer, ldap rotated secret and ldap dynamic secret
+    /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(rename = "host-provider", skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
     /// Set output format to JSON
@@ -55,6 +55,15 @@ pub struct UpdateRotatedSecret {
     /// The name of a key that used to encrypt the secret value (if empty, the account default protectionKey key will be used)
     #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
+    /// Lock this secret for read/update while an SRA session is active
+    #[serde(rename = "lock-during-sra-session", skip_serializing_if = "Option::is_none")]
+    pub lock_during_sra_session: Option<String>,
+    /// Lock this secret after each successful value read
+    #[serde(rename = "lock-on-read", skip_serializing_if = "Option::is_none")]
+    pub lock_on_read: Option<String>,
+    /// Lock TTL in minutes
+    #[serde(rename = "lock-ttl", skip_serializing_if = "Option::is_none")]
+    pub lock_ttl: Option<String>,
     /// Secret name
     #[serde(rename = "name")]
     pub name: String,
@@ -70,9 +79,12 @@ pub struct UpdateRotatedSecret {
     /// List of the existent tags that will be removed from this item
     #[serde(rename = "rm-tag", skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// Rotate the value of the secret after SRA session ends [true/false]
+    /// StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.
     #[serde(rename = "rotate-after-disconnect", skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
+    /// Rotate this secret after it is unlocked
+    #[serde(rename = "rotate-on-unlock", skip_serializing_if = "Option::is_none")]
+    pub rotate_on_unlock: Option<String>,
     /// rotated-username password
     #[serde(rename = "rotated-password", skip_serializing_if = "Option::is_none")]
     pub rotated_password: Option<String>,
@@ -94,15 +106,21 @@ pub struct UpdateRotatedSecret {
     /// Rotate same password for each host from the Linked Target (relevant only for Linked Target)
     #[serde(rename = "same-password", skip_serializing_if = "Option::is_none")]
     pub same_password: Option<String>,
-    /// Allow providing external user for a domain users (relevant only for rdp)
+    /// Allow providing external user for a domain users [true/false]
     #[serde(rename = "secure-access-allow-external-user", skip_serializing_if = "Option::is_none")]
-    pub secure_access_allow_external_user: Option<bool>,
+    pub secure_access_allow_external_user: Option<String>,
+    /// Deprecated: old misspelled param, kept for backwards-compatibility. Hidden from help; use secure-access-allow-port-forwarding instead.
+    #[serde(rename = "secure-access-allow-port-forwading", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_allow_port_forwading: Option<Option<bool>>,
+    /// Enable Port forwarding while using CLI access (relevant only for EKS/GKE/K8s Dynamic-Secret)
+    #[serde(rename = "secure-access-allow-port-forwarding", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_allow_port_forwarding: Option<Option<bool>>,
     /// The AWS account id (relevant only for aws)
     #[serde(rename = "secure-access-aws-account-id", skip_serializing_if = "Option::is_none")]
     pub secure_access_aws_account_id: Option<String>,
-    /// The AWS native cli
-    #[serde(rename = "secure-access-aws-native-cli", skip_serializing_if = "Option::is_none")]
-    pub secure_access_aws_native_cli: Option<bool>,
+    /// The AWS native cli (relevant only for aws)
+    #[serde(rename = "secure-access-aws-native-cli", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_aws_native_cli: Option<Option<bool>>,
     /// Deprecated. use secure-access-certificate-issuer
     #[serde(rename = "secure-access-bastion-issuer", skip_serializing_if = "Option::is_none")]
     pub secure_access_bastion_issuer: Option<String>,
@@ -121,6 +139,9 @@ pub struct UpdateRotatedSecret {
     /// Enable/Disable secure remote access [true/false]
     #[serde(rename = "secure-access-enable", skip_serializing_if = "Option::is_none")]
     pub secure_access_enable: Option<String>,
+    /// Enforce connections only to allowed SRA hosts
+    #[serde(rename = "secure-access-enforce-hosts-restriction", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_enforce_hosts_restriction: Option<Option<bool>>,
     /// Target servers for connections (In case of Linked Target association, host(s) will inherit Linked Target hosts - Relevant only for Dynamic Secrets/producers)
     #[serde(rename = "secure-access-host", skip_serializing_if = "Option::is_none")]
     pub secure_access_host: Option<Vec<String>>,
@@ -133,15 +154,21 @@ pub struct UpdateRotatedSecret {
     /// Destination URL to inject secrets
     #[serde(rename = "secure-access-url", skip_serializing_if = "Option::is_none")]
     pub secure_access_url: Option<String>,
+    /// Deprecated. Use secure-access-use-internal-ssh-access
+    #[serde(rename = "secure-access-use-internal-bastion", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_use_internal_bastion: Option<Option<bool>>,
+    /// Use internal SSH Access
+    #[serde(rename = "secure-access-use-internal-ssh-access", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_use_internal_ssh_access: Option<Option<bool>>,
     /// Enable Web Secure Remote Access
     #[serde(rename = "secure-access-web", skip_serializing_if = "Option::is_none")]
     pub secure_access_web: Option<bool>,
-    /// Secure browser viaAkeyless's Secure Remote Access (SRA) (relevant only for aws or azure)
-    #[serde(rename = "secure-access-web-browsing", skip_serializing_if = "Option::is_none")]
-    pub secure_access_web_browsing: Option<bool>,
-    /// Web-Proxy via Akeyless's Secure Remote Access (SRA) (relevant only for aws or azure)
-    #[serde(rename = "secure-access-web-proxy", skip_serializing_if = "Option::is_none")]
-    pub secure_access_web_proxy: Option<bool>,
+    /// Secure browser via Akeyless's Secure Remote Access (SRA)
+    #[serde(rename = "secure-access-web-browsing", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_web_browsing: Option<Option<bool>>,
+    /// Web-Proxy via Akeyless's Secure Remote Access (SRA)
+    #[serde(rename = "secure-access-web-proxy", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_web_proxy: Option<Option<bool>>,
     /// Deprecated: use RotatedPassword
     #[serde(rename = "ssh-password", skip_serializing_if = "Option::is_none")]
     pub ssh_password: Option<String>,
@@ -151,6 +178,9 @@ pub struct UpdateRotatedSecret {
     /// The name of the storage account key to rotate [key1/key2/kerb1/kerb2]
     #[serde(rename = "storage-account-key-name", skip_serializing_if = "Option::is_none")]
     pub storage_account_key_name: Option<String>,
+    /// A list of targets to be associated with an SRA item, To specify multiple targets use argument multiple times
+    #[serde(rename = "target", skip_serializing_if = "Option::is_none")]
+    pub target: Option<Vec<String>>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -183,12 +213,16 @@ impl UpdateRotatedSecret {
             json: None,
             keep_prev_version: None,
             key: None,
+            lock_during_sra_session: None,
+            lock_on_read: None,
+            lock_ttl: None,
             name,
             new_metadata: None,
             new_name: None,
             new_version: None,
             rm_tag: None,
             rotate_after_disconnect: None,
+            rotate_on_unlock: None,
             rotated_password: None,
             rotated_username: None,
             rotation_hour: None,
@@ -197,6 +231,8 @@ impl UpdateRotatedSecret {
             rotator_custom_cmd: None,
             same_password: None,
             secure_access_allow_external_user: None,
+            secure_access_allow_port_forwading: None,
+            secure_access_allow_port_forwarding: None,
             secure_access_aws_account_id: None,
             secure_access_aws_native_cli: None,
             secure_access_bastion_issuer: None,
@@ -205,16 +241,20 @@ impl UpdateRotatedSecret {
             secure_access_db_schema: None,
             secure_access_disable_concurrent_connections: None,
             secure_access_enable: None,
+            secure_access_enforce_hosts_restriction: None,
             secure_access_host: None,
             secure_access_rdp_domain: None,
             secure_access_rdp_user: None,
             secure_access_url: None,
+            secure_access_use_internal_bastion: None,
+            secure_access_use_internal_ssh_access: None,
             secure_access_web: None,
             secure_access_web_browsing: None,
             secure_access_web_proxy: None,
             ssh_password: None,
             ssh_username: None,
             storage_account_key_name: None,
+            target: None,
             token: None,
             uid_token: None,
             user_attribute: None,

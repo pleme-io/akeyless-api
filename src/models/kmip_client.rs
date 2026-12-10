@@ -19,8 +19,12 @@ pub struct KmipClient {
     pub certificate_issue_date: Option<String>,
     #[serde(rename = "certificate_ttl_in_seconds", skip_serializing_if = "Option::is_none")]
     pub certificate_ttl_in_seconds: Option<i64>,
+    #[serde(rename = "expiration_events", skip_serializing_if = "Option::is_none")]
+    pub expiration_events: Option<Vec<models::CertificateExpirationEvent>>,
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
+    #[serde(rename = "issuing_ca_id", skip_serializing_if = "Option::is_none")]
+    pub issuing_ca_id: Option<String>,
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(rename = "rules", skip_serializing_if = "Option::is_none")]
@@ -33,7 +37,9 @@ impl KmipClient {
             activate_keys_on_creation: None,
             certificate_issue_date: None,
             certificate_ttl_in_seconds: None,
+            expiration_events: None,
             id: None,
+            issuing_ca_id: None,
             name: None,
             rules: None,
         }

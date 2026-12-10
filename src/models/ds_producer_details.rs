@@ -13,6 +13,10 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DsProducerDetails {
+    #[serde(rename = "access_key", skip_serializing_if = "Option::is_none")]
+    pub access_key: Option<String>,
+    #[serde(rename = "access_key_id", skip_serializing_if = "Option::is_none")]
+    pub access_key_id: Option<String>,
     #[serde(rename = "access_token_manager_id", skip_serializing_if = "Option::is_none")]
     pub access_token_manager_id: Option<String>,
     #[serde(rename = "acl_rules", skip_serializing_if = "Option::is_none")]
@@ -27,6 +31,64 @@ pub struct DsProducerDetails {
     pub admin_rotation_interval_days: Option<i64>,
     #[serde(rename = "administrative_port", skip_serializing_if = "Option::is_none")]
     pub administrative_port: Option<String>,
+    #[serde(rename = "aerospike_admin_username", skip_serializing_if = "Option::is_none")]
+    pub aerospike_admin_username: Option<String>,
+    #[serde(rename = "aerospike_client_certificate", skip_serializing_if = "Option::is_none")]
+    pub aerospike_client_certificate: Option<String>,
+    #[serde(rename = "aerospike_client_id", skip_serializing_if = "Option::is_none")]
+    pub aerospike_client_id: Option<String>,
+    #[serde(rename = "aerospike_client_private_key", skip_serializing_if = "Option::is_none")]
+    pub aerospike_client_private_key: Option<String>,
+    #[serde(rename = "aerospike_client_secret", skip_serializing_if = "Option::is_none")]
+    pub aerospike_client_secret: Option<String>,
+    #[serde(rename = "aerospike_cloud", skip_serializing_if = "Option::is_none")]
+    pub aerospike_cloud: Option<bool>,
+    #[serde(rename = "aerospike_cluster_id", skip_serializing_if = "Option::is_none")]
+    pub aerospike_cluster_id: Option<String>,
+    #[serde(rename = "aerospike_db_server_name", skip_serializing_if = "Option::is_none")]
+    pub aerospike_db_server_name: Option<String>,
+    #[serde(rename = "aerospike_enable_mtls", skip_serializing_if = "Option::is_none")]
+    pub aerospike_enable_mtls: Option<bool>,
+    #[serde(rename = "aerospike_hostname", skip_serializing_if = "Option::is_none")]
+    pub aerospike_hostname: Option<String>,
+    #[serde(rename = "aerospike_namespace", skip_serializing_if = "Option::is_none")]
+    pub aerospike_namespace: Option<String>,
+    #[serde(rename = "aerospike_password", skip_serializing_if = "Option::is_none")]
+    pub aerospike_password: Option<String>,
+    #[serde(rename = "aerospike_port", skip_serializing_if = "Option::is_none")]
+    pub aerospike_port: Option<String>,
+    #[serde(rename = "aerospike_roles", skip_serializing_if = "Option::is_none")]
+    pub aerospike_roles: Option<Vec<String>>,
+    #[serde(rename = "aerospike_skip_server_name_validation", skip_serializing_if = "Option::is_none")]
+    pub aerospike_skip_server_name_validation: Option<String>,
+    #[serde(rename = "aerospike_ssl_connection_certificate", skip_serializing_if = "Option::is_none")]
+    pub aerospike_ssl_connection_certificate: Option<String>,
+    #[serde(rename = "aerospike_ssl_connection_mode", skip_serializing_if = "Option::is_none")]
+    pub aerospike_ssl_connection_mode: Option<bool>,
+    #[serde(rename = "agentic_rules", skip_serializing_if = "Option::is_none")]
+    pub agentic_rules: Option<Box<models::AgenticRules>>,
+    #[serde(rename = "alicloud_access_mode", skip_serializing_if = "Option::is_none")]
+    pub alicloud_access_mode: Option<String>,
+    #[serde(rename = "alicloud_external_id", skip_serializing_if = "Option::is_none")]
+    pub alicloud_external_id: Option<String>,
+    #[serde(rename = "alicloud_role_arns", skip_serializing_if = "Option::is_none")]
+    pub alicloud_role_arns: Option<String>,
+    #[serde(rename = "alicloud_session_policy", skip_serializing_if = "Option::is_none")]
+    pub alicloud_session_policy: Option<String>,
+    #[serde(rename = "alicloud_set_source_identity", skip_serializing_if = "Option::is_none")]
+    pub alicloud_set_source_identity: Option<bool>,
+    #[serde(rename = "alicloud_site", skip_serializing_if = "Option::is_none")]
+    pub alicloud_site: Option<String>,
+    #[serde(rename = "alicloud_user_console_access", skip_serializing_if = "Option::is_none")]
+    pub alicloud_user_console_access: Option<bool>,
+    #[serde(rename = "alicloud_user_groups", skip_serializing_if = "Option::is_none")]
+    pub alicloud_user_groups: Option<String>,
+    #[serde(rename = "alicloud_user_inline_policy", skip_serializing_if = "Option::is_none")]
+    pub alicloud_user_inline_policy: Option<String>,
+    #[serde(rename = "alicloud_user_policies", skip_serializing_if = "Option::is_none")]
+    pub alicloud_user_policies: Option<String>,
+    #[serde(rename = "alicloud_user_programmatic_access", skip_serializing_if = "Option::is_none")]
+    pub alicloud_user_programmatic_access: Option<bool>,
     #[serde(rename = "api_key", skip_serializing_if = "Option::is_none")]
     pub api_key: Option<String>,
     #[serde(rename = "api_key_id", skip_serializing_if = "Option::is_none")]
@@ -41,6 +103,9 @@ pub struct DsProducerDetails {
     pub artifactory_token_audience: Option<String>,
     #[serde(rename = "artifactory_token_scope", skip_serializing_if = "Option::is_none")]
     pub artifactory_token_scope: Option<String>,
+    /// AuthMode selects how this target authenticates. Empty (default) uses ApiKey as a static bearer token against BaseURL, matching all pre-existing behavior. OpenAIAuthModeChatGPTOAuth instead uses the OAuth* fields below.
+    #[serde(rename = "auth_mode", skip_serializing_if = "Option::is_none")]
+    pub auth_mode: Option<String>,
     #[serde(rename = "authorization_port", skip_serializing_if = "Option::is_none")]
     pub authorization_port: Option<String>,
     #[serde(rename = "aws_access_key_id", skip_serializing_if = "Option::is_none")]
@@ -65,6 +130,8 @@ pub struct DsProducerDetails {
     pub aws_user_console_access: Option<bool>,
     #[serde(rename = "aws_user_groups", skip_serializing_if = "Option::is_none")]
     pub aws_user_groups: Option<String>,
+    #[serde(rename = "aws_user_name", skip_serializing_if = "Option::is_none")]
+    pub aws_user_name: Option<String>,
     #[serde(rename = "aws_user_policies", skip_serializing_if = "Option::is_none")]
     pub aws_user_policies: Option<String>,
     #[serde(rename = "aws_user_programmatic_access", skip_serializing_if = "Option::is_none")]
@@ -101,6 +168,8 @@ pub struct DsProducerDetails {
     pub azure_user_roles_template_id: Option<String>,
     #[serde(rename = "azure_username", skip_serializing_if = "Option::is_none")]
     pub azure_username: Option<String>,
+    #[serde(rename = "block_parent_target_access", skip_serializing_if = "Option::is_none")]
+    pub block_parent_target_access: Option<bool>,
     #[serde(rename = "cassandra_creation_statements", skip_serializing_if = "Option::is_none")]
     pub cassandra_creation_statements: Option<String>,
     #[serde(rename = "chef_organizations", skip_serializing_if = "Option::is_none")]
@@ -121,6 +190,15 @@ pub struct DsProducerDetails {
     pub chef_skip_ssl: Option<bool>,
     #[serde(rename = "client_authentication_type", skip_serializing_if = "Option::is_none")]
     pub client_authentication_type: Option<String>,
+    /// (Optional) ClientCertificate defines the client certificate for mutual TLS. Must be base64 certificate loaded by UI using file loader field
+    #[serde(rename = "client_certificate", skip_serializing_if = "Option::is_none")]
+    pub client_certificate: Option<String>,
+    /// (Optional) ClientKeyPassphrase defines the passphrase for the client private key
+    #[serde(rename = "client_key_passphrase", skip_serializing_if = "Option::is_none")]
+    pub client_key_passphrase: Option<String>,
+    /// (Optional) ClientPrivateKey defines the client private key for mutual TLS. Must be base64 private key loaded by UI using file loader field
+    #[serde(rename = "client_private_key", skip_serializing_if = "Option::is_none")]
+    pub client_private_key: Option<String>,
     #[serde(rename = "cloud_service_provider", skip_serializing_if = "Option::is_none")]
     pub cloud_service_provider: Option<String>,
     #[serde(rename = "cluster_mode", skip_serializing_if = "Option::is_none")]
@@ -188,6 +266,9 @@ pub struct DsProducerDetails {
     pub eks_secret_access_key: Option<String>,
     #[serde(rename = "enable_admin_rotation", skip_serializing_if = "Option::is_none")]
     pub enable_admin_rotation: Option<bool>,
+    /// (Optional) EnableMTLS defines if mutual TLS will be used to connect to DB
+    #[serde(rename = "enable_mtls", skip_serializing_if = "Option::is_none")]
+    pub enable_mtls: Option<bool>,
     /// relevant for PRIVATE_KEY_JWT client authentication type
     #[serde(rename = "enforce_replay_prevention", skip_serializing_if = "Option::is_none")]
     pub enforce_replay_prevention: Option<bool>,
@@ -376,6 +457,8 @@ pub struct DsProducerDetails {
     pub ldap_user_attr: Option<String>,
     #[serde(rename = "ldap_user_dn", skip_serializing_if = "Option::is_none")]
     pub ldap_user_dn: Option<String>,
+    #[serde(rename = "ldap_username", skip_serializing_if = "Option::is_none")]
+    pub ldap_username: Option<String>,
     #[serde(rename = "metadata", skip_serializing_if = "Option::is_none")]
     pub metadata: Option<String>,
     #[serde(rename = "mongodb_atlas_api_private_key", skip_serializing_if = "Option::is_none")]
@@ -421,6 +504,18 @@ pub struct DsProducerDetails {
     pub mysql_creation_statements: Option<String>,
     #[serde(rename = "mysql_revocation_statements", skip_serializing_if = "Option::is_none")]
     pub mysql_revocation_statements: Option<String>,
+    /// OAuthAccessToken is the current ChatGPT-issued access token (the `tokens.access_token` field of the customer's local auth.json). Akeyless refreshes this automatically; do not treat it as long-lived.
+    #[serde(rename = "oauth_access_token", skip_serializing_if = "Option::is_none")]
+    pub oauth_access_token: Option<String>,
+    /// OAuthAccountID is the ChatGPT workspace/account id (`tokens.account_id` in auth.json), required on every request to the ChatGPT backend.
+    #[serde(rename = "oauth_account_id", skip_serializing_if = "Option::is_none")]
+    pub oauth_account_id: Option<String>,
+    /// OAuthLastRefresh is the RFC3339 timestamp of the last successful Akeyless-performed refresh; used as a fallback expiry heuristic when the access token's JWT exp claim can't be parsed.
+    #[serde(rename = "oauth_last_refresh", skip_serializing_if = "Option::is_none")]
+    pub oauth_last_refresh: Option<String>,
+    /// OAuthRefreshToken mints new access tokens. It rotates on every refresh - Akeyless persists the new value after each successful refresh, so the previous value becomes invalid.
+    #[serde(rename = "oauth_refresh_token", skip_serializing_if = "Option::is_none")]
+    pub oauth_refresh_token: Option<String>,
     #[serde(rename = "openai_url", skip_serializing_if = "Option::is_none")]
     pub openai_url: Option<String>,
     #[serde(rename = "oracle_creation_statements", skip_serializing_if = "Option::is_none")]
@@ -437,6 +532,8 @@ pub struct DsProducerDetails {
     pub password_length: Option<i64>,
     #[serde(rename = "password_policy", skip_serializing_if = "Option::is_none")]
     pub password_policy: Option<String>,
+    #[serde(rename = "password_policy_info", skip_serializing_if = "Option::is_none")]
+    pub password_policy_info: Option<Box<models::PasswordPolicyInfo>>,
     #[serde(rename = "payload", skip_serializing_if = "Option::is_none")]
     pub payload: Option<String>,
     #[serde(rename = "ping_url", skip_serializing_if = "Option::is_none")]
@@ -445,6 +542,9 @@ pub struct DsProducerDetails {
     pub postgres_creation_statements: Option<String>,
     #[serde(rename = "postgres_revocation_statements", skip_serializing_if = "Option::is_none")]
     pub postgres_revocation_statements: Option<String>,
+    /// Internal marker for DS update flows: when true, keep the persisted password settings and merge explicit rule updates on top.
+    #[serde(rename = "preserve_existing_password_settings", skip_serializing_if = "Option::is_none")]
+    pub preserve_existing_password_settings: Option<bool>,
     #[serde(rename = "privileged_user", skip_serializing_if = "Option::is_none")]
     pub privileged_user: Option<String>,
     #[serde(rename = "project_id", skip_serializing_if = "Option::is_none")]
@@ -471,6 +571,8 @@ pub struct DsProducerDetails {
     pub redirect_uris: Option<Vec<String>>,
     #[serde(rename = "redshift_creation_statements", skip_serializing_if = "Option::is_none")]
     pub redshift_creation_statements: Option<String>,
+    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
     #[serde(rename = "restricted_scopes", skip_serializing_if = "Option::is_none")]
     pub restricted_scopes: Option<Vec<String>>,
     #[serde(rename = "revoke_sync_url", skip_serializing_if = "Option::is_none")]
@@ -499,6 +601,11 @@ pub struct DsProducerDetails {
     pub should_stop: Option<String>,
     #[serde(rename = "signing_algorithm", skip_serializing_if = "Option::is_none")]
     pub signing_algorithm: Option<String>,
+    #[serde(rename = "skip_dry_run", skip_serializing_if = "Option::is_none")]
+    pub skip_dry_run: Option<bool>,
+    /// (Optional) SkipServerNameValidation disables server name verification while still validating the certificate chain. Postgres treats empty as legacy \"skip hostname validation\"; MySQL treats empty as false.
+    #[serde(rename = "skip_server_name_validation", skip_serializing_if = "Option::is_none")]
+    pub skip_server_name_validation: Option<String>,
     /// (Optional) SSLConnectionCertificate defines the certificate for SSL connection. Must be base64 certificate loaded by UI using file loader field
     #[serde(rename = "ssl_connection_certificate", skip_serializing_if = "Option::is_none")]
     pub ssl_connection_certificate: Option<String>,
@@ -570,6 +677,8 @@ pub struct DsProducerDetails {
 impl DsProducerDetails {
     pub fn new() -> DsProducerDetails {
         DsProducerDetails {
+            access_key: None,
+            access_key_id: None,
             access_token_manager_id: None,
             acl_rules: None,
             active: None,
@@ -577,6 +686,35 @@ impl DsProducerDetails {
             admin_pwd: None,
             admin_rotation_interval_days: None,
             administrative_port: None,
+            aerospike_admin_username: None,
+            aerospike_client_certificate: None,
+            aerospike_client_id: None,
+            aerospike_client_private_key: None,
+            aerospike_client_secret: None,
+            aerospike_cloud: None,
+            aerospike_cluster_id: None,
+            aerospike_db_server_name: None,
+            aerospike_enable_mtls: None,
+            aerospike_hostname: None,
+            aerospike_namespace: None,
+            aerospike_password: None,
+            aerospike_port: None,
+            aerospike_roles: None,
+            aerospike_skip_server_name_validation: None,
+            aerospike_ssl_connection_certificate: None,
+            aerospike_ssl_connection_mode: None,
+            agentic_rules: None,
+            alicloud_access_mode: None,
+            alicloud_external_id: None,
+            alicloud_role_arns: None,
+            alicloud_session_policy: None,
+            alicloud_set_source_identity: None,
+            alicloud_site: None,
+            alicloud_user_console_access: None,
+            alicloud_user_groups: None,
+            alicloud_user_inline_policy: None,
+            alicloud_user_policies: None,
+            alicloud_user_programmatic_access: None,
             api_key: None,
             api_key_id: None,
             artifactory_admin_apikey: None,
@@ -584,6 +722,7 @@ impl DsProducerDetails {
             artifactory_base_url: None,
             artifactory_token_audience: None,
             artifactory_token_scope: None,
+            auth_mode: None,
             authorization_port: None,
             aws_access_key_id: None,
             aws_access_mode: None,
@@ -596,6 +735,7 @@ impl DsProducerDetails {
             aws_transitive_tag_keys: None,
             aws_user_console_access: None,
             aws_user_groups: None,
+            aws_user_name: None,
             aws_user_policies: None,
             aws_user_programmatic_access: None,
             azure_administrative_unit: None,
@@ -614,6 +754,7 @@ impl DsProducerDetails {
             azure_user_programmatic_access: None,
             azure_user_roles_template_id: None,
             azure_username: None,
+            block_parent_target_access: None,
             cassandra_creation_statements: None,
             chef_organizations: None,
             chef_server_access_mode: None,
@@ -624,6 +765,9 @@ impl DsProducerDetails {
             chef_server_username: None,
             chef_skip_ssl: None,
             client_authentication_type: None,
+            client_certificate: None,
+            client_key_passphrase: None,
+            client_private_key: None,
             cloud_service_provider: None,
             cluster_mode: None,
             connection_type: None,
@@ -656,6 +800,7 @@ impl DsProducerDetails {
             eks_region: None,
             eks_secret_access_key: None,
             enable_admin_rotation: None,
+            enable_mtls: None,
             enforce_replay_prevention: None,
             expiration_date: None,
             externally_provided_user: None,
@@ -746,6 +891,7 @@ impl DsProducerDetails {
             ldap_url: None,
             ldap_user_attr: None,
             ldap_user_dn: None,
+            ldap_username: None,
             metadata: None,
             mongodb_atlas_api_private_key: None,
             mongodb_atlas_api_public_key: None,
@@ -766,6 +912,10 @@ impl DsProducerDetails {
             mssql_revocation_statements: None,
             mysql_creation_statements: None,
             mysql_revocation_statements: None,
+            oauth_access_token: None,
+            oauth_account_id: None,
+            oauth_last_refresh: None,
+            oauth_refresh_token: None,
             openai_url: None,
             oracle_creation_statements: None,
             oracle_revocation_statements: None,
@@ -774,10 +924,12 @@ impl DsProducerDetails {
             password: None,
             password_length: None,
             password_policy: None,
+            password_policy_info: None,
             payload: None,
             ping_url: None,
             postgres_creation_statements: None,
             postgres_revocation_statements: None,
+            preserve_existing_password_settings: None,
             privileged_user: None,
             project_id: None,
             rabbitmq_server_password: None,
@@ -791,6 +943,7 @@ impl DsProducerDetails {
             rdp_fixed_user_name_sub_claim_key: None,
             redirect_uris: None,
             redshift_creation_statements: None,
+            region: None,
             restricted_scopes: None,
             revoke_sync_url: None,
             rotate_sync_url: None,
@@ -804,6 +957,8 @@ impl DsProducerDetails {
             sf_warehouse_name: None,
             should_stop: None,
             signing_algorithm: None,
+            skip_dry_run: None,
+            skip_server_name_validation: None,
             ssl_connection_certificate: None,
             ssl_connection_mode: None,
             subject_dn: None,

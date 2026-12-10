@@ -13,14 +13,20 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EsmListSecretsOutput {
+    #[serde(rename = "next_token", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
     #[serde(rename = "secrets_list", skip_serializing_if = "Option::is_none")]
     pub secrets_list: Option<Vec<models::SecretInfo>>,
+    #[serde(rename = "warnings", skip_serializing_if = "Option::is_none")]
+    pub warnings: Option<Vec<String>>,
 }
 
 impl EsmListSecretsOutput {
     pub fn new() -> EsmListSecretsOutput {
         EsmListSecretsOutput {
+            next_token: None,
             secrets_list: None,
+            warnings: None,
         }
     }
 }

@@ -31,7 +31,7 @@ pub struct GatewayCreateAllowedAccess {
     /// Allowed access name
     #[serde(rename = "name")]
     pub name: String,
-    /// Permissions  Comma-seperated list of permissions for this allowed access. Available permissions: [defaults,targets,classic_keys,automatic_migration,ldap_auth,dynamic_secret,k8s_auth,log_forwarding,zero_knowledge_encryption,rotated_secret,caching,event_forwarding,admin,kmip,general,rotate_secret_value]
+    /// Permissions  Comma-seperated list of permissions for this allowed access. Available permissions: [defaults,targets,classic_keys,automatic_migration,ldap_auth,kerberos_auth,dynamic_secret,k8s_auth,log_forwarding,zero_knowledge_encryption,rotated_secret,caching,event_forwarding,admin,kmip,general,sra_config,hsm,acme,scep,sdr,rotate_secret_value]
     #[serde(rename = "permissions", skip_serializing_if = "Option::is_none")]
     pub permissions: Option<String>,
     /// Sub claims key/val of sub claims, e.g group=admins,developers

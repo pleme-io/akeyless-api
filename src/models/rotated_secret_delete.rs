@@ -14,6 +14,9 @@ use serde::{Deserialize, Serialize};
 /// RotatedSecretDelete : rotatedSecretDelete is a command that deletes a rotated secret
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct RotatedSecretDelete {
+    /// Delete the rotated secret only from Akeyless if failed to delete it from the third-party provider
+    #[serde(rename = "force-delete", skip_serializing_if = "Option::is_none")]
+    pub force_delete: Option<bool>,
     /// Set output format to JSON
     #[serde(rename = "json", skip_serializing_if = "Option::is_none")]
     pub json: Option<bool>,
@@ -35,6 +38,7 @@ impl RotatedSecretDelete {
     /// rotatedSecretDelete is a command that deletes a rotated secret
     pub fn new(name: String) -> RotatedSecretDelete {
         RotatedSecretDelete {
+            force_delete: None,
             json: None,
             name,
             token: None,

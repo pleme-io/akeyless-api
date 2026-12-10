@@ -14,6 +14,9 @@ use serde::{Deserialize, Serialize};
 /// DynamicSecretUpdateDockerhub : dynamicSecretUpdateDockerhub is a command that updates a DOCKERHUB dynamic secret
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DynamicSecretUpdateDockerhub {
+    /// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
+    #[serde(rename = "ara-enabled", skip_serializing_if = "Option::is_none")]
+    pub ara_enabled: Option<bool>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
@@ -29,6 +32,15 @@ pub struct DynamicSecretUpdateDockerhub {
     /// DockerhubUsername is the name of the user in dockerhub
     #[serde(rename = "dockerhub-username", skip_serializing_if = "Option::is_none")]
     pub dockerhub_username: Option<String>,
+    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+    #[serde(rename = "enable-agentic-runtime-authority", skip_serializing_if = "Option::is_none")]
+    pub enable_agentic_runtime_authority: Option<bool>,
+    /// Turns on AI Quorum checks for this item.
+    #[serde(rename = "enable-ai-quorum", skip_serializing_if = "Option::is_none")]
+    pub enable_ai_quorum: Option<bool>,
+    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
+    #[serde(rename = "input-rule", skip_serializing_if = "Option::is_none")]
+    pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
     #[serde(rename = "item-custom-fields", skip_serializing_if = "Option::is_none")]
     pub item_custom_fields: Option<std::collections::HashMap<String, String>>,
@@ -41,9 +53,15 @@ pub struct DynamicSecretUpdateDockerhub {
     /// Dynamic secret name
     #[serde(rename = "new-name", skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
+    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    #[serde(rename = "output-rule", skip_serializing_if = "Option::is_none")]
+    pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
     #[serde(rename = "producer-encryption-key-name", skip_serializing_if = "Option::is_none")]
     pub producer_encryption_key_name: Option<String>,
+    /// If set, dry-run will be skipped [true/false]
+    #[serde(rename = "skip-dry-run", skip_serializing_if = "Option::is_none")]
+    pub skip_dry_run: Option<bool>,
     /// Add tags attached to this object
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
@@ -65,16 +83,22 @@ impl DynamicSecretUpdateDockerhub {
     /// dynamicSecretUpdateDockerhub is a command that updates a DOCKERHUB dynamic secret
     pub fn new(name: String) -> DynamicSecretUpdateDockerhub {
         DynamicSecretUpdateDockerhub {
+            ara_enabled: None,
             delete_protection: None,
             description: None,
             dockerhub_password: None,
             dockerhub_token_scopes: None,
             dockerhub_username: None,
+            enable_agentic_runtime_authority: None,
+            enable_ai_quorum: None,
+            input_rule: None,
             item_custom_fields: None,
             json: None,
             name,
             new_name: None,
+            output_rule: None,
             producer_encryption_key_name: None,
+            skip_dry_run: None,
             tags: None,
             target_name: None,
             token: None,

@@ -20,6 +20,8 @@ pub struct GeneralConfigPart {
     pub api_token_ttl: Option<String>,
     #[serde(rename = "display_name", skip_serializing_if = "Option::is_none")]
     pub display_name: Option<String>,
+    #[serde(rename = "enable_json_body_limit", skip_serializing_if = "Option::is_none")]
+    pub enable_json_body_limit: Option<bool>,
     #[serde(rename = "enable_sni_proxy", skip_serializing_if = "Option::is_none")]
     pub enable_sni_proxy: Option<bool>,
     #[serde(rename = "enable_tls", skip_serializing_if = "Option::is_none")]
@@ -34,6 +36,8 @@ pub struct GeneralConfigPart {
     pub gw_cluster_url: Option<String>,
     #[serde(rename = "hvp_route_version", skip_serializing_if = "Option::is_none")]
     pub hvp_route_version: Option<i64>,
+    #[serde(rename = "json_body_limit_mb", skip_serializing_if = "Option::is_none")]
+    pub json_body_limit_mb: Option<i64>,
     #[serde(rename = "notify_on_status_change", skip_serializing_if = "Option::is_none")]
     pub notify_on_status_change: Option<bool>,
     #[serde(rename = "tcp_port", skip_serializing_if = "Option::is_none")]
@@ -56,6 +60,7 @@ impl GeneralConfigPart {
             akeyless_url: None,
             api_token_ttl: None,
             display_name: None,
+            enable_json_body_limit: None,
             enable_sni_proxy: None,
             enable_tls: None,
             enable_tls_configure: None,
@@ -63,6 +68,7 @@ impl GeneralConfigPart {
             enable_tls_hvp: None,
             gw_cluster_url: None,
             hvp_route_version: None,
+            json_body_limit_mb: None,
             notify_on_status_change: None,
             tcp_port: None,
             tls_cert: None,

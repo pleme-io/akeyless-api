@@ -21,10 +21,16 @@ pub struct UscSyncInfo {
     pub last_error: Option<String>,
     #[serde(rename = "namespace", skip_serializing_if = "Option::is_none")]
     pub namespace: Option<String>,
+    #[serde(rename = "project", skip_serializing_if = "Option::is_none")]
+    pub project: Option<String>,
     #[serde(rename = "secret_id", skip_serializing_if = "Option::is_none")]
     pub secret_id: Option<String>,
     #[serde(rename = "secret_name", skip_serializing_if = "Option::is_none")]
     pub secret_name: Option<String>,
+    #[serde(rename = "selected_environments", skip_serializing_if = "Option::is_none")]
+    pub selected_environments: Option<String>,
+    #[serde(rename = "selected_repositories", skip_serializing_if = "Option::is_none")]
+    pub selected_repositories: Option<String>,
 }
 
 impl UscSyncInfo {
@@ -34,8 +40,11 @@ impl UscSyncInfo {
             jq_secret_filter: None,
             last_error: None,
             namespace: None,
+            project: None,
             secret_id: None,
             secret_name: None,
+            selected_environments: None,
+            selected_repositories: None,
         }
     }
 }

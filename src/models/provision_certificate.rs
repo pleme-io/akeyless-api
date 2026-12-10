@@ -26,6 +26,8 @@ pub struct ProvisionCertificate {
     /// Certificate name
     #[serde(rename = "name")]
     pub name: String,
+    #[serde(rename = "target-name", skip_serializing_if = "Option::is_none")]
+    pub target_name: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -42,6 +44,7 @@ impl ProvisionCertificate {
             item_id: None,
             json: None,
             name,
+            target_name: None,
             token: None,
             uid_token: None,
         }

@@ -28,6 +28,9 @@ pub struct RequestAccess {
     /// Item name
     #[serde(rename = "name")]
     pub name: String,
+    /// Requested access TTL in minutes. Allowed range is 1 to 1440. Defaults to 60 when omitted.
+    #[serde(rename = "requested_ttl", skip_serializing_if = "Option::is_none")]
+    pub requested_ttl: Option<i64>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -47,6 +50,7 @@ impl RequestAccess {
             description: None,
             json: None,
             name,
+            requested_ttl: None,
             token: None,
             r#type,
             uid_token: None,

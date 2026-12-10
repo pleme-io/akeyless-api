@@ -13,6 +13,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GatewayMigrationCreateOutput {
+    #[serde(rename = "migration_id", skip_serializing_if = "Option::is_none")]
+    pub migration_id: Option<String>,
     #[serde(rename = "migration_name", skip_serializing_if = "Option::is_none")]
     pub migration_name: Option<String>,
 }
@@ -20,6 +22,7 @@ pub struct GatewayMigrationCreateOutput {
 impl GatewayMigrationCreateOutput {
     pub fn new() -> GatewayMigrationCreateOutput {
         GatewayMigrationCreateOutput {
+            migration_id: None,
             migration_name: None,
         }
     }

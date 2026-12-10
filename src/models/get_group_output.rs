@@ -19,6 +19,12 @@ pub struct GetGroupOutput {
     pub creation_date: Option<String>,
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    /// GrantedRoles are the roles a member of this group gets at login, through the group's akeyless_groups claim. Read-only, and filled only for the SCIM bearer that owns the group: a group name on its own says nothing about the access it carries, which is what a reviewer certifying the entitlement has to judge.
+    #[serde(rename = "granted_roles", skip_serializing_if = "Option::is_none")]
+    pub granted_roles: Option<Vec<models::GrantedRole>>,
+    /// GrantedRolesKnown is set when GrantedRoles was computed, so an empty list means \"grants no role\" rather than \"not computed\" (another caller, or an older UAM).
+    #[serde(rename = "granted_roles_known", skip_serializing_if = "Option::is_none")]
+    pub granted_roles_known: Option<bool>,
     #[serde(rename = "group_alias", skip_serializing_if = "Option::is_none")]
     pub group_alias: Option<String>,
     #[serde(rename = "group_id", skip_serializing_if = "Option::is_none")]
@@ -29,8 +35,17 @@ pub struct GetGroupOutput {
     pub is_subclaims_with_operator: Option<bool>,
     #[serde(rename = "modification_date", skip_serializing_if = "Option::is_none")]
     pub modification_date: Option<String>,
+    #[serde(rename = "scim_external_id", skip_serializing_if = "Option::is_none")]
+    pub scim_external_id: Option<String>,
+    #[serde(rename = "scim_managed", skip_serializing_if = "Option::is_none")]
+    pub scim_managed: Option<bool>,
+    #[serde(rename = "scim_provisioned_access_id", skip_serializing_if = "Option::is_none")]
+    pub scim_provisioned_access_id: Option<String>,
     #[serde(rename = "user_assignments", skip_serializing_if = "Option::is_none")]
     pub user_assignments: Option<Vec<models::AccessPermissionAssignment>>,
+    /// Version identifies the member assignments this group was read with. Pass it back as UpdateGroupInput.ExpectedVersion to make the update conditional.
+    #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
 }
 
 impl GetGroupOutput {
@@ -39,12 +54,18 @@ impl GetGroupOutput {
             account_id: None,
             creation_date: None,
             description: None,
+            granted_roles: None,
+            granted_roles_known: None,
             group_alias: None,
             group_id: None,
             group_name: None,
             is_subclaims_with_operator: None,
             modification_date: None,
+            scim_external_id: None,
+            scim_managed: None,
+            scim_provisioned_access_id: None,
             user_assignments: None,
+            version: None,
         }
     }
 }

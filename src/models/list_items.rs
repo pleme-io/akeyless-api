@@ -19,6 +19,9 @@ pub struct ListItems {
     /// Filter by item name/username/website or part of it
     #[serde(rename = "advanced-filter", skip_serializing_if = "Option::is_none")]
     pub advanced_filter: Option<String>,
+    /// Filter by items with ARA functionality enabled
+    #[serde(rename = "ara-only", skip_serializing_if = "Option::is_none")]
+    pub ara_only: Option<bool>,
     /// Retrieve all items using pagination, when disabled retrieving only first 1000 items
     #[serde(rename = "auto-pagination", skip_serializing_if = "Option::is_none")]
     pub auto_pagination: Option<String>,
@@ -67,6 +70,7 @@ impl ListItems {
         ListItems {
             accessibility: None,
             advanced_filter: None,
+            ara_only: None,
             auto_pagination: None,
             current_folder: None,
             filter: None,

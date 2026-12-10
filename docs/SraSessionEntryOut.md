@@ -17,6 +17,9 @@ Name | Type | Description | Notes
 **start_time** | Option<**String**> |  | [optional]
 **status** | Option<**String**> |  | [optional]
 **target_host** | Option<**String**> |  | [optional]
+**target_id** | Option<**i64**> |  | [optional]
+**target_name** | Option<**String**> |  | [optional]
+**target_type** | Option<**String**> |  | [optional]
 **ttl** | Option<**String**> |  | [optional]
 **user_identifier** | Option<**String**> |  | [optional]
 

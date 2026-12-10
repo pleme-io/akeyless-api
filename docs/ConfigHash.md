@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **producers_status** | Option<**String**> |  | [optional]
 **rotators** | Option<[**serde_json::Value**](.md)> |  | [optional]
 **saml** | Option<**String**> |  | [optional]
+**saml_sp** | Option<**String**> |  | [optional]
 **universal_identity** | Option<**String**> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

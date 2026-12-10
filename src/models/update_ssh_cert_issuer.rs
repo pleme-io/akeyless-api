@@ -36,7 +36,7 @@ pub struct UpdateSshCertIssuer {
     /// For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for external-username=true)
     #[serde(rename = "fixed-user-claim-keyname", skip_serializing_if = "Option::is_none")]
     pub fixed_user_claim_keyname: Option<String>,
-    /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for Secure Remote Access of ssh cert issuer, ldap rotated secret and ldap dynamic secret
+    /// Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items.
     #[serde(rename = "host-provider", skip_serializing_if = "Option::is_none")]
     pub host_provider: Option<String>,
     /// Additional custom fields to associate with the item
@@ -72,7 +72,7 @@ pub struct UpdateSshCertIssuer {
     /// Enable/Disable secure remote access [true/false]
     #[serde(rename = "secure-access-enable", skip_serializing_if = "Option::is_none")]
     pub secure_access_enable: Option<String>,
-    /// Enable this flag to enforce connections only to the hosts listed in --secure-access-host
+    /// Enforce connections only to allowed SRA hosts
     #[serde(rename = "secure-access-enforce-hosts-restriction", skip_serializing_if = "Option::is_none")]
     pub secure_access_enforce_hosts_restriction: Option<bool>,
     #[serde(rename = "secure-access-gateway", skip_serializing_if = "Option::is_none")]

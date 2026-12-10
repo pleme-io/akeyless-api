@@ -17,6 +17,10 @@ pub struct MigrationGeneral {
     pub id: Option<String>,
     #[serde(rename = "last_migration", skip_serializing_if = "Option::is_none")]
     pub last_migration: Option<String>,
+    #[serde(rename = "last_modified", skip_serializing_if = "Option::is_none")]
+    pub last_modified: Option<String>,
+    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(rename = "new_name", skip_serializing_if = "Option::is_none")]
@@ -25,6 +29,8 @@ pub struct MigrationGeneral {
     pub prefix: Option<String>,
     #[serde(rename = "protection_key", skip_serializing_if = "Option::is_none")]
     pub protection_key: Option<String>,
+    #[serde(rename = "schedule", skip_serializing_if = "Option::is_none")]
+    pub schedule: Option<String>,
     #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
@@ -36,10 +42,13 @@ impl MigrationGeneral {
         MigrationGeneral {
             id: None,
             last_migration: None,
+            last_modified: None,
+            message: None,
             name: None,
             new_name: None,
             prefix: None,
             protection_key: None,
+            schedule: None,
             status: None,
             r#type: None,
         }

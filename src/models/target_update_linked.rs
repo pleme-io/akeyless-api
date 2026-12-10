@@ -16,6 +16,9 @@ pub struct TargetUpdateLinked {
     /// A comma seperated list of new server hosts and server descriptions joined by semicolon ';' that will be added to the Linked Target hosts.
     #[serde(rename = "add-hosts", skip_serializing_if = "Option::is_none")]
     pub add_hosts: Option<String>,
+    /// Protection from accidental deletion of this object [true/false]
+    #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
+    pub delete_protection: Option<String>,
     /// Description of the object
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
@@ -28,6 +31,15 @@ pub struct TargetUpdateLinked {
     /// Whether to keep previous version [true/false]. If not set, use default according to account settings
     #[serde(rename = "keep-prev-version", skip_serializing_if = "Option::is_none")]
     pub keep_prev_version: Option<String>,
+    /// Lock this secret after each successful value read
+    #[serde(rename = "lock-on-read", skip_serializing_if = "Option::is_none")]
+    pub lock_on_read: Option<String>,
+    /// Lock TTL in minutes
+    #[serde(rename = "lock-ttl", skip_serializing_if = "Option::is_none")]
+    pub lock_ttl: Option<String>,
+    /// Set the maximum number of versions, limited by the account settings defaults.
+    #[serde(rename = "max-versions", skip_serializing_if = "Option::is_none")]
+    pub max_versions: Option<String>,
     /// Linked Target name
     #[serde(rename = "name")]
     pub name: String,
@@ -40,6 +52,9 @@ pub struct TargetUpdateLinked {
     /// Comma separated list of existing hosts that will be removed from Linked Target hosts.
     #[serde(rename = "rm-hosts", skip_serializing_if = "Option::is_none")]
     pub rm_hosts: Option<String>,
+    /// Rotate this secret after it is unlocked
+    #[serde(rename = "rotate-on-unlock", skip_serializing_if = "Option::is_none")]
+    pub rotate_on_unlock: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -55,14 +70,19 @@ impl TargetUpdateLinked {
     pub fn new(name: String) -> TargetUpdateLinked {
         TargetUpdateLinked {
             add_hosts: None,
+            delete_protection: None,
             description: None,
             hosts: None,
             json: None,
             keep_prev_version: None,
+            lock_on_read: None,
+            lock_ttl: None,
+            max_versions: None,
             name,
             new_name: None,
             parent_target_name: None,
             rm_hosts: None,
+            rotate_on_unlock: None,
             token: None,
             r#type: None,
             uid_token: None,

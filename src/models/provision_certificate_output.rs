@@ -17,10 +17,18 @@ pub struct ProvisionCertificateOutput {
     pub fail_message: Option<String>,
     #[serde(rename = "SuccessMessage", skip_serializing_if = "Option::is_none")]
     pub success_message: Option<String>,
+    /// AssociationID and TargetName identify the row of a Results entry.
+    #[serde(rename = "association_id", skip_serializing_if = "Option::is_none")]
+    pub association_id: Option<String>,
     #[serde(rename = "host_names", skip_serializing_if = "Option::is_none")]
     pub host_names: Option<Vec<String>>,
     #[serde(rename = "provisioned_at", skip_serializing_if = "Option::is_none")]
     pub provisioned_at: Option<String>,
+    /// Results holds one entry per row. It is set only when several rows were handled; the top-level fields then summarize them.
+    #[serde(rename = "results", skip_serializing_if = "Option::is_none")]
+    pub results: Option<Vec<models::ProvisionCertificateOutput>>,
+    #[serde(rename = "target_name", skip_serializing_if = "Option::is_none")]
+    pub target_name: Option<String>,
 }
 
 impl ProvisionCertificateOutput {
@@ -28,8 +36,11 @@ impl ProvisionCertificateOutput {
         ProvisionCertificateOutput {
             fail_message: None,
             success_message: None,
+            association_id: None,
             host_names: None,
             provisioned_at: None,
+            results: None,
+            target_name: None,
         }
     }
 }
