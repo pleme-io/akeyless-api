@@ -20,6 +20,7 @@ jobs:
     with:
       spec_sha: ${{ inputs.spec_sha }}
       release: ${{ inputs.release }}
+      spec-repo: akeylesslabs/akeyless-go
       commands: '[["nix","run","nixpkgs#openapi-generator-cli","--","generate","-i","@SPEC_FILE@","-g","rust","-o",".","--additional-properties=packageName=akeyless-api,packageVersion=0.1.0,library=reqwest"]]'
     secrets:
       app-id: ${{ secrets.FACTORY_APP_ID }}
