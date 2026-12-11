@@ -1,13 +1,25 @@
 {
   "schema_version": 2,
-  "cargo_lock_sha256": "2bd51517b46eb04fa13fba13f8de7abeeabb7a044edf46497e1fcfbcf8e171be",
+  "cargo_lock_sha256": "f3c88475104726204e4501ffa5a5f634eb6fc489bccdd897348875a18d71608e",
   "manifest_sha256": {
-    "Cargo.toml": "fca3702e92470fd6e97e6803226a43fcee596543da1b9ce1b962511687cf48f7"
+    "Cargo.toml": "7bbe4ec836e77d95eae796310bab8b50e9539a9b31d401dd3f3685c60ce0eb2d"
   },
   "target_resolves": {
     "base": {
       "akeyless-api-0.1.1": {
         "runtime_dependencies": [
+          {
+            "name": "chrono",
+            "package_key": "chrono-0.4.45",
+            "kind": "normal",
+            "features": [
+              "serde"
+            ],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
           {
             "name": "reqwest",
             "package_key": "reqwest-0.12.28",
@@ -199,10 +211,15 @@
         "features": [
           "alloc",
           "clock",
+          "default",
           "iana-time-zone",
+          "js-sys",
           "now",
+          "oldtime",
           "serde",
           "std",
+          "wasm-bindgen",
+          "wasmbind",
           "winapi",
           "windows-link"
         ]
