@@ -244,7 +244,7 @@ pub struct GatewayUpdateMigration {
     /// Target location in Akeyless for imported secrets
     #[serde(rename = "target-location")]
     pub target_location: String,
-    /// Name of existing target to use to create the migration
+    /// Name of an existing target whose credentials the migration uses instead of typed-in credentials (relevant only for AWS, Azure Key Vault, GCP, HashiCorp Vault and K8s migrations)
     #[serde(rename = "target-name", skip_serializing_if = "Option::is_none")]
     pub target_name: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)

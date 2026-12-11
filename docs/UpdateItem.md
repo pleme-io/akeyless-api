@@ -30,7 +30,7 @@ Name | Type | Description | Notes
 **new_name** | Option<**String**> | New item name | [optional]
 **output_rule** | Option<**Vec<String>**> | Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets) | [optional]
 **rm_tag** | Option<**Vec<String>**> | List of the existent tags that will be removed from this item | [optional]
-**rotate_after_disconnect** | Option<**String**> | StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect. | [optional]
+**rotate_after_disconnect** | Option<**String**> | Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay] | [optional]
 **rotate_on_unlock** | Option<**String**> | Rotate this secret after it is unlocked | [optional]
 **secure_access_add_host** | Option<**Vec<String>**> | List of the new hosts that will be attached to SRA servers host | [optional]
 **secure_access_allow_external_user** | Option<**String**> | Allow providing external user for a domain users [true/false] | [optional]

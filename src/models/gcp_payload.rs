@@ -15,6 +15,8 @@ use serde::{Deserialize, Serialize};
 pub struct GcpPayload {
     #[serde(rename = "gcp_credentials_json", skip_serializing_if = "Option::is_none")]
     pub gcp_credentials_json: Option<String>,
+    #[serde(rename = "gcp_target_id", skip_serializing_if = "Option::is_none")]
+    pub gcp_target_id: Option<i64>,
     #[serde(rename = "project_id", skip_serializing_if = "Option::is_none")]
     pub project_id: Option<String>,
     #[serde(rename = "use_gw_cloud_identity", skip_serializing_if = "Option::is_none")]
@@ -25,6 +27,7 @@ impl GcpPayload {
     pub fn new() -> GcpPayload {
         GcpPayload {
             gcp_credentials_json: None,
+            gcp_target_id: None,
             project_id: None,
             use_gw_cloud_identity: None,
         }

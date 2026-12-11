@@ -1,0 +1,22 @@
+# AiConnectorAdd
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**ara_allowed_host** | Option<**Vec<String>**> |  | [optional]
+**ara_allowed_target** | Option<**Vec<String>**> |  | [optional]
+**ara_enabled** | Option<**bool**> | Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag. | [optional]
+**ara_host_provider** | Option<**String**> |  | [optional]
+**enable_agentic_runtime_authority** | Option<**bool**> | EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working. | [optional]
+**enable_ai_quorum** | Option<**bool**> | Turns on AI Quorum checks for this item. | [optional]
+**input_rule** | Option<**Vec<String>**> | Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) | [optional]
+**json** | Option<**bool**> | Set output format to JSON | [optional][default to false]
+**name** | **String** | Name of the item to add as an AI connector | 
+**output_rule** | Option<**Vec<String>**> | Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets) | [optional]
+**token** | Option<**String**> | Authentication token (see `/auth` and `/configure`) | [optional]
+**uid_token** | Option<**String**> | The universal identity token, Required only for universal_identity authentication | [optional]
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

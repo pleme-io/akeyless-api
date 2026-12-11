@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **tcp_port** | Option<**String**> |  | [optional]
 **tls_cert** | Option<**String**> |  | [optional]
 **tls_cert_common_name** | Option<**String**> |  | [optional]
-**tls_cert_expiration_date** | Option<**String**> |  | [optional]
+**tls_cert_expiration_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **tls_cert_expiration_events** | Option<[**Vec<models::CertificateExpirationEvent>**](CertificateExpirationEvent.md)> |  | [optional]
 **tls_key** | Option<**String**> |  | [optional]
 

@@ -15,13 +15,13 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetFolderOutput {
     #[serde(rename = "access_date", skip_serializing_if = "Option::is_none")]
-    pub access_date: Option<String>,
+    pub access_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "access_date_display", skip_serializing_if = "Option::is_none")]
     pub access_date_display: Option<String>,
     #[serde(rename = "accessibility", skip_serializing_if = "Option::is_none")]
     pub accessibility: Option<i64>,
     #[serde(rename = "creation_date", skip_serializing_if = "Option::is_none")]
-    pub creation_date: Option<String>,
+    pub creation_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<bool>,
     #[serde(rename = "folder_id", skip_serializing_if = "Option::is_none")]
@@ -31,7 +31,7 @@ pub struct GetFolderOutput {
     #[serde(rename = "metadata", skip_serializing_if = "Option::is_none")]
     pub metadata: Option<String>,
     #[serde(rename = "modification_date", skip_serializing_if = "Option::is_none")]
-    pub modification_date: Option<String>,
+    pub modification_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
     #[serde(rename = "usc_sync_configs", skip_serializing_if = "Option::is_none")]

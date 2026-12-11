@@ -14,6 +14,8 @@ use serde::{Deserialize, Serialize};
 /// DockerhubTargetDetails : DockerhubTargetDetails
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DockerhubTargetDetails {
+    #[serde(rename = "custom_fields", skip_serializing_if = "Option::is_none")]
+    pub custom_fields: Option<std::collections::HashMap<String, String>>,
     #[serde(rename = "password", skip_serializing_if = "Option::is_none")]
     pub password: Option<String>,
     #[serde(rename = "user_name", skip_serializing_if = "Option::is_none")]
@@ -24,6 +26,7 @@ impl DockerhubTargetDetails {
     /// DockerhubTargetDetails
     pub fn new() -> DockerhubTargetDetails {
         DockerhubTargetDetails {
+            custom_fields: None,
             password: None,
             user_name: None,
         }

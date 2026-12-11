@@ -19,6 +19,8 @@ pub struct K8SPayload {
     pub client_cert: Option<Vec<i32>>,
     #[serde(rename = "client_key", skip_serializing_if = "Option::is_none")]
     pub client_key: Option<Vec<i32>>,
+    #[serde(rename = "k8s_target_id", skip_serializing_if = "Option::is_none")]
+    pub k8s_target_id: Option<i64>,
     #[serde(rename = "namespace", skip_serializing_if = "Option::is_none")]
     pub namespace: Option<String>,
     #[serde(rename = "password", skip_serializing_if = "Option::is_none")]
@@ -39,6 +41,7 @@ impl K8SPayload {
             ca: None,
             client_cert: None,
             client_key: None,
+            k8s_target_id: None,
             namespace: None,
             password: None,
             server: None,

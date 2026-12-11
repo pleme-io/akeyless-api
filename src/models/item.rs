@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Item {
     #[serde(rename = "access_date", skip_serializing_if = "Option::is_none")]
-    pub access_date: Option<String>,
+    pub access_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "access_date_display", skip_serializing_if = "Option::is_none")]
     pub access_date_display: Option<String>,
     #[serde(rename = "access_request_status", skip_serializing_if = "Option::is_none")]
@@ -23,6 +23,8 @@ pub struct Item {
     pub auto_rotate: Option<bool>,
     #[serde(rename = "bastion_details", skip_serializing_if = "Option::is_none")]
     pub bastion_details: Option<Box<models::BastionsList>>,
+    #[serde(rename = "cert_issuer_scep_ra_key_name", skip_serializing_if = "Option::is_none")]
+    pub cert_issuer_scep_ra_key_name: Option<String>,
     #[serde(rename = "cert_issuer_signer_key_name", skip_serializing_if = "Option::is_none")]
     pub cert_issuer_signer_key_name: Option<String>,
     #[serde(rename = "certificate_issue_details", skip_serializing_if = "Option::is_none")]
@@ -32,13 +34,13 @@ pub struct Item {
     #[serde(rename = "client_permissions", skip_serializing_if = "Option::is_none")]
     pub client_permissions: Option<Vec<String>>,
     #[serde(rename = "creation_date", skip_serializing_if = "Option::is_none")]
-    pub creation_date: Option<String>,
+    pub creation_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "customer_fragment_id", skip_serializing_if = "Option::is_none")]
     pub customer_fragment_id: Option<String>,
     #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<bool>,
     #[serde(rename = "deletion_date", skip_serializing_if = "Option::is_none")]
-    pub deletion_date: Option<String>,
+    pub deletion_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "display_id", skip_serializing_if = "Option::is_none")]
     pub display_id: Option<String>,
     #[serde(rename = "file_download", skip_serializing_if = "Option::is_none")]
@@ -79,7 +81,7 @@ pub struct Item {
     #[serde(rename = "last_access_request_status", skip_serializing_if = "Option::is_none")]
     pub last_access_request_status: Option<String>,
     #[serde(rename = "last_rotation_date", skip_serializing_if = "Option::is_none")]
-    pub last_rotation_date: Option<String>,
+    pub last_rotation_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "last_version", skip_serializing_if = "Option::is_none")]
     pub last_version: Option<i32>,
     #[serde(rename = "linked_details", skip_serializing_if = "Option::is_none")]
@@ -87,9 +89,9 @@ pub struct Item {
     #[serde(rename = "locking_info", skip_serializing_if = "Option::is_none")]
     pub locking_info: Option<Box<models::LockingInfo>>,
     #[serde(rename = "modification_date", skip_serializing_if = "Option::is_none")]
-    pub modification_date: Option<String>,
+    pub modification_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "next_rotation_date", skip_serializing_if = "Option::is_none")]
-    pub next_rotation_date: Option<String>,
+    pub next_rotation_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "protection_key_name", skip_serializing_if = "Option::is_none")]
     pub protection_key_name: Option<String>,
     #[serde(rename = "protection_key_type", skip_serializing_if = "Option::is_none")]
@@ -98,6 +100,9 @@ pub struct Item {
     pub public_value: Option<String>,
     #[serde(rename = "rotation_interval", skip_serializing_if = "Option::is_none")]
     pub rotation_interval: Option<i64>,
+    /// For rotated secrets with rotator type target: whether the protection key of the associated target's current version, which protects the rotated credentials, is backed by a customer fragment. Older target versions keep the key they were saved with. The key name is not returned on purpose: a caller of describe-item may not be allowed to describe the target or its key
+    #[serde(rename = "rotator_target_with_customer_fragment", skip_serializing_if = "Option::is_none")]
+    pub rotator_target_with_customer_fragment: Option<bool>,
     #[serde(rename = "shared_by", skip_serializing_if = "Option::is_none")]
     pub shared_by: Option<Box<models::RuleAssigner>>,
     #[serde(rename = "target_versions", skip_serializing_if = "Option::is_none")]
@@ -117,6 +122,7 @@ impl Item {
             access_request_status: None,
             auto_rotate: None,
             bastion_details: None,
+            cert_issuer_scep_ra_key_name: None,
             cert_issuer_signer_key_name: None,
             certificate_issue_details: None,
             certificates: None,
@@ -154,6 +160,7 @@ impl Item {
             protection_key_type: None,
             public_value: None,
             rotation_interval: None,
+            rotator_target_with_customer_fragment: None,
             shared_by: None,
             target_versions: None,
             usc_sync_associated_items: None,

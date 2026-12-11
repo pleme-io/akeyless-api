@@ -73,7 +73,7 @@ pub struct UpdatePkiCertIssuer {
     /// Description of the object
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// A path in which to save generated certificates
+    /// A path in which to save generated certificates. SCEP-issued certificates are never stored.
     #[serde(rename = "destination-path", skip_serializing_if = "Option::is_none")]
     pub destination_path: Option<String>,
     /// If set, generation of wildcard certificates will be disabled.
@@ -83,8 +83,8 @@ pub struct UpdatePkiCertIssuer {
     #[serde(rename = "enable-acme", skip_serializing_if = "Option::is_none")]
     pub enable_acme: Option<bool>,
     /// If set, the cert issuer will support the scep protocol
-    #[serde(rename = "enable-scep", skip_serializing_if = "Option::is_none")]
-    pub enable_scep: Option<bool>,
+    #[serde(rename = "enable-scep", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub enable_scep: Option<Option<bool>>,
     /// How many days before the expiration of the certificate would you like to be notified.
     #[serde(rename = "expiration-event-in", skip_serializing_if = "Option::is_none")]
     pub expiration_event_in: Option<Vec<String>>,
@@ -145,12 +145,18 @@ pub struct UpdatePkiCertIssuer {
     /// List of the existent tags that will be removed from this item
     #[serde(rename = "rm-tag", skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// SCEP challenge type. Only static is supported in this stage
+    /// Existing Azure target to associate in dynamic mode
+    #[serde(rename = "scep-azure-target", skip_serializing_if = "Option::is_none")]
+    pub scep_azure_target: Option<String>,
+    /// SCEP challenge type. Supported values: static and dynamic
     #[serde(rename = "scep-challenge-type", skip_serializing_if = "Option::is_none")]
     pub scep_challenge_type: Option<String>,
     /// SCEP static challenge password. Request-only; never returned by Describe
     #[serde(rename = "scep-password", skip_serializing_if = "Option::is_none")]
     pub scep_password: Option<String>,
+    /// SCEP RA key name (intune mode only)
+    #[serde(rename = "scep-ra-key-name", skip_serializing_if = "Option::is_none")]
+    pub scep_ra_key_name: Option<String>,
     /// Number of days before expiration to renew certificates
     #[serde(rename = "scheduled-renew", skip_serializing_if = "Option::is_none")]
     pub scheduled_renew: Option<i64>,
@@ -224,8 +230,10 @@ impl UpdatePkiCertIssuer {
             protect_certificates: None,
             province: None,
             rm_tag: None,
+            scep_azure_target: None,
             scep_challenge_type: None,
             scep_password: None,
+            scep_ra_key_name: None,
             scheduled_renew: None,
             server_flag: None,
             signer_key_name: None,

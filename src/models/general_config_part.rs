@@ -47,7 +47,7 @@ pub struct GeneralConfigPart {
     #[serde(rename = "tls_cert_common_name", skip_serializing_if = "Option::is_none")]
     pub tls_cert_common_name: Option<String>,
     #[serde(rename = "tls_cert_expiration_date", skip_serializing_if = "Option::is_none")]
-    pub tls_cert_expiration_date: Option<String>,
+    pub tls_cert_expiration_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "tls_cert_expiration_events", skip_serializing_if = "Option::is_none")]
     pub tls_cert_expiration_events: Option<Vec<models::CertificateExpirationEvent>>,
     #[serde(rename = "tls_key", skip_serializing_if = "Option::is_none")]

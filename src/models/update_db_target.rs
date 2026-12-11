@@ -103,9 +103,22 @@ pub struct UpdateDbTarget {
     /// New target name
     #[serde(rename = "new-name", skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
+    /// Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.
+    #[serde(rename = "oracle-failover-timeout", skip_serializing_if = "Option::is_none")]
+    pub oracle_failover_timeout: Option<i64>,
     /// Oracle db service name
     #[serde(rename = "oracle-service-name", skip_serializing_if = "Option::is_none")]
     pub oracle_service_name: Option<String>,
+    /// Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.
+    #[serde(rename = "oracle-standby-host", skip_serializing_if = "Option::is_none")]
+    pub oracle_standby_host: Option<String>,
+    #[serde(rename = "oracle-standby-port", skip_serializing_if = "Option::is_none")]
+    pub oracle_standby_port: Option<String>,
+    /// Remove the standby and return the target to Single Host mode (update only).
+    #[serde(rename = "oracle-standby-remove", skip_serializing_if = "Option::is_none")]
+    pub oracle_standby_remove: Option<bool>,
+    #[serde(rename = "oracle-standby-service", skip_serializing_if = "Option::is_none")]
+    pub oracle_standby_service: Option<String>,
     /// Oracle Wallet login type (password/mtls)
     #[serde(rename = "oracle-wallet-login-type", skip_serializing_if = "Option::is_none")]
     pub oracle_wallet_login_type: Option<String>,
@@ -190,7 +203,12 @@ impl UpdateDbTarget {
             mongodb_uri_options: None,
             name,
             new_name: None,
+            oracle_failover_timeout: None,
             oracle_service_name: None,
+            oracle_standby_host: None,
+            oracle_standby_port: None,
+            oracle_standby_remove: None,
+            oracle_standby_service: None,
             oracle_wallet_login_type: None,
             oracle_wallet_p12_file_data: None,
             oracle_wallet_sso_file_data: None,

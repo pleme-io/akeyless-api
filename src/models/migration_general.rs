@@ -18,7 +18,7 @@ pub struct MigrationGeneral {
     #[serde(rename = "last_migration", skip_serializing_if = "Option::is_none")]
     pub last_migration: Option<String>,
     #[serde(rename = "last_modified", skip_serializing_if = "Option::is_none")]
-    pub last_modified: Option<String>,
+    pub last_modified: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]

@@ -20,7 +20,7 @@ pub struct ClientsUsageReport {
     #[serde(rename = "product", skip_serializing_if = "Option::is_none")]
     pub product: Option<String>,
     #[serde(rename = "time", skip_serializing_if = "Option::is_none")]
-    pub time: Option<String>,
+    pub time: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "total_clients", skip_serializing_if = "Option::is_none")]
     pub total_clients: Option<i64>,
 }

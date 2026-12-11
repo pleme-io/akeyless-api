@@ -18,7 +18,7 @@ pub struct ProvisionSshRotatedSecretOutput {
     #[serde(rename = "host_names", skip_serializing_if = "Option::is_none")]
     pub host_names: Option<Vec<String>>,
     #[serde(rename = "provisioned_at", skip_serializing_if = "Option::is_none")]
-    pub provisioned_at: Option<String>,
+    pub provisioned_at: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "success_message", skip_serializing_if = "Option::is_none")]
     pub success_message: Option<String>,
 }

@@ -16,7 +16,7 @@ pub struct TmpUserData {
     #[serde(rename = "access_id", skip_serializing_if = "Option::is_none")]
     pub access_id: Option<String>,
     #[serde(rename = "creation_date", skip_serializing_if = "Option::is_none")]
-    pub creation_date: Option<String>,
+    pub creation_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "custom_ttl", skip_serializing_if = "Option::is_none")]
     pub custom_ttl: Option<i64>,
     #[serde(rename = "dynamic_secret_type", skip_serializing_if = "Option::is_none")]

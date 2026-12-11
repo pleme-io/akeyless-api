@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 **new_name** | Option<**String**> | New item name | [optional]
 **new_version** | Option<**bool**> | Deprecated | [optional]
 **rm_tag** | Option<**Vec<String>**> | List of the existent tags that will be removed from this item | [optional]
-**rotate_after_disconnect** | Option<**String**> | StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect. | [optional]
+**rotate_after_disconnect** | Option<**String**> | Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay] | [optional]
 **rotate_on_unlock** | Option<**String**> | Rotate this secret after it is unlocked | [optional]
 **rotated_password** | Option<**String**> | rotated-username password | [optional]
 **rotated_username** | Option<**String**> | username to be rotated, if selected use-self-creds at rotator-creds-type, this username will try to rotate it's own password, if use-target-creds is selected, target credentials will be use to rotate the rotated-password | [optional]

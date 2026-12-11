@@ -13,7 +13,8 @@ Name | Type | Description | Notes
 **azure_tenant_id** | Option<**String**> |  | [optional]
 **azure_username** | Option<**String**> |  | [optional]
 **connection_type** | Option<**String**> |  | [optional]
-**expiration_date** | Option<**String**> |  | [optional]
+**custom_fields** | Option<**std::collections::HashMap<String, String>**> |  | [optional]
+**expiration_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **grace_rotated_secret_key** | Option<**String**> |  | [optional]
 **use_gw_cloud_identity** | Option<**bool**> |  | [optional]
 

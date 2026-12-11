@@ -19,7 +19,7 @@ pub struct ApiKeyAccessRules {
     #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
     #[serde(rename = "modification_date", skip_serializing_if = "Option::is_none")]
-    pub modification_date: Option<String>,
+    pub modification_date: Option<chrono::DateTime<chrono::FixedOffset>>,
 }
 
 impl ApiKeyAccessRules {

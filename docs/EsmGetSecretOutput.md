@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**activation_date** | Option<**String**> |  | [optional]
+**activation_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **binary_value** | Option<**bool**> |  | [optional]
 **encryption_key** | Option<**String**> |  | [optional]
-**expiration** | Option<**String**> |  | [optional]
+**expiration** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **id** | Option<**String**> |  | [optional]
-**metadata** | Option<[**serde_json::Value**](.md)> |  | [optional]
+**metadata** | Option<**serde_json::Value**> |  | [optional]
 **name** | Option<**String**> |  | [optional]
 **value** | Option<**String**> |  | [optional]
 **version_id** | Option<**String**> |  | [optional]

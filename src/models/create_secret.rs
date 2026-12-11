@@ -18,13 +18,13 @@ pub struct CreateSecret {
     /// for personal password manager
     #[serde(rename = "accessibility", skip_serializing_if = "Option::is_none")]
     pub accessibility: Option<String>,
-    /// Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.
+    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
     #[serde(rename = "ara-enabled", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<Option<bool>>,
     /// Trigger an event when a secret value changed [true/false] (Relevant only for Static Secret)
     #[serde(rename = "change-event", skip_serializing_if = "Option::is_none")]
     pub change_event: Option<String>,
-    /// For Password Management use, additional fields
+    /// Additional fields, for type 'password' or for a json/key-value format secret
     #[serde(rename = "custom-field", skip_serializing_if = "Option::is_none")]
     pub custom_field: Option<std::collections::HashMap<String, String>>,
     /// Protection from accidental deletion of this object [true/false]
@@ -33,10 +33,10 @@ pub struct CreateSecret {
     /// Description of the object
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.
+    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
     #[serde(rename = "enable-agentic-runtime-authority", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<Option<bool>>,
-    /// Turns on AI Quorum checks for this item.
+    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
     #[serde(rename = "enable-ai-quorum", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<Option<bool>>,
     /// Secret format [text/json/key-value] (relevant only for type 'generic')
@@ -48,7 +48,7 @@ pub struct CreateSecret {
     /// For Password Management use, reflect the website context
     #[serde(rename = "inject-url", skip_serializing_if = "Option::is_none")]
     pub inject_url: Option<Vec<String>>,
-    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(rename = "input-rule", skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -78,7 +78,7 @@ pub struct CreateSecret {
     /// Secret name
     #[serde(rename = "name")]
     pub name: String,
-    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(rename = "output-rule", skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// For Password Management use, additional fields

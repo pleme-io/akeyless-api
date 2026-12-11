@@ -23,7 +23,7 @@ pub struct ProvisionCertificateOutput {
     #[serde(rename = "host_names", skip_serializing_if = "Option::is_none")]
     pub host_names: Option<Vec<String>>,
     #[serde(rename = "provisioned_at", skip_serializing_if = "Option::is_none")]
-    pub provisioned_at: Option<String>,
+    pub provisioned_at: Option<chrono::DateTime<chrono::FixedOffset>>,
     /// Results holds one entry per row. It is set only when several rows were handled; the top-level fields then summarize them.
     #[serde(rename = "results", skip_serializing_if = "Option::is_none")]
     pub results: Option<Vec<models::ProvisionCertificateOutput>>,

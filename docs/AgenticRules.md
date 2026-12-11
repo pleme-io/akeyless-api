@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**allowed_hosts** | Option<[**models::AraAllowedHosts**](ARAAllowedHosts.md)> |  | [optional]
 **enabled** | Option<**bool**> | Enabled is a pointer so rules persisted before this field existed (nil) keep enforcing, rather than silently switching off. | [optional]
 **input_rules** | Option<[**Vec<models::AgenticRule>**](AgenticRule.md)> |  | [optional]
 **output_rules** | Option<[**Vec<models::AgenticRule>**](AgenticRule.md)> |  | [optional]

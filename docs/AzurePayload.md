@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**azure_target_id** | Option<**i64**> |  | [optional]
 **client** | Option<**String**> |  | [optional]
 **name** | Option<**String**> |  | [optional]
 **secret** | Option<**String**> |  | [optional]

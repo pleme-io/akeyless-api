@@ -16,7 +16,7 @@ pub struct IssuerOverviewInfo {
     #[serde(rename = "certificate_authority_mode", skip_serializing_if = "Option::is_none")]
     pub certificate_authority_mode: Option<String>,
     #[serde(rename = "expiration_date", skip_serializing_if = "Option::is_none")]
-    pub expiration_date: Option<String>,
+    pub expiration_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "key_type", skip_serializing_if = "Option::is_none")]
     pub key_type: Option<String>,
 }

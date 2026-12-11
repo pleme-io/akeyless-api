@@ -9,6 +9,9 @@ Method | HTTP request | Description
 [**account_custom_field_get**](V2Api.md#account_custom_field_get) | **POST** /account-custom-field-get | Get an account custom field by ID.
 [**account_custom_field_list**](V2Api.md#account_custom_field_list) | **POST** /account-custom-field-list | List all account custom fields.
 [**account_custom_field_update**](V2Api.md#account_custom_field_update) | **POST** /account-custom-field-update | Update a custom field.
+[**ai_connector_add**](V2Api.md#ai_connector_add) | **POST** /ai-connector-add | 
+[**ai_connector_list**](V2Api.md#ai_connector_list) | **POST** /ai-connector-list | 
+[**ai_connector_remove**](V2Api.md#ai_connector_remove) | **POST** /ai-connector-remove | 
 [**alias_details**](V2Api.md#alias_details) | **POST** /alias-details | 
 [**assoc_role_auth_method**](V2Api.md#assoc_role_auth_method) | **POST** /assoc-role-am | 
 [**assoc_target_item**](V2Api.md#assoc_target_item) | **POST** /assoc-target-item | 
@@ -520,6 +523,7 @@ Method | HTTP request | Description
 [**target_create_f5_big_ip**](V2Api.md#target_create_f5_big_ip) | **POST** /target-create-f5-big-ip | 
 [**target_create_gcp**](V2Api.md#target_create_gcp) | **POST** /target-create-gcp | 
 [**target_create_gemini**](V2Api.md#target_create_gemini) | **POST** /target-create-gemini | 
+[**target_create_generic_acme**](V2Api.md#target_create_generic_acme) | **POST** /target-create-acme | 
 [**target_create_github**](V2Api.md#target_create_github) | **POST** /target-create-github | 
 [**target_create_gitlab**](V2Api.md#target_create_gitlab) | **POST** /target-create-gitlab | 
 [**target_create_gke**](V2Api.md#target_create_gke) | **POST** /target-create-gke | 
@@ -567,6 +571,7 @@ Method | HTTP request | Description
 [**target_update_f5_big_ip**](V2Api.md#target_update_f5_big_ip) | **POST** /target-update-f5-big-ip | 
 [**target_update_gcp**](V2Api.md#target_update_gcp) | **POST** /target-update-gcp | 
 [**target_update_gemini**](V2Api.md#target_update_gemini) | **POST** /target-update-gemini | 
+[**target_update_generic_acme**](V2Api.md#target_update_generic_acme) | **POST** /target-update-acme | 
 [**target_update_github**](V2Api.md#target_update_github) | **POST** /target-update-github | 
 [**target_update_gitlab**](V2Api.md#target_update_gitlab) | **POST** /target-update-gitlab | 
 [**target_update_gke**](V2Api.md#target_update_gke) | **POST** /target-update-gke | 
@@ -812,6 +817,90 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**serde_json::Value**](serde_json::Value.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add
+
+> models::AiConnectorOutput ai_connector_add(ai_connector_add)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add** | [**AiConnectorAdd**](AiConnectorAdd.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_list
+
+> models::ListItemsInPathOutput ai_connector_list(ai_connector_list)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_list** | [**AiConnectorList**](AiConnectorList.md) |  | [required] |
+
+### Return type
+
+[**models::ListItemsInPathOutput**](ListItemsInPathOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_remove
+
+> models::AiConnectorOutput ai_connector_remove(ai_connector_remove)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_remove** | [**AiConnectorRemove**](AiConnectorRemove.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
 
 ### Authorization
 
@@ -15126,6 +15215,34 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## target_create_generic_acme
+
+> models::TargetCreateOutput target_create_generic_acme(target_create_generic_acme)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_create_generic_acme** | [**TargetCreateGenericAcme**](TargetCreateGenericAcme.md) |  | [required] |
+
+### Return type
+
+[**models::TargetCreateOutput**](targetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## target_create_github
 
 > models::TargetCreateOutput target_create_github(target_create_github)
@@ -16425,6 +16542,34 @@ No authorization required
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **target_update_gemini** | [**TargetUpdateGemini**](TargetUpdateGemini.md) |  | [required] |
+
+### Return type
+
+[**models::TargetUpdateOutput**](targetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## target_update_generic_acme
+
+> models::TargetUpdateOutput target_update_generic_acme(target_update_generic_acme)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**target_update_generic_acme** | [**TargetUpdateGenericAcme**](TargetUpdateGenericAcme.md) |  | [required] |
 
 ### Return type
 

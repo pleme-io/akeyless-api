@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**custom_fields** | Option<**std::collections::HashMap<String, String>**> |  | [optional]
 **password** | Option<**String**> |  | [optional]
 **user_name** | Option<**String**> |  | [optional]
 

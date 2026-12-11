@@ -18,7 +18,7 @@ pub struct CertificateStore {
     #[serde(rename = "common_name", skip_serializing_if = "Option::is_none")]
     pub common_name: Option<String>,
     #[serde(rename = "expiration_date", skip_serializing_if = "Option::is_none")]
-    pub expiration_date: Option<String>,
+    pub expiration_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "expiration_events", skip_serializing_if = "Option::is_none")]
     pub expiration_events: Option<Vec<models::CertificateExpirationEvent>>,
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]

@@ -15,6 +15,9 @@ use serde::{Deserialize, Serialize};
 pub struct BastionConfigReplyObj {
     #[serde(rename = "cluster_id", skip_serializing_if = "Option::is_none")]
     pub cluster_id: Option<String>,
+    /// Remote Access settings that a bastion's deployment configuration fixes, as paths in this config, shown read only. Ignored on update
+    #[serde(rename = "deployment_locked", skip_serializing_if = "Option::is_none")]
+    pub deployment_locked: Option<Vec<String>>,
     #[serde(rename = "desktop_app", skip_serializing_if = "Option::is_none")]
     pub desktop_app: Option<Box<models::SraDesktopAppConf>>,
     #[serde(rename = "gator_cluster_id", skip_serializing_if = "Option::is_none")]
@@ -31,6 +34,7 @@ impl BastionConfigReplyObj {
     pub fn new() -> BastionConfigReplyObj {
         BastionConfigReplyObj {
             cluster_id: None,
+            deployment_locked: None,
             desktop_app: None,
             gator_cluster_id: None,
             global: None,

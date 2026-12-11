@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | Option<**String**> |  | [optional]
 **last_migration** | Option<**String**> |  | [optional]
-**last_modified** | Option<**String**> |  | [optional]
+**last_modified** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **message** | Option<**String**> |  | [optional]
 **name** | Option<**String**> |  | [optional]
 **new_name** | Option<**String**> |  | [optional]

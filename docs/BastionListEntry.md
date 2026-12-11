@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **cluster_name** | Option<**String**> |  | [optional]
 **display_name** | Option<**String**> |  | [optional]
 **has_gateway_identity** | Option<**bool**> |  | [optional]
-**last_report** | Option<**String**> |  | [optional]
+**last_report** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

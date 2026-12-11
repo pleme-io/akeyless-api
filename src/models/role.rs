@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Role {
     #[serde(rename = "access_date", skip_serializing_if = "Option::is_none")]
-    pub access_date: Option<String>,
+    pub access_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "access_date_display", skip_serializing_if = "Option::is_none")]
     pub access_date_display: Option<String>,
     #[serde(rename = "client_permissions", skip_serializing_if = "Option::is_none")]
@@ -22,11 +22,11 @@ pub struct Role {
     #[serde(rename = "comment", skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
     #[serde(rename = "creation_date", skip_serializing_if = "Option::is_none")]
-    pub creation_date: Option<String>,
+    pub creation_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<bool>,
     #[serde(rename = "modification_date", skip_serializing_if = "Option::is_none")]
-    pub modification_date: Option<String>,
+    pub modification_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "role_auth_methods_assoc", skip_serializing_if = "Option::is_none")]
     pub role_auth_methods_assoc: Option<Vec<models::RoleAuthMethodAssociation>>,
     #[serde(rename = "role_id", skip_serializing_if = "Option::is_none")]

@@ -41,7 +41,7 @@ pub struct CertificateChainInfo {
     #[serde(rename = "error_message", skip_serializing_if = "Option::is_none")]
     pub error_message: Option<String>,
     #[serde(rename = "expiration_date", skip_serializing_if = "Option::is_none")]
-    pub expiration_date: Option<String>,
+    pub expiration_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "expiration_events", skip_serializing_if = "Option::is_none")]
     pub expiration_events: Option<Vec<models::CertificateExpirationEvent>>,
     #[serde(rename = "external_ca_id", skip_serializing_if = "Option::is_none")]
@@ -53,9 +53,9 @@ pub struct CertificateChainInfo {
     pub leaf_certificate_pem: Option<String>,
     /// NextAutoRenewalDate is when auto-renewal will next renew the certificate. It is worked out when the certificate is described and never stored, and it is empty when the certificate will not be auto-renewed.
     #[serde(rename = "next_auto_renewal_date", skip_serializing_if = "Option::is_none")]
-    pub next_auto_renewal_date: Option<String>,
+    pub next_auto_renewal_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "not_before", skip_serializing_if = "Option::is_none")]
-    pub not_before: Option<String>,
+    pub not_before: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "renew_before_expiration_in_days", skip_serializing_if = "Option::is_none")]
     pub renew_before_expiration_in_days: Option<i64>,
     /// SplitCertificateChain reflects whether this certificate was issued while its PKI Cert Issuer had split-certificate-chain enabled. When true, LeafCertificatePem is populated in addition to CertificatePem (which always holds the full chain).

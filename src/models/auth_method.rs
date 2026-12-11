@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AuthMethod {
     #[serde(rename = "access_date", skip_serializing_if = "Option::is_none")]
-    pub access_date: Option<String>,
+    pub access_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "access_date_display", skip_serializing_if = "Option::is_none")]
     pub access_date_display: Option<String>,
     #[serde(rename = "access_info", skip_serializing_if = "Option::is_none")]
@@ -39,7 +39,7 @@ pub struct AuthMethod {
     #[serde(rename = "client_permissions", skip_serializing_if = "Option::is_none")]
     pub client_permissions: Option<Vec<String>>,
     #[serde(rename = "creation_date", skip_serializing_if = "Option::is_none")]
-    pub creation_date: Option<String>,
+    pub creation_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<bool>,
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
@@ -49,7 +49,7 @@ pub struct AuthMethod {
     #[serde(rename = "is_approved", skip_serializing_if = "Option::is_none")]
     pub is_approved: Option<bool>,
     #[serde(rename = "modification_date", skip_serializing_if = "Option::is_none")]
-    pub modification_date: Option<String>,
+    pub modification_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "owner", skip_serializing_if = "Option::is_none")]
     pub owner: Option<String>,
     #[serde(rename = "uid_expiration_events", skip_serializing_if = "Option::is_none")]

@@ -24,10 +24,10 @@ pub struct GenerateIntermediateCa {
     /// Protection from accidental deletion of this object [true/false]
     #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// Destination path for SCEP-issued leaf certificates. Not derived from the CA certificate item path.
+    /// Optional destination path, used only when SCEP is provisioned, for certificates issued by the new issuer through regular PKI issuance. SCEP-issued certificates are never stored. Not derived from the CA certificate item path.
     #[serde(rename = "destination-path", skip_serializing_if = "Option::is_none")]
     pub destination_path: Option<String>,
-    /// Enable the fixed SCEP Stage 1 profile
+    /// Enable SCEP issuance for static or dynamic challenge type
     #[serde(rename = "enable-scep", skip_serializing_if = "Option::is_none")]
     pub enable_scep: Option<bool>,
     /// Extended key usage for future leaf issuance (serverauth / clientauth / codesigning)
@@ -45,7 +45,13 @@ pub struct GenerateIntermediateCa {
     /// Parent PKI certificate issuer name
     #[serde(rename = "parent-ca-name", skip_serializing_if = "Option::is_none")]
     pub parent_ca_name: Option<String>,
-    /// SCEP static challenge password. Request-only; never returned
+    /// Existing Azure target to associate for dynamic SCEP mode
+    #[serde(rename = "scep-azure-target", skip_serializing_if = "Option::is_none")]
+    pub scep_azure_target: Option<String>,
+    /// SCEP challenge type. Supported values: static and dynamic
+    #[serde(rename = "scep-challenge-type", skip_serializing_if = "Option::is_none")]
+    pub scep_challenge_type: Option<String>,
+    /// SCEP static challenge password. Request-only; never returned. Not allowed for intune.
     #[serde(rename = "scep-password", skip_serializing_if = "Option::is_none")]
     pub scep_password: Option<String>,
     /// The number of fragments that the DFC key will be split into
@@ -76,6 +82,8 @@ impl GenerateIntermediateCa {
             max_path_len: None,
             name,
             parent_ca_name: None,
+            scep_azure_target: None,
+            scep_challenge_type: None,
             scep_password: None,
             split_level: None,
             token: None,

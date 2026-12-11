@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**deletion_date** | Option<**String**> |  | [optional]
+**deletion_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **item_id** | Option<**i64**> |  | [optional]
 **item_name** | Option<**String**> |  | [optional]
 **version_deleted** | Option<**i32**> |  | [optional]

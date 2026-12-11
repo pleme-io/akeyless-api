@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **inactive_identities** | Option<**i64**> |  | [optional]
 **last_write_action** | Option<**String**> |  | [optional]
 **last_write_status** | Option<**String**> |  | [optional]
-**last_write_ts** | Option<**String**> |  | [optional]
+**last_write_ts** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

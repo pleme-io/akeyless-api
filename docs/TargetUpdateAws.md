@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **access_key** | **String** | AWS secret access key | 
 **access_key_id** | **String** | AWS access key ID | 
+**custom_field** | Option<**std::collections::HashMap<String, String>**> | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2 | [optional]
 **delete_protection** | Option<**String**> | Protection from accidental deletion of this object [true/false] | [optional]
 **description** | Option<**String**> | Description of the object | [optional]
 **generate_external_id** | Option<**bool**> | A unique auto-generated value used in your AWS account when configuring your AWS IAM role to securely delegate access to Akeyless. Relevant only when using GW cloud ID | [optional]

@@ -16,7 +16,7 @@ pub struct UsageEventSetting {
     #[serde(rename = "enable", skip_serializing_if = "Option::is_none")]
     pub enable: Option<bool>,
     #[serde(rename = "enable_time", skip_serializing_if = "Option::is_none")]
-    pub enable_time: Option<String>,
+    pub enable_time: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "interval_by_days", skip_serializing_if = "Option::is_none")]
     pub interval_by_days: Option<i64>,
 }

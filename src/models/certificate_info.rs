@@ -37,9 +37,9 @@ pub struct CertificateInfo {
     #[serde(rename = "key_size", skip_serializing_if = "Option::is_none")]
     pub key_size: Option<i64>,
     #[serde(rename = "not_after", skip_serializing_if = "Option::is_none")]
-    pub not_after: Option<String>,
+    pub not_after: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "not_before", skip_serializing_if = "Option::is_none")]
-    pub not_before: Option<String>,
+    pub not_before: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "ocsp_server", skip_serializing_if = "Option::is_none")]
     pub ocsp_server: Option<Vec<String>>,
     #[serde(rename = "public_key_algorithm_name", skip_serializing_if = "Option::is_none")]

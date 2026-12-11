@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Target {
     #[serde(rename = "access_date", skip_serializing_if = "Option::is_none")]
-    pub access_date: Option<String>,
+    pub access_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "access_date_display", skip_serializing_if = "Option::is_none")]
     pub access_date_display: Option<String>,
     #[serde(rename = "access_request_status", skip_serializing_if = "Option::is_none")]
@@ -27,7 +27,7 @@ pub struct Target {
     #[serde(rename = "comment", skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
     #[serde(rename = "creation_date", skip_serializing_if = "Option::is_none")]
-    pub creation_date: Option<String>,
+    pub creation_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<bool>,
     #[serde(rename = "is_access_request_enabled", skip_serializing_if = "Option::is_none")]
@@ -39,7 +39,7 @@ pub struct Target {
     #[serde(rename = "locking_info", skip_serializing_if = "Option::is_none")]
     pub locking_info: Option<Box<models::LockingInfo>>,
     #[serde(rename = "modification_date", skip_serializing_if = "Option::is_none")]
-    pub modification_date: Option<String>,
+    pub modification_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "parent_target_name", skip_serializing_if = "Option::is_none")]
     pub parent_target_name: Option<String>,
     #[serde(rename = "protection_key_name", skip_serializing_if = "Option::is_none")]

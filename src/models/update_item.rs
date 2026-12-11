@@ -89,7 +89,7 @@ pub struct UpdateItem {
     /// List of the existent tags that will be removed from this item
     #[serde(rename = "rm-tag", skip_serializing_if = "Option::is_none")]
     pub rm_tag: Option<Vec<String>>,
-    /// StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.
+    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
     #[serde(rename = "rotate-after-disconnect", skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked

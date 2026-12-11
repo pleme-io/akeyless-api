@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PasswordBreachInfo {
     #[serde(rename = "breach_check_date", skip_serializing_if = "Option::is_none")]
-    pub breach_check_date: Option<String>,
+    pub breach_check_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "breach_count", skip_serializing_if = "Option::is_none")]
     pub breach_count: Option<i64>,
     #[serde(rename = "breach_suggestions", skip_serializing_if = "Option::is_none")]

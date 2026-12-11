@@ -23,7 +23,7 @@ pub struct DynamicSecretUpdateSnowflake {
     /// Database Username
     #[serde(rename = "account-username", skip_serializing_if = "Option::is_none")]
     pub account_username: Option<String>,
-    /// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
+    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
     #[serde(rename = "ara-enabled", skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<bool>,
     /// The authentication mode for the temporary user [password/key]
@@ -41,13 +41,13 @@ pub struct DynamicSecretUpdateSnowflake {
     /// Description of the object
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
     #[serde(rename = "enable-agentic-runtime-authority", skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<bool>,
-    /// Turns on AI Quorum checks for this item.
+    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
     #[serde(rename = "enable-ai-quorum", skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<bool>,
-    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
+    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(rename = "input-rule", skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -64,7 +64,7 @@ pub struct DynamicSecretUpdateSnowflake {
     /// Dynamic secret name
     #[serde(rename = "new-name", skip_serializing_if = "Option::is_none")]
     pub new_name: Option<String>,
-    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(rename = "output-rule", skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// The length of the password to be generated

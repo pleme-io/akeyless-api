@@ -207,6 +207,8 @@ pub struct DsProducerDetails {
     pub connection_type: Option<String>,
     #[serde(rename = "create_sync_url", skip_serializing_if = "Option::is_none")]
     pub create_sync_url: Option<String>,
+    #[serde(rename = "custom_fields", skip_serializing_if = "Option::is_none")]
+    pub custom_fields: Option<std::collections::HashMap<String, String>>,
     #[serde(rename = "db_client_id", skip_serializing_if = "Option::is_none")]
     pub db_client_id: Option<String>,
     #[serde(rename = "db_client_secret", skip_serializing_if = "Option::is_none")]
@@ -273,7 +275,7 @@ pub struct DsProducerDetails {
     #[serde(rename = "enforce_replay_prevention", skip_serializing_if = "Option::is_none")]
     pub enforce_replay_prevention: Option<bool>,
     #[serde(rename = "expiration_date", skip_serializing_if = "Option::is_none")]
-    pub expiration_date: Option<String>,
+    pub expiration_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "externally_provided_user", skip_serializing_if = "Option::is_none")]
     pub externally_provided_user: Option<String>,
     #[serde(rename = "failure_message", skip_serializing_if = "Option::is_none")]
@@ -522,6 +524,8 @@ pub struct DsProducerDetails {
     pub oracle_creation_statements: Option<String>,
     #[serde(rename = "oracle_revocation_statements", skip_serializing_if = "Option::is_none")]
     pub oracle_revocation_statements: Option<String>,
+    #[serde(rename = "oracle_standby_details", skip_serializing_if = "Option::is_none")]
+    pub oracle_standby_details: Option<Box<models::OracleStandbyDetails>>,
     #[serde(rename = "oracle_wallet_details", skip_serializing_if = "Option::is_none")]
     pub oracle_wallet_details: Option<Box<models::WalletDetails>>,
     #[serde(rename = "organization_id", skip_serializing_if = "Option::is_none")]
@@ -772,6 +776,7 @@ impl DsProducerDetails {
             cluster_mode: None,
             connection_type: None,
             create_sync_url: None,
+            custom_fields: None,
             db_client_id: None,
             db_client_secret: None,
             db_host_name: None,
@@ -919,6 +924,7 @@ impl DsProducerDetails {
             openai_url: None,
             oracle_creation_statements: None,
             oracle_revocation_statements: None,
+            oracle_standby_details: None,
             oracle_wallet_details: None,
             organization_id: None,
             password: None,

@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**activation_date** | Option<**String**> |  | [optional]
-**created** | Option<**String**> |  | [optional]
+**activation_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
+**created** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **description** | Option<**String**> |  | [optional]
-**expiration** | Option<**String**> |  | [optional]
+**expiration** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **github** | Option<[**models::GithubMetadata**](GithubMetadata.md)> |  | [optional]
 **key_id** | Option<**String**> |  | [optional]
-**last_retrieved** | Option<**String**> |  | [optional]
-**location** | Option<[**serde_json::Value**](.md)> |  | [optional]
+**last_retrieved** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
+**location** | Option<**serde_json::Value**> |  | [optional]
 **name** | Option<**String**> |  | [optional]
 **namespace** | Option<**String**> |  | [optional]
 **project** | Option<**String**> |  | [optional]

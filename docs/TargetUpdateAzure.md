@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **client_id** | Option<**String**> | Azure client/application id | [optional]
 **client_secret** | Option<**String**> | Azure client secret | [optional]
 **connection_type** | Option<**String**> | Type of connection [credentials/cloud-identity] | [optional][default to credentials]
+**custom_field** | Option<**std::collections::HashMap<String, String>**> | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2 | [optional]
 **delete_protection** | Option<**String**> | Protection from accidental deletion of this object [true/false] | [optional]
 **description** | Option<**String**> | Description of the object | [optional]
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]

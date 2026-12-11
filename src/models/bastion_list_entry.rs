@@ -32,7 +32,7 @@ pub struct BastionListEntry {
     #[serde(rename = "has_gateway_identity", skip_serializing_if = "Option::is_none")]
     pub has_gateway_identity: Option<bool>,
     #[serde(rename = "last_report", skip_serializing_if = "Option::is_none")]
-    pub last_report: Option<String>,
+    pub last_report: Option<chrono::DateTime<chrono::FixedOffset>>,
 }
 
 impl BastionListEntry {

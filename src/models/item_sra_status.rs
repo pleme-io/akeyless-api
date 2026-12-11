@@ -22,7 +22,7 @@ pub struct ItemSraStatus {
     #[serde(rename = "is_in_use", skip_serializing_if = "Option::is_none")]
     pub is_in_use: Option<bool>,
     #[serde(rename = "last_used_item", skip_serializing_if = "Option::is_none")]
-    pub last_used_item: Option<String>,
+    pub last_used_item: Option<chrono::DateTime<chrono::FixedOffset>>,
 }
 
 impl ItemSraStatus {

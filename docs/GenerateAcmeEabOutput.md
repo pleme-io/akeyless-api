@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**expires_at** | Option<**String**> |  | [optional]
+**expires_at** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **kid** | Option<**String**> |  | [optional]
 **mac_key** | Option<**String**> |  | [optional]
 

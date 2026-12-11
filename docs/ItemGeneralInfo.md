@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **agentic_rules** | Option<[**models::AgenticRules**](AgenticRules.md)> |  | [optional]
+**ai_connector** | Option<**bool**> |  | [optional]
 **cert_issue_details** | Option<[**models::CertificateIssueInfo**](CertificateIssueInfo.md)> |  | [optional]
 **certificate_chain_info** | Option<[**models::CertificateChainInfo**](CertificateChainInfo.md)> |  | [optional]
 **certificate_format** | Option<**String**> |  | [optional]

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ara_enabled** | Option<**bool**> | Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled. | [optional]
+**ara_enabled** | Option<**bool**> | Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item. | [optional]
 **delete_protection** | Option<**String**> | Protection from accidental deletion of this object [true/false] | [optional]
 **description** | Option<**String**> | Description of the object | [optional]
 **eks_access_key_id** | Option<**String**> | Access Key ID | [optional]
@@ -14,13 +14,13 @@ Name | Type | Description | Notes
 **eks_cluster_name** | Option<**String**> | EKS cluster name | [optional]
 **eks_region** | Option<**String**> | Region | [optional][default to us-east-2]
 **eks_secret_access_key** | Option<**String**> | Secret Access Key | [optional]
-**enable_agentic_runtime_authority** | Option<**bool**> | EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias. | [optional]
-**enable_ai_quorum** | Option<**bool**> | Turns on AI Quorum checks for this item. | [optional]
-**input_rule** | Option<**Vec<String>**> | Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout). | [optional]
+**enable_agentic_runtime_authority** | Option<**bool**> | Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item. | [optional]
+**enable_ai_quorum** | Option<**bool**> | Deprecated, use update-item. Turns on AI Quorum checks for this item. | [optional]
+**input_rule** | Option<**Vec<String>**> | Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) | [optional]
 **item_custom_fields** | Option<**std::collections::HashMap<String, String>**> | Additional custom fields to associate with the item | [optional]
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]
 **name** | **String** | Dynamic secret name | 
-**output_rule** | Option<**Vec<String>**> | Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets) | [optional]
+**output_rule** | Option<**Vec<String>**> | Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets) | [optional]
 **producer_encryption_key_name** | Option<**String**> | Dynamic producer encryption key | [optional]
 **secure_access_allow_port_forwading** | Option<**bool**> | Deprecated: old misspelled param, kept for backwards-compatibility. Hidden from help; use secure-access-allow-port-forwarding instead. | [optional]
 **secure_access_allow_port_forwarding** | Option<**bool**> | Enable Port forwarding while using CLI access | [optional]

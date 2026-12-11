@@ -14,6 +14,8 @@ use serde::{Deserialize, Serialize};
 /// OktaTargetDetails : OktaTargetDetails defines details for an Okta target
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct OktaTargetDetails {
+    #[serde(rename = "custom_fields", skip_serializing_if = "Option::is_none")]
+    pub custom_fields: Option<std::collections::HashMap<String, String>>,
     #[serde(rename = "okta_api_token", skip_serializing_if = "Option::is_none")]
     pub okta_api_token: Option<String>,
     #[serde(rename = "okta_url", skip_serializing_if = "Option::is_none")]
@@ -24,6 +26,7 @@ impl OktaTargetDetails {
     /// OktaTargetDetails defines details for an Okta target
     pub fn new() -> OktaTargetDetails {
         OktaTargetDetails {
+            custom_fields: None,
             okta_api_token: None,
             okta_url: None,
         }

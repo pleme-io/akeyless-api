@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **access_key** | Option<**String**> | AliCloud RAM access key secret | [optional]
 **access_key_id** | Option<**String**> | AliCloud RAM access key ID | [optional]
+**custom_field** | Option<**std::collections::HashMap<String, String>**> | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2 | [optional]
 **delete_protection** | Option<**String**> | Protection from accidental deletion of this object [true/false] | [optional]
 **description** | Option<**String**> | Description of the object | [optional]
 **generate_external_id** | Option<**bool**> | A unique auto-generated value used in your AliCloud account when configuring the RAM role trust policy to securely delegate access to Akeyless. Relevant only when using GW cloud ID | [optional]

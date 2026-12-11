@@ -16,7 +16,7 @@ pub struct GetUserEventStatusOutput {
     #[serde(rename = "access_status", skip_serializing_if = "Option::is_none")]
     pub access_status: Option<String>,
     #[serde(rename = "event_created_at", skip_serializing_if = "Option::is_none")]
-    pub event_created_at: Option<String>,
+    pub event_created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
 }

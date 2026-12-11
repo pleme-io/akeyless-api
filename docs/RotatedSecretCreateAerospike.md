@@ -4,14 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ara_enabled** | Option<**bool**> | Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag. | [optional]
+**ara_enabled** | Option<**bool**> | Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item. | [optional]
 **authentication_credentials** | Option<**String**> | The credentials to connect with use-user-creds/use-target-creds | [optional][default to use-user-creds]
 **auto_rotate** | Option<**String**> |  | [optional]
+**custom_field** | Option<**std::collections::HashMap<String, String>**> | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2 | [optional]
 **delete_protection** | Option<**String**> | Protection from accidental deletion of this object [true/false] | [optional]
 **description** | Option<**String**> | Description of the object | [optional]
-**enable_agentic_runtime_authority** | Option<**bool**> | EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working. | [optional]
-**enable_ai_quorum** | Option<**bool**> | Turns on AI Quorum checks for this item. | [optional]
-**input_rule** | Option<**Vec<String>**> | Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) | [optional]
+**enable_agentic_runtime_authority** | Option<**bool**> | Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item. | [optional]
+**enable_ai_quorum** | Option<**bool**> | Deprecated, use update-item. Turns on AI Quorum checks for this item. | [optional]
+**input_rule** | Option<**Vec<String>**> | Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) | [optional]
 **item_custom_fields** | Option<**std::collections::HashMap<String, String>**> | Additional custom fields to associate with the item | [optional]
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]
 **key** | Option<**String**> |  | [optional]
@@ -19,7 +20,7 @@ Name | Type | Description | Notes
 **lock_ttl** | Option<**String**> | Lock TTL in minutes | [optional]
 **max_versions** | Option<**String**> | Set the maximum number of versions, limited by the account settings defaults. | [optional]
 **name** | **String** | Rotated secret name | 
-**output_rule** | Option<**Vec<String>**> | Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets) | [optional]
+**output_rule** | Option<**Vec<String>**> | Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets) | [optional]
 **password_length** | Option<**String**> | The length of the password to be generated | [optional]
 **rotate_on_unlock** | Option<**String**> | Rotate this secret after it is unlocked | [optional]
 **rotated_password** | Option<**String**> | rotated-username password (relevant only for rotator-type=password) | [optional]

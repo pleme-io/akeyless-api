@@ -21,7 +21,7 @@ pub struct RotateKeyOutput {
     #[serde(rename = "new_item_version", skip_serializing_if = "Option::is_none")]
     pub new_item_version: Option<i32>,
     #[serde(rename = "next_rotation_date", skip_serializing_if = "Option::is_none")]
-    pub next_rotation_date: Option<String>,
+    pub next_rotation_date: Option<chrono::DateTime<chrono::FixedOffset>>,
 }
 
 impl RotateKeyOutput {

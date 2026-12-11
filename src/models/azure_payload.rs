@@ -13,6 +13,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AzurePayload {
+    #[serde(rename = "azure_target_id", skip_serializing_if = "Option::is_none")]
+    pub azure_target_id: Option<i64>,
     #[serde(rename = "client", skip_serializing_if = "Option::is_none")]
     pub client: Option<String>,
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
@@ -26,6 +28,7 @@ pub struct AzurePayload {
 impl AzurePayload {
     pub fn new() -> AzurePayload {
         AzurePayload {
+            azure_target_id: None,
             client: None,
             name: None,
             secret: None,

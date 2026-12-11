@@ -13,6 +13,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct WebTargetDetails {
+    #[serde(rename = "custom_fields", skip_serializing_if = "Option::is_none")]
+    pub custom_fields: Option<std::collections::HashMap<String, String>>,
     #[serde(rename = "url", skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
 }
@@ -20,6 +22,7 @@ pub struct WebTargetDetails {
 impl WebTargetDetails {
     pub fn new() -> WebTargetDetails {
         WebTargetDetails {
+            custom_fields: None,
             url: None,
         }
     }

@@ -22,7 +22,7 @@ pub struct InjectorCertificateEvent {
     #[serde(rename = "installation-id", skip_serializing_if = "Option::is_none")]
     pub installation_id: Option<String>,
     #[serde(rename = "not-after", skip_serializing_if = "Option::is_none")]
-    pub not_after: Option<String>,
+    pub not_after: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "threshold", skip_serializing_if = "Option::is_none")]
     pub threshold: Option<String>,
 }

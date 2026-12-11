@@ -39,7 +39,7 @@ pub struct ScimStatus {
     #[serde(rename = "last_write_status", skip_serializing_if = "Option::is_none")]
     pub last_write_status: Option<String>,
     #[serde(rename = "last_write_ts", skip_serializing_if = "Option::is_none")]
-    pub last_write_ts: Option<String>,
+    pub last_write_ts: Option<chrono::DateTime<chrono::FixedOffset>>,
 }
 
 impl ScimStatus {

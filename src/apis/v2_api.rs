@@ -55,6 +55,30 @@ pub enum AccountCustomFieldUpdateError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`ai_connector_add`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_list`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorListError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_remove`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorRemoveError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`alias_details`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -4146,6 +4170,14 @@ pub enum TargetCreateGeminiError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`target_create_generic_acme`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetCreateGenericAcmeError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`target_create_github`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -4518,6 +4550,14 @@ pub enum TargetUpdateGcpError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum TargetUpdateGeminiError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`target_update_generic_acme`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TargetUpdateGenericAcmeError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -5610,6 +5650,117 @@ pub async fn account_custom_field_update(configuration: &configuration::Configur
     } else {
         let content = resp.text().await?;
         let entity: Option<AccountCustomFieldUpdateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add(configuration: &configuration::Configuration, ai_connector_add: models::AiConnectorAdd) -> Result<models::AiConnectorOutput, Error<AiConnectorAddError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add = ai_connector_add;
+
+    let uri_str = format!("{}/ai-connector-add", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_list(configuration: &configuration::Configuration, ai_connector_list: models::AiConnectorList) -> Result<models::ListItemsInPathOutput, Error<AiConnectorListError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_list = ai_connector_list;
+
+    let uri_str = format!("{}/ai-connector-list", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_list);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ListItemsInPathOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ListItemsInPathOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorListError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_remove(configuration: &configuration::Configuration, ai_connector_remove: models::AiConnectorRemove) -> Result<models::AiConnectorOutput, Error<AiConnectorRemoveError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_remove = ai_connector_remove;
+
+    let uri_str = format!("{}/ai-connector-remove", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_remove);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorRemoveError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -24458,6 +24609,43 @@ pub async fn target_create_gemini(configuration: &configuration::Configuration, 
     }
 }
 
+pub async fn target_create_generic_acme(configuration: &configuration::Configuration, target_create_generic_acme: models::TargetCreateGenericAcme) -> Result<models::TargetCreateOutput, Error<TargetCreateGenericAcmeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_create_generic_acme = target_create_generic_acme;
+
+    let uri_str = format!("{}/target-create-acme", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_create_generic_acme);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetCreateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetCreateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetCreateGenericAcmeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn target_create_github(configuration: &configuration::Configuration, target_create_github: models::TargetCreateGithub) -> Result<models::TargetCreateOutput, Error<TargetCreateGithubError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_target_create_github = target_create_github;
@@ -26193,6 +26381,43 @@ pub async fn target_update_gemini(configuration: &configuration::Configuration, 
     } else {
         let content = resp.text().await?;
         let entity: Option<TargetUpdateGeminiError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn target_update_generic_acme(configuration: &configuration::Configuration, target_update_generic_acme: models::TargetUpdateGenericAcme) -> Result<models::TargetUpdateOutput, Error<TargetUpdateGenericAcmeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_target_update_generic_acme = target_update_generic_acme;
+
+    let uri_str = format!("{}/target-update-acme", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_target_update_generic_acme);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TargetUpdateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TargetUpdateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TargetUpdateGenericAcmeError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

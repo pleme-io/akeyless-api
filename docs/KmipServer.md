@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **ca** | Option<**Vec<i32>**> |  | [optional]
 **cas** | Option<[**Vec<models::Kmipca>**](KMIPCA.md)> |  | [optional]
 **certificate** | Option<**Vec<i32>**> |  | [optional]
-**certificate_issue_date** | Option<**String**> |  | [optional]
+**certificate_issue_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **certificate_ttl_in_seconds** | Option<**i64**> |  | [optional]
 **expiration_events** | Option<[**Vec<models::CertificateExpirationEvent>**](CertificateExpirationEvent.md)> |  | [optional]
 **hostname** | Option<**String**> |  | [optional]

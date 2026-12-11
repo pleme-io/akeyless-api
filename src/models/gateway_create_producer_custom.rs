@@ -17,7 +17,7 @@ pub struct GatewayCreateProducerCustom {
     /// Define rotation interval in days
     #[serde(rename = "admin-rotation-interval-days", skip_serializing_if = "Option::is_none")]
     pub admin_rotation_interval_days: Option<i64>,
-    /// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
+    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
     #[serde(rename = "ara-enabled", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<Option<bool>>,
     /// URL of an endpoint that implements /sync/create method, for example https://webhook.example.com/sync/create
@@ -29,13 +29,13 @@ pub struct GatewayCreateProducerCustom {
     /// Should admin credentials be rotated
     #[serde(rename = "enable-admin-rotation", skip_serializing_if = "Option::is_none")]
     pub enable_admin_rotation: Option<bool>,
-    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
     #[serde(rename = "enable-agentic-runtime-authority", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<Option<bool>>,
-    /// Turns on AI Quorum checks for this item.
+    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
     #[serde(rename = "enable-ai-quorum", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<Option<bool>>,
-    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
+    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(rename = "input-rule", skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -47,7 +47,7 @@ pub struct GatewayCreateProducerCustom {
     /// Dynamic secret name
     #[serde(rename = "name")]
     pub name: String,
-    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(rename = "output-rule", skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Secret payload to be sent with each create/revoke webhook request

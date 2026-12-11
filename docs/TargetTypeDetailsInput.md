@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **f5_big_ip_target_details** | Option<[**models::F5BigIpTargetDetails**](F5BigIpTargetDetails.md)> |  | [optional]
 **gcp_target_details** | Option<[**models::GcpTargetDetails**](GcpTargetDetails.md)> |  | [optional]
 **gemini_target_details** | Option<[**models::GeminiTargetDetails**](GeminiTargetDetails.md)> |  | [optional]
+**generic_acme_target_details** | Option<[**models::GenericAcmeTargetDetails**](GenericACMETargetDetails.md)> |  | [optional]
 **github_target_details** | Option<[**models::GithubTargetDetails**](GithubTargetDetails.md)> |  | [optional]
 **gitlab_target_details** | Option<[**models::GitlabTargetDetails**](GitlabTargetDetails.md)> |  | [optional]
 **gke_target_details** | Option<[**models::GkeTargetDetails**](GKETargetDetails.md)> |  | [optional]

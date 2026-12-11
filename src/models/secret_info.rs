@@ -14,19 +14,19 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SecretInfo {
     #[serde(rename = "activation_date", skip_serializing_if = "Option::is_none")]
-    pub activation_date: Option<String>,
+    pub activation_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "created", skip_serializing_if = "Option::is_none")]
-    pub created: Option<String>,
+    pub created: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     #[serde(rename = "expiration", skip_serializing_if = "Option::is_none")]
-    pub expiration: Option<String>,
+    pub expiration: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "github", skip_serializing_if = "Option::is_none")]
     pub github: Option<Box<models::GithubMetadata>>,
     #[serde(rename = "key_id", skip_serializing_if = "Option::is_none")]
     pub key_id: Option<String>,
     #[serde(rename = "last_retrieved", skip_serializing_if = "Option::is_none")]
-    pub last_retrieved: Option<String>,
+    pub last_retrieved: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "location", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub location: Option<Option<serde_json::Value>>,
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]

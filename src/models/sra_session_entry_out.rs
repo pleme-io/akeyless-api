@@ -22,7 +22,7 @@ pub struct SraSessionEntryOut {
     #[serde(rename = "connection_type", skip_serializing_if = "Option::is_none")]
     pub connection_type: Option<String>,
     #[serde(rename = "end_time", skip_serializing_if = "Option::is_none")]
-    pub end_time: Option<String>,
+    pub end_time: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "error_msg", skip_serializing_if = "Option::is_none")]
     pub error_msg: Option<String>,
     #[serde(rename = "gateway_info", skip_serializing_if = "Option::is_none")]
@@ -34,7 +34,7 @@ pub struct SraSessionEntryOut {
     #[serde(rename = "session_id", skip_serializing_if = "Option::is_none")]
     pub session_id: Option<String>,
     #[serde(rename = "start_time", skip_serializing_if = "Option::is_none")]
-    pub start_time: Option<String>,
+    pub start_time: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
     #[serde(rename = "target_host", skip_serializing_if = "Option::is_none")]

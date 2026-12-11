@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **add_tag** | Option<**Vec<String>**> | List of the new tags that will be attached to this item | [optional]
-**ara_enabled** | Option<**bool**> | Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag. | [optional]
+**ara_enabled** | Option<**bool**> | Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item. | [optional]
 **authentication_credentials** | Option<**String**> | The credentials to connect with use-user-creds/use-target-creds | [optional][default to use-user-creds]
 **auto_rotate** | Option<**String**> |  | [optional]
 **delete_protection** | Option<**String**> | Protection from accidental deletion of this object [true/false] | [optional]
 **description** | Option<**String**> | Description of the object | [optional][default to default_metadata]
-**enable_agentic_runtime_authority** | Option<**bool**> | EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working. | [optional]
-**enable_ai_quorum** | Option<**bool**> | Turns on AI Quorum checks for this item. | [optional]
-**input_rule** | Option<**Vec<String>**> | Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) | [optional]
+**enable_agentic_runtime_authority** | Option<**bool**> | Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item. | [optional]
+**enable_ai_quorum** | Option<**bool**> | Deprecated, use update-item. Turns on AI Quorum checks for this item. | [optional]
+**input_rule** | Option<**Vec<String>**> | Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) | [optional]
 **item_custom_fields** | Option<**std::collections::HashMap<String, String>**> | Additional custom fields to associate with the item | [optional]
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]
 **keep_prev_version** | Option<**String**> | Whether to keep previous version [true/false]. If not set, use default according to account settings | [optional]
@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **max_versions** | Option<**String**> | Set the maximum number of versions, limited by the account settings defaults. | [optional]
 **name** | **String** | Rotated secret name | 
 **new_name** | Option<**String**> | New item name | [optional]
-**output_rule** | Option<**Vec<String>**> | Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets) | [optional]
+**output_rule** | Option<**Vec<String>**> | Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets) | [optional]
 **password_length** | Option<**String**> | The length of the password to be generated | [optional]
 **rm_tag** | Option<**Vec<String>**> | List of the existent tags that will be removed from this item | [optional]
 **rotate_on_unlock** | Option<**String**> | Rotate this secret after it is unlocked | [optional]

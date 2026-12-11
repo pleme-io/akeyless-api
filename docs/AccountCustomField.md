@@ -5,10 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **account_id** | Option<**String**> |  | [optional]
-**creation_date** | Option<**String**> |  | [optional]
-**deletion_date** | Option<**String**> |  | [optional]
+**creation_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
+**deletion_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **id** | Option<**i64**> |  | [optional]
-**modification_date** | Option<**String**> |  | [optional]
+**modification_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **name** | Option<**String**> |  | [optional]
 **object** | Option<**String**> |  | [optional]
 **object_type** | Option<**String**> |  | [optional]

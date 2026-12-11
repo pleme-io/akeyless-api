@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **bind_dn** | **String** | Bind DN | 
 **bind_dn_password** | **String** | Bind DN Password | 
 **comment** | Option<**String**> | Deprecated - use description | [optional]
+**custom_field** | Option<**std::collections::HashMap<String, String>**> | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2 | [optional]
 **description** | Option<**String**> | Description of the object | [optional]
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]
 **key** | Option<**String**> | The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used) | [optional]

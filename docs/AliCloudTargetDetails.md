@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **access_key** | Option<**String**> |  | [optional]
 **access_key_id** | Option<**String**> |  | [optional]
+**custom_fields** | Option<**std::collections::HashMap<String, String>**> |  | [optional]
 **gw_cloud_identity_external_id_opt** | Option<[**models::AwsGatewayCloudIdentityExternalIdOpt**](AWSGatewayCloudIdentityExternalIdOpt.md)> |  | [optional]
 **region** | Option<**String**> |  | [optional]
 **session_token** | Option<**String**> |  | [optional]

@@ -13,10 +13,16 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct BastionGlobalConf {
+    /// Access IDs allowed to open a Remote Access session. An empty list allows every caller that passes RBAC
+    #[serde(rename = "allowed_access_ids", skip_serializing_if = "Option::is_none")]
+    pub allowed_access_ids: Option<Vec<String>>,
     #[serde(rename = "allowed_bastion_urls", skip_serializing_if = "Option::is_none")]
     pub allowed_bastion_urls: Option<Vec<String>>,
     #[serde(rename = "allowed_ssh_url", skip_serializing_if = "Option::is_none")]
     pub allowed_ssh_url: Option<String>,
+    /// Access IDs refused a Remote Access session, even when allowed
+    #[serde(rename = "blocked_access_ids", skip_serializing_if = "Option::is_none")]
+    pub blocked_access_ids: Option<Vec<String>>,
     #[serde(rename = "default_session_ttl_minutes", skip_serializing_if = "Option::is_none")]
     pub default_session_ttl_minutes: Option<i64>,
     #[serde(rename = "legacy_signing_alg", skip_serializing_if = "Option::is_none")]
@@ -30,8 +36,10 @@ pub struct BastionGlobalConf {
 impl BastionGlobalConf {
     pub fn new() -> BastionGlobalConf {
         BastionGlobalConf {
+            allowed_access_ids: None,
             allowed_bastion_urls: None,
             allowed_ssh_url: None,
+            blocked_access_ids: None,
             default_session_ttl_minutes: None,
             legacy_signing_alg: None,
             rdp_username_sub_claim: None,

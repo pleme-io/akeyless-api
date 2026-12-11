@@ -13,6 +13,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AgenticRules {
+    #[serde(rename = "allowed_hosts", skip_serializing_if = "Option::is_none")]
+    pub allowed_hosts: Option<Box<models::AraAllowedHosts>>,
     /// Enabled is a pointer so rules persisted before this field existed (nil) keep enforcing, rather than silently switching off.
     #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
@@ -28,6 +30,7 @@ pub struct AgenticRules {
 impl AgenticRules {
     pub fn new() -> AgenticRules {
         AgenticRules {
+            allowed_hosts: None,
             enabled: None,
             input_rules: None,
             output_rules: None,

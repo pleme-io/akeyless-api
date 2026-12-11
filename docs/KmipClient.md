@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **activate_keys_on_creation** | Option<**bool**> |  | [optional]
-**certificate_issue_date** | Option<**String**> |  | [optional]
+**certificate_issue_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **certificate_ttl_in_seconds** | Option<**i64**> |  | [optional]
 **expiration_events** | Option<[**Vec<models::CertificateExpirationEvent>**](CertificateExpirationEvent.md)> |  | [optional]
 **id** | Option<**String**> |  | [optional]

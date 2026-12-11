@@ -17,8 +17,17 @@ pub struct ListItemsOutput {
     pub has_next: Option<bool>,
     #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
     pub items: Option<Vec<models::Item>>,
+    /// KeyDetailsIncluded is set when WithKeyDetails was asked for and served; a server without the option leaves it false.
+    #[serde(rename = "key_details_included", skip_serializing_if = "Option::is_none")]
+    pub key_details_included: Option<bool>,
+    /// KeyDetailsPartial is set when the key details of some keys of this page could not be read: those keys are listed without them.
+    #[serde(rename = "key_details_partial", skip_serializing_if = "Option::is_none")]
+    pub key_details_partial: Option<bool>,
     #[serde(rename = "next_page", skip_serializing_if = "Option::is_none")]
     pub next_page: Option<String>,
+    /// ProtectionKeyNamesPartial is set when WithProtectionKeyName was asked for and the protection keys of some secrets of this page could not be read: those secrets are listed without the name.
+    #[serde(rename = "protection_key_names_partial", skip_serializing_if = "Option::is_none")]
+    pub protection_key_names_partial: Option<bool>,
 }
 
 impl ListItemsOutput {
@@ -26,7 +35,10 @@ impl ListItemsOutput {
         ListItemsOutput {
             has_next: None,
             items: None,
+            key_details_included: None,
+            key_details_partial: None,
             next_page: None,
+            protection_key_names_partial: None,
         }
     }
 }

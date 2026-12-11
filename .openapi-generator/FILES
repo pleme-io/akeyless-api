@@ -22,6 +22,10 @@ docs/AdminsConfigPart.md
 docs/AerospikeTargetDetails.md
 docs/AgenticRule.md
 docs/AgenticRules.md
+docs/AiConnectorAdd.md
+docs/AiConnectorList.md
+docs/AiConnectorOutput.md
+docs/AiConnectorRemove.md
 docs/AiInsightsConfigPart.md
 docs/AiInsightsSetting.md
 docs/AiModelEntry.md
@@ -38,6 +42,7 @@ docs/AllowedClientType.md
 docs/AllowedIpSettings.md
 docs/AnthropicTargetDetails.md
 docs/ApiKeyAccessRules.md
+docs/AraAllowedHosts.md
 docs/ArtifactoryTargetDetails.md
 docs/AssocRoleAuthMethod.md
 docs/AssocTargetItem.md
@@ -660,6 +665,7 @@ docs/GenerateCsr.md
 docs/GenerateCsrOutput.md
 docs/GenerateIntermediateCa.md
 docs/GenerateIntermediateCaOutput.md
+docs/GenericAcmeTargetDetails.md
 docs/GetAccountSettings.md
 docs/GetAccountSettingsCommandOutput.md
 docs/GetAnalyticsData.md
@@ -862,6 +868,7 @@ docs/OktaTargetDetails.md
 docs/OnePasswordMigration.md
 docs/OnePasswordPayload.md
 docs/OpenAiTargetDetails.md
+docs/OracleStandbyDetails.md
 docs/PasswordBreachInfo.md
 docs/PasswordExpirationInfo.md
 docs/PasswordPolicyInfo.md
@@ -1061,6 +1068,7 @@ docs/TargetCreateEks.md
 docs/TargetCreateF5BigIp.md
 docs/TargetCreateGcp.md
 docs/TargetCreateGemini.md
+docs/TargetCreateGenericAcme.md
 docs/TargetCreateGithub.md
 docs/TargetCreateGitlab.md
 docs/TargetCreateGke.md
@@ -1114,6 +1122,7 @@ docs/TargetUpdateEks.md
 docs/TargetUpdateF5BigIp.md
 docs/TargetUpdateGcp.md
 docs/TargetUpdateGemini.md
+docs/TargetUpdateGenericAcme.md
 docs/TargetUpdateGithub.md
 docs/TargetUpdateGitlab.md
 docs/TargetUpdateGke.md
@@ -1332,6 +1341,10 @@ src/models/admins_config_part.rs
 src/models/aerospike_target_details.rs
 src/models/agentic_rule.rs
 src/models/agentic_rules.rs
+src/models/ai_connector_add.rs
+src/models/ai_connector_list.rs
+src/models/ai_connector_output.rs
+src/models/ai_connector_remove.rs
 src/models/ai_insights_config_part.rs
 src/models/ai_insights_setting.rs
 src/models/ai_model_entry.rs
@@ -1348,6 +1361,7 @@ src/models/allowed_client_type.rs
 src/models/allowed_ip_settings.rs
 src/models/anthropic_target_details.rs
 src/models/api_key_access_rules.rs
+src/models/ara_allowed_hosts.rs
 src/models/artifactory_target_details.rs
 src/models/assoc_role_auth_method.rs
 src/models/assoc_target_item.rs
@@ -1970,6 +1984,7 @@ src/models/generate_csr.rs
 src/models/generate_csr_output.rs
 src/models/generate_intermediate_ca.rs
 src/models/generate_intermediate_ca_output.rs
+src/models/generic_acme_target_details.rs
 src/models/get_account_settings.rs
 src/models/get_account_settings_command_output.rs
 src/models/get_analytics_data.rs
@@ -2173,6 +2188,7 @@ src/models/okta_target_details.rs
 src/models/one_password_migration.rs
 src/models/one_password_payload.rs
 src/models/open_ai_target_details.rs
+src/models/oracle_standby_details.rs
 src/models/password_breach_info.rs
 src/models/password_expiration_info.rs
 src/models/password_policy_info.rs
@@ -2372,6 +2388,7 @@ src/models/target_create_eks.rs
 src/models/target_create_f5_big_ip.rs
 src/models/target_create_gcp.rs
 src/models/target_create_gemini.rs
+src/models/target_create_generic_acme.rs
 src/models/target_create_github.rs
 src/models/target_create_gitlab.rs
 src/models/target_create_gke.rs
@@ -2425,6 +2442,7 @@ src/models/target_update_eks.rs
 src/models/target_update_f5_big_ip.rs
 src/models/target_update_gcp.rs
 src/models/target_update_gemini.rs
+src/models/target_update_generic_acme.rs
 src/models/target_update_github.rs
 src/models/target_update_gitlab.rs
 src/models/target_update_gke.rs

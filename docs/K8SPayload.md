@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **ca** | Option<**Vec<i32>**> |  | [optional]
 **client_cert** | Option<**Vec<i32>**> |  | [optional]
 **client_key** | Option<**Vec<i32>**> |  | [optional]
+**k8s_target_id** | Option<**i64**> |  | [optional]
 **namespace** | Option<**String**> |  | [optional]
 **password** | Option<**String**> |  | [optional]
 **server** | Option<**String**> |  | [optional]

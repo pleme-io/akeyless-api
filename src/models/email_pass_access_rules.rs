@@ -26,7 +26,7 @@ pub struct EmailPassAccessRules {
     pub hash_pass: Option<String>,
     /// The last password change date
     #[serde(rename = "last_reset_password", skip_serializing_if = "Option::is_none")]
-    pub last_reset_password: Option<String>,
+    pub last_reset_password: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "mfa_type", skip_serializing_if = "Option::is_none")]
     pub mfa_type: Option<String>,
 }

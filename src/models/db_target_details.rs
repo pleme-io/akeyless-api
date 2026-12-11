@@ -59,6 +59,8 @@ pub struct DbTargetDetails {
     /// (Optional) EnableMTLS defines if mutual TLS will be used to connect to DB
     #[serde(rename = "enable_mtls", skip_serializing_if = "Option::is_none")]
     pub enable_mtls: Option<bool>,
+    #[serde(rename = "oracle_standby_details", skip_serializing_if = "Option::is_none")]
+    pub oracle_standby_details: Option<Box<models::OracleStandbyDetails>>,
     #[serde(rename = "oracle_wallet_details", skip_serializing_if = "Option::is_none")]
     pub oracle_wallet_details: Option<Box<models::WalletDetails>>,
     #[serde(rename = "sf_account", skip_serializing_if = "Option::is_none")]
@@ -97,6 +99,7 @@ impl DbTargetDetails {
             db_tenant_id: None,
             db_user_name: None,
             enable_mtls: None,
+            oracle_standby_details: None,
             oracle_wallet_details: None,
             sf_account: None,
             skip_server_name_validation: None,

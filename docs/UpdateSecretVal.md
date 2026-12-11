@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **accessibility** | Option<**String**> | for personal password manager | [optional][default to regular]
-**custom_field** | Option<**std::collections::HashMap<String, String>**> | For Password Management use, additional fields | [optional]
+**custom_field** | Option<**std::collections::HashMap<String, String>**> | Additional fields, for type 'password' or for a json/key-value format secret | [optional]
 **format** | Option<**String**> | Secret format [text/json/key-value] (relevant only for type 'generic') | [optional][default to text]
 **inject_url** | Option<**Vec<String>**> | For Password Management use, reflect the website context | [optional]
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]

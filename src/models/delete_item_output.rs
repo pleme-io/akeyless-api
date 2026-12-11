@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DeleteItemOutput {
     #[serde(rename = "deletion_date", skip_serializing_if = "Option::is_none")]
-    pub deletion_date: Option<String>,
+    pub deletion_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "item_id", skip_serializing_if = "Option::is_none")]
     pub item_id: Option<i64>,
     #[serde(rename = "item_name", skip_serializing_if = "Option::is_none")]

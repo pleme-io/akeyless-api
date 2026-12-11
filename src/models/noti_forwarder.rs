@@ -23,7 +23,7 @@ pub struct NotiForwarder {
     #[serde(rename = "comment", skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
     #[serde(rename = "creation_date", skip_serializing_if = "Option::is_none")]
-    pub creation_date: Option<String>,
+    pub creation_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "endpoint", skip_serializing_if = "Option::is_none")]
     pub endpoint: Option<String>,
     #[serde(rename = "event_types", skip_serializing_if = "Option::is_none")]
@@ -37,7 +37,7 @@ pub struct NotiForwarder {
     #[serde(rename = "last_version", skip_serializing_if = "Option::is_none")]
     pub last_version: Option<i32>,
     #[serde(rename = "modification_date", skip_serializing_if = "Option::is_none")]
-    pub modification_date: Option<String>,
+    pub modification_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "noti_forwarder_id", skip_serializing_if = "Option::is_none")]
     pub noti_forwarder_id: Option<i64>,
     #[serde(rename = "noti_forwarder_name", skip_serializing_if = "Option::is_none")]

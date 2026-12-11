@@ -4,19 +4,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**access_date** | Option<**String**> |  | [optional]
+**access_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **access_date_display** | Option<**String**> |  | [optional]
 **access_request_status** | Option<**String**> |  | [optional]
-**attributes** | Option<[**std::collections::HashMap<String, serde_json::Value>**](serde_json::Value.md)> | this is not \"omitempty\" since an empty value causes no update while an empty map will clear the attributes | [optional]
+**attributes** | Option<**std::collections::HashMap<String, serde_json::Value>**> | this is not \"omitempty\" since an empty value causes no update while an empty map will clear the attributes | [optional]
 **client_permissions** | Option<**Vec<String>**> |  | [optional]
 **comment** | Option<**String**> |  | [optional]
-**creation_date** | Option<**String**> |  | [optional]
+**creation_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **delete_protection** | Option<**bool**> |  | [optional]
 **is_access_request_enabled** | Option<**bool**> |  | [optional]
 **last_access_request_status** | Option<**String**> |  | [optional]
 **last_version** | Option<**i32**> |  | [optional]
 **locking_info** | Option<[**models::LockingInfo**](LockingInfo.md)> |  | [optional]
-**modification_date** | Option<**String**> |  | [optional]
+**modification_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **parent_target_name** | Option<**String**> |  | [optional]
 **protection_key_name** | Option<**String**> |  | [optional]
 **target_details** | Option<**String**> |  | [optional]

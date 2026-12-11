@@ -16,7 +16,7 @@ pub struct UpdateSecretVal {
     /// for personal password manager
     #[serde(rename = "accessibility", skip_serializing_if = "Option::is_none")]
     pub accessibility: Option<String>,
-    /// For Password Management use, additional fields
+    /// Additional fields, for type 'password' or for a json/key-value format secret
     #[serde(rename = "custom-field", skip_serializing_if = "Option::is_none")]
     pub custom_field: Option<std::collections::HashMap<String, String>>,
     /// Secret format [text/json/key-value] (relevant only for type 'generic')

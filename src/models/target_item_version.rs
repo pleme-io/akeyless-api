@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TargetItemVersion {
     #[serde(rename = "access_date", skip_serializing_if = "Option::is_none")]
-    pub access_date: Option<String>,
+    pub access_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "access_date_display", skip_serializing_if = "Option::is_none")]
     pub access_date_display: Option<String>,
     #[serde(rename = "access_id", skip_serializing_if = "Option::is_none")]
@@ -22,18 +22,18 @@ pub struct TargetItemVersion {
     #[serde(rename = "certificate_version_info", skip_serializing_if = "Option::is_none")]
     pub certificate_version_info: Option<Box<models::CertificateVersionInfo>>,
     #[serde(rename = "creation_date", skip_serializing_if = "Option::is_none")]
-    pub creation_date: Option<String>,
+    pub creation_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "customer_fragment_id", skip_serializing_if = "Option::is_none")]
     pub customer_fragment_id: Option<String>,
     #[serde(rename = "deletion_date", skip_serializing_if = "Option::is_none")]
-    pub deletion_date: Option<String>,
+    pub deletion_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     /// ItemState defines the different states an Item can be in
     #[serde(rename = "item_version_state", skip_serializing_if = "Option::is_none")]
     pub item_version_state: Option<String>,
     #[serde(rename = "latest_version", skip_serializing_if = "Option::is_none")]
     pub latest_version: Option<bool>,
     #[serde(rename = "modification_date", skip_serializing_if = "Option::is_none")]
-    pub modification_date: Option<String>,
+    pub modification_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "protection_key_name", skip_serializing_if = "Option::is_none")]
     pub protection_key_name: Option<String>,
     #[serde(rename = "target_name", skip_serializing_if = "Option::is_none")]

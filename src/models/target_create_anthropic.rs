@@ -20,6 +20,9 @@ pub struct TargetCreateAnthropic {
     /// API key for Anthropic
     #[serde(rename = "api-key", skip_serializing_if = "Option::is_none")]
     pub api_key: Option<String>,
+    /// Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity
+    #[serde(rename = "compliance-key", skip_serializing_if = "Option::is_none")]
+    pub compliance_key: Option<String>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
@@ -62,7 +65,7 @@ pub struct TargetCreateAnthropic {
     /// Federation rule ID (fdrl_...), required with use-gw-cloud-identity
     #[serde(rename = "wif-federation-rule-id", skip_serializing_if = "Option::is_none")]
     pub wif_federation_rule_id: Option<String>,
-    /// Where the Gateway reads its identity token: file (default), gcp, aws or azure
+    /// Where the Gateway reads its identity token: file (default), kubernetes, gcp, aws or azure
     #[serde(rename = "wif-identity-token-source", skip_serializing_if = "Option::is_none")]
     pub wif_identity_token_source: Option<String>,
     /// Anthropic organization ID (UUID), required with use-gw-cloud-identity
@@ -82,6 +85,7 @@ impl TargetCreateAnthropic {
         TargetCreateAnthropic {
             anthropic_url: None,
             api_key: None,
+            compliance_key: None,
             delete_protection: None,
             description: None,
             json: None,

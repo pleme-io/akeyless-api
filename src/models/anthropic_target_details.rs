@@ -18,6 +18,9 @@ pub struct AnthropicTargetDetails {
     pub anthropic_url: Option<String>,
     #[serde(rename = "api_key", skip_serializing_if = "Option::is_none")]
     pub api_key: Option<String>,
+    /// ComplianceKey is an optional Compliance key (sk-ant-api01-...) created in claude.ai > Organization settings > API. It is a second credential next to the API key or the Gateway Cloud Identity, never a replacement: the ISI scanner reads the Compliance API with it. Allowed in both credential modes.
+    #[serde(rename = "compliance_key", skip_serializing_if = "Option::is_none")]
+    pub compliance_key: Option<String>,
     /// UseGatewayCloudIdentity authenticates with Anthropic Workload Identity Federation instead of ApiKey: the Gateway exchanges its own identity token for a short-lived Anthropic access token. ApiKey must be empty. See go/src/targets/llm/anthropic_wif_client.go.
     #[serde(rename = "use_gw_cloud_identity", skip_serializing_if = "Option::is_none")]
     pub use_gw_cloud_identity: Option<bool>,
@@ -27,7 +30,7 @@ pub struct AnthropicTargetDetails {
     /// WIFFederationRuleID is the federation rule ID (fdrl_...).
     #[serde(rename = "wif_federation_rule_id", skip_serializing_if = "Option::is_none")]
     pub wif_federation_rule_id: Option<String>,
-    /// WIFIdentityTokenSource selects where the Gateway takes its identity token: file (default, projected Kubernetes or SPIFFE token), gcp (Google Cloud metadata server), aws (STS web identity token) or azure (Microsoft Entra ID).
+    /// WIFIdentityTokenSource selects where the Gateway takes its identity token: file (default, projected Kubernetes or SPIFFE token), kubernetes (TokenRequest for the Gateway's own service account), gcp (Google Cloud metadata server), aws (STS web identity token) or azure (Microsoft Entra ID).
     #[serde(rename = "wif_identity_token_source", skip_serializing_if = "Option::is_none")]
     pub wif_identity_token_source: Option<String>,
     /// WIFOrganizationID is the UUID of the Anthropic organization.
@@ -47,6 +50,7 @@ impl AnthropicTargetDetails {
         AnthropicTargetDetails {
             anthropic_url: None,
             api_key: None,
+            compliance_key: None,
             use_gw_cloud_identity: None,
             wif_azure_audience: None,
             wif_federation_rule_id: None,

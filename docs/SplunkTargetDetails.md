@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **audience** | Option<**String**> | Token audience | [optional]
 **auth_mode** | Option<**String**> | Authentication mode: \"username\" or \"token\" | [optional]
+**custom_fields** | Option<**std::collections::HashMap<String, String>**> |  | [optional]
 **password** | Option<**String**> |  | [optional]
 **splunk_payload** | Option<[**models::SplunkPayload**](SplunkPayload.md)> |  | [optional]
 **splunk_url** | Option<**String**> | Splunk server URL | [optional]

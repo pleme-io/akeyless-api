@@ -17,6 +17,8 @@ pub struct AliCloudTargetDetails {
     pub access_key: Option<String>,
     #[serde(rename = "access_key_id", skip_serializing_if = "Option::is_none")]
     pub access_key_id: Option<String>,
+    #[serde(rename = "custom_fields", skip_serializing_if = "Option::is_none")]
+    pub custom_fields: Option<std::collections::HashMap<String, String>>,
     #[serde(rename = "gw_cloud_identity_external_id_opt", skip_serializing_if = "Option::is_none")]
     pub gw_cloud_identity_external_id_opt: Option<Box<models::AwsGatewayCloudIdentityExternalIdOpt>>,
     #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
@@ -32,6 +34,7 @@ impl AliCloudTargetDetails {
         AliCloudTargetDetails {
             access_key: None,
             access_key_id: None,
+            custom_fields: None,
             gw_cloud_identity_external_id_opt: None,
             region: None,
             session_token: None,

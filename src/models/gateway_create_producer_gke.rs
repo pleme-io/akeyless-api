@@ -14,16 +14,16 @@ use serde::{Deserialize, Serialize};
 /// GatewayCreateProducerGke : gatewayCreateProducerGke is a command that creates gke producer [Deprecated: Use dynamic-secret-create-gke command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GatewayCreateProducerGke {
-    /// Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
+    /// Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
     #[serde(rename = "ara-enabled", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub ara_enabled: Option<Option<bool>>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
-    /// EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+    /// Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
     #[serde(rename = "enable-agentic-runtime-authority", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub enable_agentic_runtime_authority: Option<Option<bool>>,
-    /// Turns on AI Quorum checks for this item.
+    /// Deprecated, use update-item. Turns on AI Quorum checks for this item.
     #[serde(rename = "enable-ai-quorum", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub enable_ai_quorum: Option<Option<bool>>,
     /// GKE Service Account key file path
@@ -41,7 +41,7 @@ pub struct GatewayCreateProducerGke {
     /// GKE service account email
     #[serde(rename = "gke-service-account-email", skip_serializing_if = "Option::is_none")]
     pub gke_service_account_email: Option<String>,
-    /// Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
+    /// Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     #[serde(rename = "input-rule", skip_serializing_if = "Option::is_none")]
     pub input_rule: Option<Vec<String>>,
     /// Additional custom fields to associate with the item
@@ -53,18 +53,18 @@ pub struct GatewayCreateProducerGke {
     /// Dynamic secret name
     #[serde(rename = "name")]
     pub name: String,
-    /// Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    /// Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     #[serde(rename = "output-rule", skip_serializing_if = "Option::is_none")]
     pub output_rule: Option<Vec<String>>,
     /// Dynamic producer encryption key
     #[serde(rename = "producer-encryption-key-name", skip_serializing_if = "Option::is_none")]
     pub producer_encryption_key_name: Option<String>,
     /// Deprecated: old misspelled param, kept for backwards-compatibility. Hidden from help; use secure-access-allow-port-forwarding instead.
-    #[serde(rename = "secure-access-allow-port-forwading", skip_serializing_if = "Option::is_none")]
-    pub secure_access_allow_port_forwading: Option<bool>,
+    #[serde(rename = "secure-access-allow-port-forwading", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_allow_port_forwading: Option<Option<bool>>,
     /// Enable Port forwarding while using CLI access
-    #[serde(rename = "secure-access-allow-port-forwarding", skip_serializing_if = "Option::is_none")]
-    pub secure_access_allow_port_forwarding: Option<bool>,
+    #[serde(rename = "secure-access-allow-port-forwarding", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub secure_access_allow_port_forwarding: Option<Option<bool>>,
     /// Deprecated. use secure-access-certificate-issuer
     #[serde(rename = "secure-access-bastion-issuer", skip_serializing_if = "Option::is_none")]
     pub secure_access_bastion_issuer: Option<String>,

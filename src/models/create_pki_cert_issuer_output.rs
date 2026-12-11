@@ -15,12 +15,15 @@ use serde::{Deserialize, Serialize};
 pub struct CreatePkiCertIssuerOutput {
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    #[serde(rename = "ra_key_name", skip_serializing_if = "Option::is_none")]
+    pub ra_key_name: Option<String>,
 }
 
 impl CreatePkiCertIssuerOutput {
     pub fn new() -> CreatePkiCertIssuerOutput {
         CreatePkiCertIssuerOutput {
             name: None,
+            ra_key_name: None,
         }
     }
 }

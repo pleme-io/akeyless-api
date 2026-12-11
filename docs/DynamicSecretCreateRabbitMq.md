@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ara_enabled** | Option<**bool**> | Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled. | [optional]
+**ara_enabled** | Option<**bool**> | Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item. | [optional]
 **delete_protection** | Option<**String**> | Protection from accidental deletion of this object [true/false] | [optional]
 **description** | Option<**String**> | Description of the object | [optional]
-**enable_agentic_runtime_authority** | Option<**bool**> | EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias. | [optional]
-**enable_ai_quorum** | Option<**bool**> | Turns on AI Quorum checks for this item. | [optional]
-**input_rule** | Option<**Vec<String>**> | Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout). | [optional]
+**enable_agentic_runtime_authority** | Option<**bool**> | Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item. | [optional]
+**enable_ai_quorum** | Option<**bool**> | Deprecated, use update-item. Turns on AI Quorum checks for this item. | [optional]
+**input_rule** | Option<**Vec<String>**> | Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) | [optional]
 **item_custom_fields** | Option<**std::collections::HashMap<String, String>**> | Additional custom fields to associate with the item | [optional]
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]
 **name** | **String** | Dynamic secret name | 
-**output_rule** | Option<**Vec<String>**> | Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets) | [optional]
+**output_rule** | Option<**Vec<String>**> | Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets) | [optional]
 **password_length** | Option<**String**> | The length of the password to be generated | [optional]
 **producer_encryption_key_name** | Option<**String**> | Dynamic producer encryption key | [optional]
 **rabbitmq_admin_pwd** | Option<**String**> | RabbitMQ Admin password | [optional]

@@ -14,6 +14,8 @@ use serde::{Deserialize, Serialize};
 /// HashiVaultTargetDetails : HashiVaultTargetDetails
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct HashiVaultTargetDetails {
+    #[serde(rename = "custom_fields", skip_serializing_if = "Option::is_none")]
+    pub custom_fields: Option<std::collections::HashMap<String, String>>,
     #[serde(rename = "vault_namespaces", skip_serializing_if = "Option::is_none")]
     pub vault_namespaces: Option<String>,
     #[serde(rename = "vault_token", skip_serializing_if = "Option::is_none")]
@@ -26,6 +28,7 @@ impl HashiVaultTargetDetails {
     /// HashiVaultTargetDetails
     pub fn new() -> HashiVaultTargetDetails {
         HashiVaultTargetDetails {
+            custom_fields: None,
             vault_namespaces: None,
             vault_token: None,
             vault_url: None,

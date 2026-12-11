@@ -14,6 +14,8 @@ use serde::{Deserialize, Serialize};
 /// F5BigIpTargetDetails : F5BigIpTargetDetails defines details related to connecting to an F5 BIG-IP appliance
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct F5BigIpTargetDetails {
+    #[serde(rename = "custom_fields", skip_serializing_if = "Option::is_none")]
+    pub custom_fields: Option<std::collections::HashMap<String, String>>,
     /// F5 password
     #[serde(rename = "password", skip_serializing_if = "Option::is_none")]
     pub password: Option<String>,
@@ -29,6 +31,7 @@ impl F5BigIpTargetDetails {
     /// F5BigIpTargetDetails defines details related to connecting to an F5 BIG-IP appliance
     pub fn new() -> F5BigIpTargetDetails {
         F5BigIpTargetDetails {
+            custom_fields: None,
             password: None,
             url: None,
             username: None,

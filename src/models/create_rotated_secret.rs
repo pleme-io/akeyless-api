@@ -82,7 +82,7 @@ pub struct CreateRotatedSecret {
     /// The length of the password to be generated
     #[serde(rename = "password-length", skip_serializing_if = "Option::is_none")]
     pub password_length: Option<String>,
-    /// StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.
+    /// Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
     #[serde(rename = "rotate-after-disconnect", skip_serializing_if = "Option::is_none")]
     pub rotate_after_disconnect: Option<String>,
     /// Rotate this secret after it is unlocked

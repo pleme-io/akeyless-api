@@ -53,6 +53,8 @@ pub struct TargetTypeDetailsInput {
     pub gcp_target_details: Option<Box<models::GcpTargetDetails>>,
     #[serde(rename = "gemini_target_details", skip_serializing_if = "Option::is_none")]
     pub gemini_target_details: Option<Box<models::GeminiTargetDetails>>,
+    #[serde(rename = "generic_acme_target_details", skip_serializing_if = "Option::is_none")]
+    pub generic_acme_target_details: Option<Box<models::GenericAcmeTargetDetails>>,
     #[serde(rename = "github_target_details", skip_serializing_if = "Option::is_none")]
     pub github_target_details: Option<Box<models::GithubTargetDetails>>,
     #[serde(rename = "gitlab_target_details", skip_serializing_if = "Option::is_none")]
@@ -132,6 +134,7 @@ impl TargetTypeDetailsInput {
             f5_big_ip_target_details: None,
             gcp_target_details: None,
             gemini_target_details: None,
+            generic_acme_target_details: None,
             github_target_details: None,
             gitlab_target_details: None,
             gke_target_details: None,

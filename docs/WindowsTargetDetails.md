@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **certificate** | Option<**String**> |  | [optional]
 **connection_type** | Option<**String**> |  | [optional]
+**custom_fields** | Option<**std::collections::HashMap<String, String>**> |  | [optional]
 **domain_name** | Option<**String**> |  | [optional]
 **hostname** | Option<**String**> |  | [optional]
 **password** | Option<**String**> |  | [optional]

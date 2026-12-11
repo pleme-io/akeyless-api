@@ -19,7 +19,10 @@ pub struct ListItems {
     /// Filter by item name/username/website or part of it
     #[serde(rename = "advanced-filter", skip_serializing_if = "Option::is_none")]
     pub advanced_filter: Option<String>,
-    /// Filter by items with ARA functionality enabled
+    /// Filter by items that are AI connectors. Folders under the path are still listed. An older gateway or SaaS ignores it and returns the unfiltered list, which --minimal-view cannot reveal because it omits the marker.
+    #[serde(rename = "ai-connector-only", skip_serializing_if = "Option::is_none")]
+    pub ai_connector_only: Option<bool>,
+    /// Filter by AI connectors that an ARA rule lets the caller use
     #[serde(rename = "ara-only", skip_serializing_if = "Option::is_none")]
     pub ara_only: Option<bool>,
     /// Retrieve all items using pagination, when disabled retrieving only first 1000 items
@@ -49,6 +52,7 @@ pub struct ListItems {
     /// Filter by items with SRA functionality enabled
     #[serde(rename = "sra-only", skip_serializing_if = "Option::is_none")]
     pub sra_only: Option<bool>,
+    /// The item sub types to filter by: generic, password, file, a dynamic secret type (e.g. aws, mysql) or a rotated secret target type. Items match when any value matches. A rotated secret on a linked target matches linked, not its parent target type.
     #[serde(rename = "sub-types", skip_serializing_if = "Option::is_none")]
     pub sub_types: Option<Vec<String>>,
     /// Filter by item tag
@@ -70,6 +74,7 @@ impl ListItems {
         ListItems {
             accessibility: None,
             advanced_filter: None,
+            ai_connector_only: None,
             ara_only: None,
             auto_pagination: None,
             current_folder: None,

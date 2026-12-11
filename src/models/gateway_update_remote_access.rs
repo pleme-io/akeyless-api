@@ -14,12 +14,30 @@ use serde::{Deserialize, Serialize};
 /// GatewayUpdateRemoteAccess : gatewayUpdateRemoteAccess is a command that update remote access config
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GatewayUpdateRemoteAccess {
+    /// Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts [true/false]
+    #[serde(rename = "allow-agent-forwarding", skip_serializing_if = "Option::is_none")]
+    pub allow_agent_forwarding: Option<String>,
+    /// Allow SSH port forwarding through the bastion [true/false]
+    #[serde(rename = "allow-port-forwarding", skip_serializing_if = "Option::is_none")]
+    pub allow_port_forwarding: Option<String>,
+    /// Access ID allowed to open Remote Access sessions. Repeat the flag to list several. When the list is not empty, only the listed access IDs can connect. Pass an empty value to clear the list
+    #[serde(rename = "allowed-access-ids", skip_serializing_if = "Option::is_none")]
+    pub allowed_access_ids: Option<Vec<String>>,
     /// Specify a valid SSH-URL to tunnel to SSH session
     #[serde(rename = "allowed-ssh-url", skip_serializing_if = "Option::is_none")]
     pub allowed_ssh_url: Option<String>,
     /// List of valid URLs to redirect from the Portal back to the remote access server (in a comma-delimited list)
     #[serde(rename = "allowed-urls", skip_serializing_if = "Option::is_none")]
     pub allowed_urls: Option<String>,
+    /// Access ID refused Remote Access sessions, even when allowed. Repeat the flag to list several. Pass an empty value to clear the list
+    #[serde(rename = "blocked-access-ids", skip_serializing_if = "Option::is_none")]
+    pub blocked_access_ids: Option<Vec<String>>,
+    /// Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts [true/false]
+    #[serde(rename = "capture-keystrokes", skip_serializing_if = "Option::is_none")]
+    pub capture_keystrokes: Option<String>,
+    /// Include the target's terminal output in SSH session logs. When set to false, only executed commands are recorded [true/false]
+    #[serde(rename = "capture-output", skip_serializing_if = "Option::is_none")]
+    pub capture_output: Option<String>,
     /// Default session TTL in minutes
     #[serde(rename = "default-session-ttl-minutes", skip_serializing_if = "Option::is_none")]
     pub default_session_ttl_minutes: Option<String>,
@@ -38,6 +56,12 @@ pub struct GatewayUpdateRemoteAccess {
     /// Signs SSH certificates using legacy ssh-rsa-cert-01@openssh.com signing algorithm [true/false]
     #[serde(rename = "legacy-ssh-algorithm", skip_serializing_if = "Option::is_none")]
     pub legacy_ssh_algorithm: Option<String>,
+    /// An additional RE2 regular expression for redacting values from SSH session logs. Repeat the flag to add more patterns, or pass an empty value to remove all custom patterns
+    #[serde(rename = "mask-patterns", skip_serializing_if = "Option::is_none")]
+    pub mask_patterns: Option<Vec<String>>,
+    /// Redact values that match known secret formats in SSH session logs, replacing them with [masked] [true/false]
+    #[serde(rename = "mask-secrets", skip_serializing_if = "Option::is_none")]
+    pub mask_secrets: Option<String>,
     /// Specify the usernameSubClaim that exists inside the IDP JWT, e.g. email
     #[serde(rename = "rdp-target-configuration", skip_serializing_if = "Option::is_none")]
     pub rdp_target_configuration: Option<String>,
@@ -56,14 +80,22 @@ impl GatewayUpdateRemoteAccess {
     /// gatewayUpdateRemoteAccess is a command that update remote access config
     pub fn new() -> GatewayUpdateRemoteAccess {
         GatewayUpdateRemoteAccess {
+            allow_agent_forwarding: None,
+            allow_port_forwarding: None,
+            allowed_access_ids: None,
             allowed_ssh_url: None,
             allowed_urls: None,
+            blocked_access_ids: None,
+            capture_keystrokes: None,
+            capture_output: None,
             default_session_ttl_minutes: None,
             hide_session_recording: None,
             json: None,
             kexalgs: None,
             keyboard_layout: None,
             legacy_ssh_algorithm: None,
+            mask_patterns: None,
+            mask_secrets: None,
             rdp_target_configuration: None,
             ssh_target_configuration: None,
             token: None,

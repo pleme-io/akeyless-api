@@ -16,19 +16,19 @@ pub struct KmipcaListEntry {
     #[serde(rename = "certificate", skip_serializing_if = "Option::is_none")]
     pub certificate: Option<Vec<i32>>,
     #[serde(rename = "certificate_issue_date", skip_serializing_if = "Option::is_none")]
-    pub certificate_issue_date: Option<String>,
+    pub certificate_issue_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "certificate_ttl_in_seconds", skip_serializing_if = "Option::is_none")]
     pub certificate_ttl_in_seconds: Option<i64>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<String>,
+    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
     #[serde(rename = "issued_client_count", skip_serializing_if = "Option::is_none")]
     pub issued_client_count: Option<i64>,
     #[serde(rename = "not_after", skip_serializing_if = "Option::is_none")]
-    pub not_after: Option<String>,
+    pub not_after: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "not_before", skip_serializing_if = "Option::is_none")]
-    pub not_before: Option<String>,
+    pub not_before: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
     pub state: Option<String>,
 }

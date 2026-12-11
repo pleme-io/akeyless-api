@@ -16,7 +16,7 @@ pub struct GetGroupOutput {
     #[serde(rename = "account_id", skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
     #[serde(rename = "creation_date", skip_serializing_if = "Option::is_none")]
-    pub creation_date: Option<String>,
+    pub creation_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     /// GrantedRoles are the roles a member of this group gets at login, through the group's akeyless_groups claim. Read-only, and filled only for the SCIM bearer that owns the group: a group name on its own says nothing about the access it carries, which is what a reviewer certifying the entitlement has to judge.
@@ -34,7 +34,7 @@ pub struct GetGroupOutput {
     #[serde(rename = "is_subclaims_with_operator", skip_serializing_if = "Option::is_none")]
     pub is_subclaims_with_operator: Option<bool>,
     #[serde(rename = "modification_date", skip_serializing_if = "Option::is_none")]
-    pub modification_date: Option<String>,
+    pub modification_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "scim_external_id", skip_serializing_if = "Option::is_none")]
     pub scim_external_id: Option<String>,
     #[serde(rename = "scim_managed", skip_serializing_if = "Option::is_none")]

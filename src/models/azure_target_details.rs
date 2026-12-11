@@ -31,8 +31,10 @@ pub struct AzureTargetDetails {
     pub azure_username: Option<String>,
     #[serde(rename = "connection_type", skip_serializing_if = "Option::is_none")]
     pub connection_type: Option<String>,
+    #[serde(rename = "custom_fields", skip_serializing_if = "Option::is_none")]
+    pub custom_fields: Option<std::collections::HashMap<String, String>>,
     #[serde(rename = "expiration_date", skip_serializing_if = "Option::is_none")]
-    pub expiration_date: Option<String>,
+    pub expiration_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "grace_rotated_secret_key", skip_serializing_if = "Option::is_none")]
     pub grace_rotated_secret_key: Option<String>,
     #[serde(rename = "use_gw_cloud_identity", skip_serializing_if = "Option::is_none")]
@@ -51,6 +53,7 @@ impl AzureTargetDetails {
             azure_tenant_id: None,
             azure_username: None,
             connection_type: None,
+            custom_fields: None,
             expiration_date: None,
             grace_rotated_secret_key: None,
             use_gw_cloud_identity: None,

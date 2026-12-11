@@ -16,6 +16,8 @@ pub struct SshTargetDetails {
     /// AuthType is a non-secret auth indication (password | private_key). Prefer Target.Attributes[auth_type] for list responses; this field may be populated on get-target-details for convenience.
     #[serde(rename = "auth_type", skip_serializing_if = "Option::is_none")]
     pub auth_type: Option<String>,
+    #[serde(rename = "custom_fields", skip_serializing_if = "Option::is_none")]
+    pub custom_fields: Option<std::collections::HashMap<String, String>>,
     #[serde(rename = "host", skip_serializing_if = "Option::is_none")]
     pub host: Option<String>,
     #[serde(rename = "password", skip_serializing_if = "Option::is_none")]
@@ -34,6 +36,7 @@ impl SshTargetDetails {
     pub fn new() -> SshTargetDetails {
         SshTargetDetails {
             auth_type: None,
+            custom_fields: None,
             host: None,
             password: None,
             port: None,

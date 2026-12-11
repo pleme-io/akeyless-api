@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 **metadata** | Option<**String**> | Deprecated - use description | [optional]
 **name** | **String** | Secret name | 
 **password_length** | Option<**String**> | The length of the password to be generated | [optional]
-**rotate_after_disconnect** | Option<**String**> | StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect. | [optional]
+**rotate_after_disconnect** | Option<**String**> | Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay] | [optional]
 **rotate_on_unlock** | Option<**String**> | Rotate this secret after it is unlocked | [optional]
 **rotated_password** | Option<**String**> | rotated-username password (relevant only for rotator-type=password) | [optional]
 **rotated_username** | Option<**String**> | username to be rotated, if selected use-self-creds at rotator-creds-type, this username will try to rotate it's own password, if use-target-creds is selected, target credentials will be use to rotate the rotated-password (relevant only for rotator-type=password) | [optional]

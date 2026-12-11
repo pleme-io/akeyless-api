@@ -14,6 +14,9 @@ use serde::{Deserialize, Serialize};
 /// TargetCreateF5BigIp : targetCreateF5BigIp is a command that creates a new f5-big-ip target
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TargetCreateF5BigIp {
+    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(rename = "custom-field", skip_serializing_if = "Option::is_none")]
+    pub custom_field: Option<std::collections::HashMap<String, String>>,
     /// Protection from accidental deletion of this object [true/false]
     #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<String>,
@@ -61,6 +64,7 @@ impl TargetCreateF5BigIp {
     /// targetCreateF5BigIp is a command that creates a new f5-big-ip target
     pub fn new(name: String, url: String, username: String) -> TargetCreateF5BigIp {
         TargetCreateF5BigIp {
+            custom_field: None,
             delete_protection: None,
             description: None,
             json: None,

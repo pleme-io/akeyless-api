@@ -20,6 +20,9 @@ pub struct UpdateWindowsTarget {
     /// Type of connection to Windows Server [credentials/parent-target]
     #[serde(rename = "connection-type", skip_serializing_if = "Option::is_none")]
     pub connection_type: Option<String>,
+    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(rename = "custom-field", skip_serializing_if = "Option::is_none")]
+    pub custom_field: Option<std::collections::HashMap<String, String>>,
     /// Description of the object
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
@@ -88,6 +91,7 @@ impl UpdateWindowsTarget {
         UpdateWindowsTarget {
             certificate: None,
             connection_type: None,
+            custom_field: None,
             description: None,
             domain: None,
             hostname,

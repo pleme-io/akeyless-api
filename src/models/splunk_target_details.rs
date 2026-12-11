@@ -20,6 +20,8 @@ pub struct SplunkTargetDetails {
     /// Authentication mode: \"username\" or \"token\"
     #[serde(rename = "auth_mode", skip_serializing_if = "Option::is_none")]
     pub auth_mode: Option<String>,
+    #[serde(rename = "custom_fields", skip_serializing_if = "Option::is_none")]
+    pub custom_fields: Option<std::collections::HashMap<String, String>>,
     #[serde(rename = "password", skip_serializing_if = "Option::is_none")]
     pub password: Option<String>,
     #[serde(rename = "splunk_payload", skip_serializing_if = "Option::is_none")]
@@ -47,6 +49,7 @@ impl SplunkTargetDetails {
         SplunkTargetDetails {
             audience: None,
             auth_mode: None,
+            custom_fields: None,
             password: None,
             splunk_payload: None,
             splunk_url: None,

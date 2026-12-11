@@ -35,7 +35,12 @@ Name | Type | Description | Notes
 **mongodb_uri_options** | Option<**String**> | MongoDB server URI options | [optional]
 **name** | **String** | Target name | 
 **new_name** | Option<**String**> | New target name | [optional]
+**oracle_failover_timeout** | Option<**i64**> | Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host. | [optional]
 **oracle_service_name** | Option<**String**> | Oracle db service name | [optional]
+**oracle_standby_host** | Option<**String**> | Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby. | [optional]
+**oracle_standby_port** | Option<**String**> |  | [optional][default to the primary port). Requires --oracle-standby-host.]
+**oracle_standby_remove** | Option<**bool**> | Remove the standby and return the target to Single Host mode (update only). | [optional]
+**oracle_standby_service** | Option<**String**> |  | [optional][default to --oracle-service-name). Requires --oracle-standby-host.]
 **oracle_wallet_login_type** | Option<**String**> | Oracle Wallet login type (password/mtls) | [optional]
 **oracle_wallet_p12_file_data** | Option<**String**> | Oracle wallet p12 file data in base64 | [optional]
 **oracle_wallet_sso_file_data** | Option<**String**> | Oracle wallet sso file data in base64 | [optional]

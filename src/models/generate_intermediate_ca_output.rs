@@ -11,28 +11,27 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// GenerateIntermediateCaOutput : The SCEP URL is not returned: build it as <device-reachable Gateway URL>/scep/<issuer_display_id>.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GenerateIntermediateCaOutput {
-    #[serde(rename = "certificate_name", skip_serializing_if = "Option::is_none")]
-    pub certificate_name: Option<String>,
     #[serde(rename = "issuer_display_id", skip_serializing_if = "Option::is_none")]
     pub issuer_display_id: Option<String>,
     #[serde(rename = "issuer_name", skip_serializing_if = "Option::is_none")]
     pub issuer_name: Option<String>,
     #[serde(rename = "key_name", skip_serializing_if = "Option::is_none")]
     pub key_name: Option<String>,
-    #[serde(rename = "scep_url", skip_serializing_if = "Option::is_none")]
-    pub scep_url: Option<String>,
+    #[serde(rename = "ra_key_name", skip_serializing_if = "Option::is_none")]
+    pub ra_key_name: Option<String>,
 }
 
 impl GenerateIntermediateCaOutput {
+    /// The SCEP URL is not returned: build it as <device-reachable Gateway URL>/scep/<issuer_display_id>.
     pub fn new() -> GenerateIntermediateCaOutput {
         GenerateIntermediateCaOutput {
-            certificate_name: None,
             issuer_display_id: None,
             issuer_name: None,
             key_name: None,
-            scep_url: None,
+            ra_key_name: None,
         }
     }
 }

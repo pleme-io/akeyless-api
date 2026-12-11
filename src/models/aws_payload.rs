@@ -13,20 +13,27 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AwsPayload {
+    #[serde(rename = "aws_target_id", skip_serializing_if = "Option::is_none")]
+    pub aws_target_id: Option<i64>,
     #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
     #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
     pub region: Option<String>,
     #[serde(rename = "secret", skip_serializing_if = "Option::is_none")]
     pub secret: Option<String>,
+    /// SessionToken is filled only at run time, from the target; a request that sets it is refused
+    #[serde(rename = "session_token", skip_serializing_if = "Option::is_none")]
+    pub session_token: Option<String>,
 }
 
 impl AwsPayload {
     pub fn new() -> AwsPayload {
         AwsPayload {
+            aws_target_id: None,
             key: None,
             region: None,
             secret: None,
+            session_token: None,
         }
     }
 }

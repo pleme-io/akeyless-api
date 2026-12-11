@@ -17,6 +17,9 @@ pub struct CreateSshTarget {
     /// Deprecated - use description
     #[serde(rename = "comment", skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
+    /// Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    #[serde(rename = "custom-field", skip_serializing_if = "Option::is_none")]
+    pub custom_field: Option<std::collections::HashMap<String, String>>,
     /// Description of the object
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
@@ -72,6 +75,7 @@ impl CreateSshTarget {
     pub fn new(name: String) -> CreateSshTarget {
         CreateSshTarget {
             comment: None,
+            custom_field: None,
             description: None,
             host: None,
             json: None,

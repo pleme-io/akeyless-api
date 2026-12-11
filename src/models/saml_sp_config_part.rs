@@ -19,11 +19,11 @@ pub struct SamlSpConfigPart {
     #[serde(rename = "saml_sp_cert_common_name", skip_serializing_if = "Option::is_none")]
     pub saml_sp_cert_common_name: Option<String>,
     #[serde(rename = "saml_sp_cert_expiration_date", skip_serializing_if = "Option::is_none")]
-    pub saml_sp_cert_expiration_date: Option<String>,
+    pub saml_sp_cert_expiration_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "saml_sp_key", skip_serializing_if = "Option::is_none")]
     pub saml_sp_key: Option<String>,
     #[serde(rename = "saml_sp_key_generated_at", skip_serializing_if = "Option::is_none")]
-    pub saml_sp_key_generated_at: Option<String>,
+    pub saml_sp_key_generated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
 }
 
 impl SamlSpConfigPart {

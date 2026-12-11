@@ -14,13 +14,13 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EsmGetSecretOutput {
     #[serde(rename = "activation_date", skip_serializing_if = "Option::is_none")]
-    pub activation_date: Option<String>,
+    pub activation_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "binary_value", skip_serializing_if = "Option::is_none")]
     pub binary_value: Option<bool>,
     #[serde(rename = "encryption_key", skip_serializing_if = "Option::is_none")]
     pub encryption_key: Option<String>,
     #[serde(rename = "expiration", skip_serializing_if = "Option::is_none")]
-    pub expiration: Option<String>,
+    pub expiration: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
     #[serde(rename = "metadata", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]

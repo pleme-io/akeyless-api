@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**custom_fields** | Option<**std::collections::HashMap<String, String>**> |  | [optional]
 **implementation_type** | Option<**String**> |  | [optional]
 **ldap_audience** | Option<**String**> |  | [optional]
 **ldap_bind_dn** | Option<**String**> |  | [optional]

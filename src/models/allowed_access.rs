@@ -20,7 +20,7 @@ pub struct AllowedAccess {
     #[serde(rename = "cluster_id", skip_serializing_if = "Option::is_none")]
     pub cluster_id: Option<i64>,
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<String>,
+    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     #[serde(rename = "editable", skip_serializing_if = "Option::is_none")]
@@ -40,7 +40,7 @@ pub struct AllowedAccess {
     #[serde(rename = "sub_claims_case_insensitive", skip_serializing_if = "Option::is_none")]
     pub sub_claims_case_insensitive: Option<bool>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<String>,
+    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
 }
 
 impl AllowedAccess {

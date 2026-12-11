@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **comment** | Option<**String**> | Deprecated - use description | [optional]
+**custom_field** | Option<**std::collections::HashMap<String, String>**> | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2 | [optional]
 **description** | Option<**String**> | Description of the object | [optional]
 **host** | Option<**String**> | SSH host name | [optional]
 **json** | Option<**bool**> | Set output format to JSON | [optional][default to false]

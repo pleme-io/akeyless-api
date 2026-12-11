@@ -15,6 +15,8 @@ use serde::{Deserialize, Serialize};
 pub struct ItemGeneralInfo {
     #[serde(rename = "agentic_rules", skip_serializing_if = "Option::is_none")]
     pub agentic_rules: Option<Box<models::AgenticRules>>,
+    #[serde(rename = "ai_connector", skip_serializing_if = "Option::is_none")]
+    pub ai_connector: Option<bool>,
     #[serde(rename = "cert_issue_details", skip_serializing_if = "Option::is_none")]
     pub cert_issue_details: Option<Box<models::CertificateIssueInfo>>,
     #[serde(rename = "certificate_chain_info", skip_serializing_if = "Option::is_none")]
@@ -65,6 +67,7 @@ impl ItemGeneralInfo {
     pub fn new() -> ItemGeneralInfo {
         ItemGeneralInfo {
             agentic_rules: None,
+            ai_connector: None,
             cert_issue_details: None,
             certificate_chain_info: None,
             certificate_format: None,

@@ -14,6 +14,8 @@ use serde::{Deserialize, Serialize};
 /// LdapTargetDetails : LdapTargetDetails
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct LdapTargetDetails {
+    #[serde(rename = "custom_fields", skip_serializing_if = "Option::is_none")]
+    pub custom_fields: Option<std::collections::HashMap<String, String>>,
     #[serde(rename = "implementation_type", skip_serializing_if = "Option::is_none")]
     pub implementation_type: Option<String>,
     #[serde(rename = "ldap_audience", skip_serializing_if = "Option::is_none")]
@@ -36,6 +38,7 @@ impl LdapTargetDetails {
     /// LdapTargetDetails
     pub fn new() -> LdapTargetDetails {
         LdapTargetDetails {
+            custom_fields: None,
             implementation_type: None,
             ldap_audience: None,
             ldap_bind_dn: None,

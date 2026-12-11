@@ -13,12 +13,33 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SshBastionConf {
+    /// Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts (default false)
+    #[serde(rename = "allow_agent_forwarding", skip_serializing_if = "Option::is_none")]
+    pub allow_agent_forwarding: Option<bool>,
+    /// Allow SSH port forwarding through the bastion (default false)
+    #[serde(rename = "allow_port_forwarding", skip_serializing_if = "Option::is_none")]
+    pub allow_port_forwarding: Option<bool>,
+    /// Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts (default false)
+    #[serde(rename = "capture_keystrokes", skip_serializing_if = "Option::is_none")]
+    pub capture_keystrokes: Option<bool>,
+    /// Include the target's terminal output in SSH session logs. When set to false, only executed commands are recorded (default true)
+    #[serde(rename = "capture_output", skip_serializing_if = "Option::is_none")]
+    pub capture_output: Option<bool>,
     #[serde(rename = "hide_session_recording", skip_serializing_if = "Option::is_none")]
     pub hide_session_recording: Option<bool>,
     #[serde(rename = "kexalgs", skip_serializing_if = "Option::is_none")]
     pub kexalgs: Option<String>,
     #[serde(rename = "log_forwarding", skip_serializing_if = "Option::is_none")]
     pub log_forwarding: Option<Box<models::LogForwardingConfigPart>>,
+    /// Additional RE2 regular expressions for redacting values from SSH session logs
+    #[serde(rename = "mask_patterns", skip_serializing_if = "Option::is_none")]
+    pub mask_patterns: Option<Vec<String>>,
+    /// Redact values that match known secret formats in SSH session logs, replacing them with [masked] (default true)
+    #[serde(rename = "mask_secrets", skip_serializing_if = "Option::is_none")]
+    pub mask_secrets: Option<bool>,
+    /// Recording settings fixed by a bastion's deployment configuration, shown read only. Ignored on update
+    #[serde(rename = "recording_locked", skip_serializing_if = "Option::is_none")]
+    pub recording_locked: Option<Vec<String>>,
     #[serde(rename = "session_termination", skip_serializing_if = "Option::is_none")]
     pub session_termination: Option<Box<models::SshBastionSessionTermination>>,
 }
@@ -26,9 +47,16 @@ pub struct SshBastionConf {
 impl SshBastionConf {
     pub fn new() -> SshBastionConf {
         SshBastionConf {
+            allow_agent_forwarding: None,
+            allow_port_forwarding: None,
+            capture_keystrokes: None,
+            capture_output: None,
             hide_session_recording: None,
             kexalgs: None,
             log_forwarding: None,
+            mask_patterns: None,
+            mask_secrets: None,
+            recording_locked: None,
             session_termination: None,
         }
     }

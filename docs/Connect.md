@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**helper** | Option<[**serde_json::Value**](.md)> |  | [optional]
+**helper** | Option<**serde_json::Value**> |  | [optional]
 **rc_file_override** | Option<**String**> | test only: the rc file to read instead of the home rc files | [optional]
 **bastion_ctrl_path** | Option<**String**> | Deprecated. use bastion-ctrl-path | [optional]
 **bastion_ctrl_port** | Option<**String**> | Deprecated. use sra-ctrl-port | [optional]

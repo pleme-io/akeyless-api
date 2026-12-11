@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GenerateAcmeEabOutput {
     #[serde(rename = "expires_at", skip_serializing_if = "Option::is_none")]
-    pub expires_at: Option<String>,
+    pub expires_at: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "kid", skip_serializing_if = "Option::is_none")]
     pub kid: Option<String>,
     #[serde(rename = "mac_key", skip_serializing_if = "Option::is_none")]

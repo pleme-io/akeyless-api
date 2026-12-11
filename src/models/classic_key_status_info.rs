@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ClassicKeyStatusInfo {
     #[serde(rename = "error_date", skip_serializing_if = "Option::is_none")]
-    pub error_date: Option<String>,
+    pub error_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "last_error", skip_serializing_if = "Option::is_none")]
     pub last_error: Option<String>,
     /// ClassicKeyTargetStatus defines status of classic key target

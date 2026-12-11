@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**breach_check_date** | Option<**String**> |  | [optional]
+**breach_check_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **breach_count** | Option<**i64**> |  | [optional]
 **breach_suggestions** | Option<**Vec<String>**> |  | [optional]
 **status** | Option<**String**> |  | [optional]

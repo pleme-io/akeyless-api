@@ -18,6 +18,8 @@ pub struct WindowsTargetDetails {
     pub certificate: Option<String>,
     #[serde(rename = "connection_type", skip_serializing_if = "Option::is_none")]
     pub connection_type: Option<String>,
+    #[serde(rename = "custom_fields", skip_serializing_if = "Option::is_none")]
+    pub custom_fields: Option<std::collections::HashMap<String, String>>,
     #[serde(rename = "domain_name", skip_serializing_if = "Option::is_none")]
     pub domain_name: Option<String>,
     #[serde(rename = "hostname", skip_serializing_if = "Option::is_none")]
@@ -38,6 +40,7 @@ impl WindowsTargetDetails {
         WindowsTargetDetails {
             certificate: None,
             connection_type: None,
+            custom_fields: None,
             domain_name: None,
             hostname: None,
             password: None,
