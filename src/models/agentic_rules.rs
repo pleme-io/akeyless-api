@@ -25,6 +25,8 @@ pub struct AgenticRules {
     /// QuorumEnabled asks for this item's policy decisions to be evaluated by every model configured on the gateway rather than the Default alone.  Also a pointer, but with the opposite nil meaning to Enabled above: nil is OFF. Enabled defaults on because it governs rules that were already being enforced before the field existed, whereas quorum is new behavior that multiplies latency and denies fail-closed - an item that never asked for it must not acquire it by upgrade.
     #[serde(rename = "quorum_enabled", skip_serializing_if = "Option::is_none")]
     pub quorum_enabled: Option<bool>,
+    #[serde(rename = "tool_permissions", skip_serializing_if = "Option::is_none")]
+    pub tool_permissions: Option<Box<models::ToolPermissions>>,
 }
 
 impl AgenticRules {
@@ -35,6 +37,7 @@ impl AgenticRules {
             input_rules: None,
             output_rules: None,
             quorum_enabled: None,
+            tool_permissions: None,
         }
     }
 }

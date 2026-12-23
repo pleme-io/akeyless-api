@@ -86,6 +86,9 @@ pub struct AuthMethodCreateCert {
     /// A list of revoked cert ids
     #[serde(rename = "revoked-cert-ids", skip_serializing_if = "Option::is_none")]
     pub revoked_cert_ids: Option<Vec<String>>,
+    /// Add tags attached to this object
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<String>>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -125,6 +128,7 @@ impl AuthMethodCreateCert {
             product_type: None,
             require_crl_dp: None,
             revoked_cert_ids: None,
+            tags: None,
             token: None,
             uid_token: None,
             unique_identifier,

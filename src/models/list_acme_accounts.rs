@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ListAcmeAccounts : listAcmeAccounts is a command lists acme external accounts for a cert issuer
+/// ListAcmeAccounts : listAcmeAccounts is a command lists acme external accounts for a cert issuer [Deprecated: Use clm acme account list command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ListAcmeAccounts {
     /// The name of the PKI certificate issuer
@@ -29,7 +29,7 @@ pub struct ListAcmeAccounts {
 }
 
 impl ListAcmeAccounts {
-    /// listAcmeAccounts is a command lists acme external accounts for a cert issuer
+    /// listAcmeAccounts is a command lists acme external accounts for a cert issuer [Deprecated: Use clm acme account list command]
     pub fn new(cert_issuer_name: String) -> ListAcmeAccounts {
         ListAcmeAccounts {
             cert_issuer_name,

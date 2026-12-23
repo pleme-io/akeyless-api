@@ -13,6 +13,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UpdateRole {
+    /// List of the new tags that will be attached to this object
+    #[serde(rename = "add-tag", skip_serializing_if = "Option::is_none")]
+    pub add_tag: Option<Vec<String>>,
     /// Allow this role to view analytics. Currently only 'none', 'own', 'all' values are supported, allowing associated auth methods to view reports produced by the same auth methods.
     #[serde(rename = "analytics-access", skip_serializing_if = "Option::is_none")]
     pub analytics_access: Option<String>,
@@ -58,6 +61,9 @@ pub struct UpdateRole {
     /// Allow this role to view Reverse RBAC. Supported values: 'scoped', 'all'.
     #[serde(rename = "reverse-rbac-access", skip_serializing_if = "Option::is_none")]
     pub reverse_rbac_access: Option<String>,
+    /// List of the existing tags that will be removed from this object
+    #[serde(rename = "rm-tag", skip_serializing_if = "Option::is_none")]
+    pub rm_tag: Option<Vec<String>>,
     /// Allow this role to view SRA Clusters. Currently only 'none', 'scoped', 'all' values are supported.
     #[serde(rename = "sra-reports-access", skip_serializing_if = "Option::is_none")]
     pub sra_reports_access: Option<String>,
@@ -78,6 +84,7 @@ pub struct UpdateRole {
 impl UpdateRole {
     pub fn new(name: String) -> UpdateRole {
         UpdateRole {
+            add_tag: None,
             analytics_access: None,
             approve_access_request: None,
             ara_reports_access: None,
@@ -93,6 +100,7 @@ impl UpdateRole {
             new_comment: None,
             new_name: None,
             reverse_rbac_access: None,
+            rm_tag: None,
             sra_reports_access: None,
             token: None,
             uid_token: None,

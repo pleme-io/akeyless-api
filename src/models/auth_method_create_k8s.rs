@@ -74,6 +74,9 @@ pub struct AuthMethodCreateK8s {
     /// Base64-encoded or PEM formatted public key data for K8S authentication method is required [RSA2048]
     #[serde(rename = "public-key", skip_serializing_if = "Option::is_none")]
     pub public_key: Option<String>,
+    /// Add tags attached to this object
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<String>>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -106,6 +109,7 @@ impl AuthMethodCreateK8s {
             owner: None,
             product_type: None,
             public_key: None,
+            tags: None,
             token: None,
             uid_token: None,
         }

@@ -30,6 +30,9 @@ pub struct Target {
     pub creation_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "delete_protection", skip_serializing_if = "Option::is_none")]
     pub delete_protection: Option<bool>,
+    /// InRecycleBin is read-only: true when the target is in the Recycle Bin.
+    #[serde(rename = "in_recycle_bin", skip_serializing_if = "Option::is_none")]
+    pub in_recycle_bin: Option<bool>,
     #[serde(rename = "is_access_request_enabled", skip_serializing_if = "Option::is_none")]
     pub is_access_request_enabled: Option<bool>,
     #[serde(rename = "last_access_request_status", skip_serializing_if = "Option::is_none")]
@@ -73,6 +76,7 @@ impl Target {
             comment: None,
             creation_date: None,
             delete_protection: None,
+            in_recycle_bin: None,
             is_access_request_enabled: None,
             last_access_request_status: None,
             last_version: None,

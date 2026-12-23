@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// GenerateCsr : GenerateCsr is a command that generates CSR. [Deprecated: Use clm create csr command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GenerateCsr {
     #[serde(rename = "alg", skip_serializing_if = "Option::is_none")]
@@ -90,6 +91,7 @@ pub struct GenerateCsr {
 }
 
 impl GenerateCsr {
+    /// GenerateCsr is a command that generates CSR. [Deprecated: Use clm create csr command]
     pub fn new(common_name: String, key_type: String, name: String) -> GenerateCsr {
         GenerateCsr {
             alg: None,

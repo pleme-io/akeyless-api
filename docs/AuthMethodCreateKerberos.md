@@ -31,6 +31,7 @@ Name | Type | Description | Notes
 **owner** | Option<**String**> | Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner and pass an empty value to clear it | [optional]
 **product_type** | Option<**Vec<String>**> | Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara] | [optional]
 **subclaims_delimiters** | Option<**Vec<String>**> | A list of additional sub claims delimiters (relevant only for SAML, OIDC, OAuth2/JWT) | [optional]
+**tags** | Option<**Vec<String>**> | Add tags attached to this object | [optional]
 **token** | Option<**String**> | Authentication token (see `/auth` and `/configure`) | [optional]
 **uid_token** | Option<**String**> | The universal identity token, Required only for universal_identity authentication | [optional]
 **unique_identifier** | Option<**String**> | A unique identifier (ID) value which is a \"sub claim\" name that contains details uniquely identifying that resource. This \"sub claim\" is used to distinguish between different identities. | [optional]

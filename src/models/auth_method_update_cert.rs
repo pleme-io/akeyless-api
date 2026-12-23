@@ -17,6 +17,9 @@ pub struct AuthMethodUpdateCert {
     /// Access expiration date in Unix timestamp (select 0 for access without expiry date)
     #[serde(rename = "access-expires", skip_serializing_if = "Option::is_none")]
     pub access_expires: Option<i64>,
+    /// List of the new tags that will be attached to this object
+    #[serde(rename = "add-tag", skip_serializing_if = "Option::is_none")]
+    pub add_tag: Option<Vec<String>>,
     /// limit the auth method usage for specific client types [cli,ui,gateway-admin,sdk,mobile,extension]
     #[serde(rename = "allowed-client-type", skip_serializing_if = "Option::is_none")]
     pub allowed_client_type: Option<Vec<String>>,
@@ -89,6 +92,9 @@ pub struct AuthMethodUpdateCert {
     /// A list of revoked cert ids
     #[serde(rename = "revoked-cert-ids", skip_serializing_if = "Option::is_none")]
     pub revoked_cert_ids: Option<Vec<String>>,
+    /// List of the existing tags that will be removed from this object
+    #[serde(rename = "rm-tag", skip_serializing_if = "Option::is_none")]
+    pub rm_tag: Option<Vec<String>>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -105,6 +111,7 @@ impl AuthMethodUpdateCert {
     pub fn new(name: String, unique_identifier: String) -> AuthMethodUpdateCert {
         AuthMethodUpdateCert {
             access_expires: None,
+            add_tag: None,
             allowed_client_type: None,
             allowed_cors: None,
             audit_logs_claims: None,
@@ -129,6 +136,7 @@ impl AuthMethodUpdateCert {
             product_type: None,
             require_crl_dp: None,
             revoked_cert_ids: None,
+            rm_tag: None,
             token: None,
             uid_token: None,
             unique_identifier,

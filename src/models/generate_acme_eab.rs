@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// GenerateAcmeEab : generateAcmeEab is a command that generates a an external account binding for a cert issuer. [Deprecated: Use clm acme eab generate command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GenerateAcmeEab {
     /// The name of the PKI certificate issuer
@@ -28,6 +29,7 @@ pub struct GenerateAcmeEab {
 }
 
 impl GenerateAcmeEab {
+    /// generateAcmeEab is a command that generates a an external account binding for a cert issuer. [Deprecated: Use clm acme eab generate command]
     pub fn new(cert_issuer_name: String) -> GenerateAcmeEab {
         GenerateAcmeEab {
             cert_issuer_name,

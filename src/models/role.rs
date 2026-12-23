@@ -35,6 +35,8 @@ pub struct Role {
     pub role_name: Option<String>,
     #[serde(rename = "rules", skip_serializing_if = "Option::is_none")]
     pub rules: Option<Box<models::Rules>>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<String>>,
 }
 
 impl Role {
@@ -51,6 +53,7 @@ impl Role {
             role_id: None,
             role_name: None,
             rules: None,
+            tags: None,
         }
     }
 }

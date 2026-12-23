@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// GenerateCa : GenerateCA is a command that creates a new PKI CA and Intermediate issuers
+/// GenerateCa : GenerateCA is a command that creates a new PKI CA and Intermediate issuers [Deprecated: Use clm create chain-of-trust command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GenerateCa {
     #[serde(rename = "alg", skip_serializing_if = "Option::is_none")]
@@ -54,7 +54,7 @@ pub struct GenerateCa {
 }
 
 impl GenerateCa {
-    /// GenerateCA is a command that creates a new PKI CA and Intermediate issuers
+    /// GenerateCA is a command that creates a new PKI CA and Intermediate issuers [Deprecated: Use clm create chain-of-trust command]
     pub fn new(allowed_domains: String, pki_chain_name: String, ttl: String) -> GenerateCa {
         GenerateCa {
             alg: None,

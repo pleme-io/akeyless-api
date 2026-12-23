@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// RenewCertificate : RenewCertificate is a command that renews a PKI certificate. [Deprecated: Use clm renew certificate command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct RenewCertificate {
     /// The name of the PKI certificate issuer
@@ -37,6 +38,7 @@ pub struct RenewCertificate {
 }
 
 impl RenewCertificate {
+    /// RenewCertificate is a command that renews a PKI certificate. [Deprecated: Use clm renew certificate command]
     pub fn new() -> RenewCertificate {
         RenewCertificate {
             cert_issuer_name: None,

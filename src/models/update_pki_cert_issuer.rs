@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// UpdatePkiCertIssuer : UpdatePKICertIssuer is a command that updates a new PKI certificate issuer. [Deprecated: Use clm update root-ca-issuer command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UpdatePkiCertIssuer {
     /// List of the new tags that will be attached to this item
@@ -184,6 +185,7 @@ pub struct UpdatePkiCertIssuer {
 }
 
 impl UpdatePkiCertIssuer {
+    /// UpdatePKICertIssuer is a command that updates a new PKI certificate issuer. [Deprecated: Use clm update root-ca-issuer command]
     pub fn new(name: String, ttl: String) -> UpdatePkiCertIssuer {
         UpdatePkiCertIssuer {
             add_tag: None,

@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// CreateCertificate : createCertificate is a command that creates a certificate. [Deprecated: Use clm import certificate command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CreateCertificate {
     /// Content of the certificate in a Base64 format.
@@ -58,6 +59,7 @@ pub struct CreateCertificate {
 }
 
 impl CreateCertificate {
+    /// createCertificate is a command that creates a certificate. [Deprecated: Use clm import certificate command]
     pub fn new(name: String) -> CreateCertificate {
         CreateCertificate {
             certificate_data: None,

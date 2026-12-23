@@ -37,6 +37,8 @@ pub struct ItemGeneralInfo {
     pub expiration_events: Option<Vec<models::CertificateExpirationEvent>>,
     #[serde(rename = "importer_info", skip_serializing_if = "Option::is_none")]
     pub importer_info: Option<Box<models::ImporterInfo>>,
+    #[serde(rename = "issuer_endpoints", skip_serializing_if = "Option::is_none")]
+    pub issuer_endpoints: Option<Box<models::IssuerEndpoints>>,
     #[serde(rename = "issuer_overview_info", skip_serializing_if = "Option::is_none")]
     pub issuer_overview_info: Option<Box<models::IssuerOverviewInfo>>,
     #[serde(rename = "lock_on_read", skip_serializing_if = "Option::is_none")]
@@ -61,6 +63,17 @@ pub struct ItemGeneralInfo {
     pub static_secret_info: Option<Box<models::StaticSecretDetailsInfo>>,
     #[serde(rename = "tokenizer_info", skip_serializing_if = "Option::is_none")]
     pub tokenizer_info: Option<Box<models::TokenizerInfo>>,
+    /// ToolPermissionsEnforced is reply only and never stored: true when a gateway that enforces tool permissions describes an AI connector. Absent means the process that answered does not enforce them.
+    #[serde(rename = "tool_permissions_enforced", skip_serializing_if = "Option::is_none")]
+    pub tool_permissions_enforced: Option<bool>,
+    /// ToolPermissionsHash is reply only: the hash of the stored tool permissions, also when none are stored. Send it back as expected_tool_permissions_hash to refuse a save over a newer tree.
+    #[serde(rename = "tool_permissions_hash", skip_serializing_if = "Option::is_none")]
+    pub tool_permissions_hash: Option<String>,
+    /// ToolsAllowed and ToolsTotal are reply only: the top-level tool counts of AgenticRules.ToolPermissions, set when a tree is stored.
+    #[serde(rename = "tools_allowed", skip_serializing_if = "Option::is_none")]
+    pub tools_allowed: Option<i64>,
+    #[serde(rename = "tools_total", skip_serializing_if = "Option::is_none")]
+    pub tools_total: Option<i64>,
 }
 
 impl ItemGeneralInfo {
@@ -78,6 +91,7 @@ impl ItemGeneralInfo {
             dynamic_secret_producer_details: None,
             expiration_events: None,
             importer_info: None,
+            issuer_endpoints: None,
             issuer_overview_info: None,
             lock_on_read: None,
             lock_ttl: None,
@@ -90,6 +104,10 @@ impl ItemGeneralInfo {
             secure_remote_access_details: None,
             static_secret_info: None,
             tokenizer_info: None,
+            tool_permissions_enforced: None,
+            tool_permissions_hash: None,
+            tools_allowed: None,
+            tools_total: None,
         }
     }
 }

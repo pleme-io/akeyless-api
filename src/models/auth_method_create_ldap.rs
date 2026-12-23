@@ -62,6 +62,9 @@ pub struct AuthMethodCreateLdap {
     /// A public key generated for LDAP authentication method on Akeyless in base64 or PEM format [RSA2048]
     #[serde(rename = "public-key-data", skip_serializing_if = "Option::is_none")]
     pub public_key_data: Option<String>,
+    /// Add tags attached to this object
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<String>>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -93,6 +96,7 @@ impl AuthMethodCreateLdap {
             owner: None,
             product_type: None,
             public_key_data: None,
+            tags: None,
             token: None,
             uid_token: None,
             unique_identifier: None,

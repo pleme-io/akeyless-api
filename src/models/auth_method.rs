@@ -52,6 +52,8 @@ pub struct AuthMethod {
     pub modification_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "owner", skip_serializing_if = "Option::is_none")]
     pub owner: Option<String>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<String>>,
     #[serde(rename = "uid_expiration_events", skip_serializing_if = "Option::is_none")]
     pub uid_expiration_events: Option<Vec<models::UidExpirationEvent>>,
 }
@@ -78,6 +80,7 @@ impl AuthMethod {
             is_approved: None,
             modification_date: None,
             owner: None,
+            tags: None,
             uid_expiration_events: None,
         }
     }

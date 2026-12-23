@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **access_expires** | Option<**i64**> | Access expiration date in Unix timestamp (select 0 for access without expiry date) | [optional][default to 0]
+**add_tag** | Option<**Vec<String>**> | List of the new tags that will be attached to this object | [optional]
 **allowed_client_type** | Option<**Vec<String>**> | limit the auth method usage for specific client types [cli,ui,gateway-admin,sdk,mobile,extension] | [optional]
 **allowed_redirect_uri** | Option<**Vec<String>**> | Allowed redirect URIs after the authentication | [optional]
 **audience** | Option<**String**> | Audience claim to be used as part of the authentication flow. In case set, it must match the one configured on the Identity Provider's Application | [optional]
@@ -27,6 +28,7 @@ Name | Type | Description | Notes
 **product_type** | Option<**Vec<String>**> | Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara] | [optional]
 **required_scopes** | Option<**Vec<String>**> | RequiredScopes is a list of required scopes that the oidc method will request from the oidc provider and the user must approve | [optional]
 **required_scopes_prefix** | Option<**String**> | RequiredScopesPrefix is a a prefix to add to all required-scopes when requesting them from the oidc server (for example, azures' Application ID URI) | [optional]
+**rm_tag** | Option<**Vec<String>**> | List of the existing tags that will be removed from this object | [optional]
 **scim_bearer_access_id** | Option<**String**> | Access ID of the API Key auth method the IdP uses as the SCIM bearer | [optional]
 **scim_enabled** | Option<**String**> | Enable SCIM provisioning for this auth method [true/false] | [optional]
 **scim_endpoint** | Option<**String**> | Where the IdP reaches the SCIM endpoint [public/private]. public is served by Akeyless, private by your own Akeyless Gateway | [optional]

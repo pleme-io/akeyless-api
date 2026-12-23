@@ -61,6 +61,9 @@ pub struct CreateRole {
     /// Allow this role to view SRA Clusters. Currently only 'none', 'scoped', 'all' values are supported.
     #[serde(rename = "sra-reports-access", skip_serializing_if = "Option::is_none")]
     pub sra_reports_access: Option<String>,
+    /// Add tags attached to this object
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<String>>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -94,6 +97,7 @@ impl CreateRole {
             name,
             reverse_rbac_access: None,
             sra_reports_access: None,
+            tags: None,
             token: None,
             uid_token: None,
             unlock_secrets: None,

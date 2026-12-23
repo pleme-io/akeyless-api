@@ -80,6 +80,9 @@ pub struct AuthMethodCreateAwsIam {
     /// sts URL
     #[serde(rename = "sts-url", skip_serializing_if = "Option::is_none")]
     pub sts_url: Option<String>,
+    /// Add tags attached to this object
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<String>>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -117,6 +120,7 @@ impl AuthMethodCreateAwsIam {
             owner: None,
             product_type: None,
             sts_url: None,
+            tags: None,
             token: None,
             uid_token: None,
             unique_identifier: None,

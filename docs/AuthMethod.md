@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **is_approved** | Option<**bool**> |  | [optional]
 **modification_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **owner** | Option<**String**> |  | [optional]
+**tags** | Option<**Vec<String>**> |  | [optional]
 **uid_expiration_events** | Option<[**Vec<models::UidExpirationEvent>**](UidExpirationEvent.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

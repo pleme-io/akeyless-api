@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **comment** | Option<**String**> |  | [optional]
 **creation_date** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
 **delete_protection** | Option<**bool**> |  | [optional]
+**in_recycle_bin** | Option<**bool**> | InRecycleBin is read-only: true when the target is in the Recycle Bin. | [optional]
 **is_access_request_enabled** | Option<**bool**> |  | [optional]
 **last_access_request_status** | Option<**String**> |  | [optional]
 **last_version** | Option<**i32**> |  | [optional]

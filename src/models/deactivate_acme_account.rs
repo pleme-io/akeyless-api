@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// DeactivateAcmeAccount : deactivateAcmeAccount is a command that Deactivates \\ Deletes an acme external account
+/// DeactivateAcmeAccount : deactivateAcmeAccount is a command that Deactivates \\ Deletes an acme external account [Deprecated: Use clm acme account deactivate command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DeactivateAcmeAccount {
     /// The acme account id to deactivate
@@ -35,7 +35,7 @@ pub struct DeactivateAcmeAccount {
 }
 
 impl DeactivateAcmeAccount {
-    /// deactivateAcmeAccount is a command that Deactivates \\ Deletes an acme external account
+    /// deactivateAcmeAccount is a command that Deactivates \\ Deletes an acme external account [Deprecated: Use clm acme account deactivate command]
     pub fn new(acme_account_id: String, cert_issuer_name: String) -> DeactivateAcmeAccount {
         DeactivateAcmeAccount {
             acme_account_id,

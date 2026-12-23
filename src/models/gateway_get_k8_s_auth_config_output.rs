@@ -50,6 +50,9 @@ pub struct GatewayGetK8SAuthConfigOutput {
     /// K8SPublicKeysPEM is the list of public key in PEM format
     #[serde(rename = "k8s_pub_keys_pem", skip_serializing_if = "Option::is_none")]
     pub k8s_pub_keys_pem: Option<Vec<String>>,
+    /// K8STLSServerName is the hostname used to verify the API server certificate and sent as TLS SNI
+    #[serde(rename = "k8s_tls_server_name", skip_serializing_if = "Option::is_none")]
+    pub k8s_tls_server_name: Option<String>,
     /// K8STokenReviewerJWT is the bearer for clusterApiTypeK8s, used during TokenReview API call
     #[serde(rename = "k8s_token_reviewer_jwt", skip_serializing_if = "Option::is_none")]
     pub k8s_token_reviewer_jwt: Option<String>,
@@ -84,6 +87,7 @@ impl GatewayGetK8SAuthConfigOutput {
             k8s_host: None,
             k8s_issuer: None,
             k8s_pub_keys_pem: None,
+            k8s_tls_server_name: None,
             k8s_token_reviewer_jwt: None,
             name: None,
             protection_key: None,

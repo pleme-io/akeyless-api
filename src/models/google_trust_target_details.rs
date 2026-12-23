@@ -46,10 +46,10 @@ pub struct GoogleTrustTargetDetails {
     /// Cloudflare zone identifier Required when DNSTargetType is Cloudflare
     #[serde(rename = "dns_zone", skip_serializing_if = "Option::is_none")]
     pub dns_zone: Option<String>,
-    /// External Account Binding HMAC key (required for ACME account bootstrap on target creation) Not persisted after bootstrap
+    /// External Account Binding HMAC key Used once to register the ACME account when no account is stored. Cleared in the same write that stores the account (CLI create bootstrap, or the first issuance on a target created without it, e.g. from the Gateway Console).
     #[serde(rename = "eab_hmac_key", skip_serializing_if = "Option::is_none")]
     pub eab_hmac_key: Option<String>,
-    /// External Account Binding key identifier (required for ACME account bootstrap on target creation) Not persisted after bootstrap
+    /// External Account Binding key identifier Used once to register the ACME account when no account is stored. Cleared in the same write that stores the account (CLI create bootstrap, or the first issuance on a target created without it, e.g. from the Gateway Console).
     #[serde(rename = "eab_key_id", skip_serializing_if = "Option::is_none")]
     pub eab_key_id: Option<String>,
     /// Email address for ACME account registration Required

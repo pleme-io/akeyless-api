@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **acme_enabled** | Option<**bool**> |  | [optional]
+**additional_ext_key_usages** | Option<**Vec<String>**> | AdditionalExtKeyUsages are the permitted extended key usages that have no flag of their own (emailprotection, timestamping, ocspsigning, any). nil: not given (a legacy full-replace update keeps the stored list); a non-nil empty list clears it. | [optional]
 **allow_any_name** | Option<**bool**> |  | [optional]
 **allow_copy_ext_from_csr** | Option<**bool**> |  | [optional]
 **allow_subdomains** | Option<**bool**> |  | [optional]
@@ -24,6 +25,7 @@ Name | Type | Description | Notes
 **create_private_ocsp** | Option<**bool**> | CreatePrivateOcsp enables exposing an OCSP endpoint on the Gateway and embedding its URL in the AIA extension of issued certificates. | [optional]
 **create_public_crl** | Option<**bool**> |  | [optional]
 **create_public_ocsp** | Option<**bool**> | CreatePublicOcsp enables exposing a public OCSP endpoint on the Gateway and embedding its URL in the AIA extension of issued certificates. | [optional]
+**critical_ext_key_usage** | Option<**bool**> | CriticalExtKeyUsage marks the extended key usage of issued certificates critical when the request did not say so. nil: not set. | [optional]
 **destination_path** | Option<**String**> | DestinationPath is the destination to save generated certificates | [optional]
 **disable_wildcards** | Option<**bool**> |  | [optional]
 **enforce_hostnames** | Option<**bool**> |  | [optional]
@@ -41,6 +43,7 @@ Name | Type | Description | Notes
 **ocsp_next_update** | Option<**i64**> | OcspNextUpdate defines the desired NextUpdate window for OCSP responses. Value is in seconds; 0 means not set. Minimum enforced is 10 minutes. | [optional]
 **organization_list** | Option<**Vec<String>**> |  | [optional]
 **organization_unit_list** | Option<**Vec<String>**> |  | [optional]
+**parent_issuer_item_id** | Option<**i64**> | ParentIssuerItemID is the item id of the PKI issuer that signed this issuer's CA certificate; the link-pki-cert-issuer operation sets it. | [optional]
 **pki_issuer_type** | Option<**String**> |  | [optional]
 **postal_code** | Option<**Vec<String>**> |  | [optional]
 **protect_generated_certificates** | Option<**bool**> | ProtectGeneratedCertificates dictates whether the created certificates should be protected from deletion | [optional]

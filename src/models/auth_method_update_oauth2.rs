@@ -17,6 +17,9 @@ pub struct AuthMethodUpdateOauth2 {
     /// Access expiration date in Unix timestamp (select 0 for access without expiry date)
     #[serde(rename = "access-expires", skip_serializing_if = "Option::is_none")]
     pub access_expires: Option<i64>,
+    /// List of the new tags that will be attached to this object
+    #[serde(rename = "add-tag", skip_serializing_if = "Option::is_none")]
+    pub add_tag: Option<Vec<String>>,
     /// limit the auth method usage for specific client types [cli,ui,gateway-admin,sdk,mobile,extension]
     #[serde(rename = "allowed-client-type", skip_serializing_if = "Option::is_none")]
     pub allowed_client_type: Option<Vec<String>>,
@@ -83,6 +86,9 @@ pub struct AuthMethodUpdateOauth2 {
     /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]
     #[serde(rename = "product-type", skip_serializing_if = "Option::is_none")]
     pub product_type: Option<Vec<String>>,
+    /// List of the existing tags that will be removed from this object
+    #[serde(rename = "rm-tag", skip_serializing_if = "Option::is_none")]
+    pub rm_tag: Option<Vec<String>>,
     /// A list of additional sub claims delimiters (relevant only for SAML, OIDC, OAuth2/JWT)
     #[serde(rename = "subclaims-delimiters", skip_serializing_if = "Option::is_none")]
     pub subclaims_delimiters: Option<Vec<String>>,
@@ -102,6 +108,7 @@ impl AuthMethodUpdateOauth2 {
     pub fn new(name: String, unique_identifier: String) -> AuthMethodUpdateOauth2 {
         AuthMethodUpdateOauth2 {
             access_expires: None,
+            add_tag: None,
             allowed_client_type: None,
             audience: None,
             audit_logs_claims: None,
@@ -124,6 +131,7 @@ impl AuthMethodUpdateOauth2 {
             new_name: None,
             owner: None,
             product_type: None,
+            rm_tag: None,
             subclaims_delimiters: None,
             token: None,
             uid_token: None,

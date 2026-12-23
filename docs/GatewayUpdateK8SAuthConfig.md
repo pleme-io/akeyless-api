@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **k8s_client_key** | Option<**String**> | Content of the k8 client private key (PEM format) in a Base64 format (relevant for \"native_k8s\" only) | [optional]
 **k8s_host** | **String** | The URL of the kubernetes API server | 
 **k8s_issuer** | Option<**String**> | The Kubernetes JWT issuer name. K8SIssuer is the claim that specifies who issued the Kubernetes token | [optional][default to kubernetes/serviceaccount]
+**k8s_tls_server_name** | Option<**String**> | The hostname used to verify the Kubernetes API server certificate and sent as TLS SNI, instead of the host in k8s-host | [optional]
 **name** | **String** | K8S Auth config name | 
 **new_name** | **String** | K8S Auth config new name | 
 **rancher_api_key** | Option<**String**> | The api key used to access the TokenReview API to validate other JWTs (relevant for \"rancher\" only) | [optional]

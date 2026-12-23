@@ -18,6 +18,9 @@ pub struct CertificateInfo {
     /// KeyUsage represents the set of actions that are valid for a given key. It's a bitmap of the KeyUsage* constants.
     #[serde(rename = "KeyUsage", skip_serializing_if = "Option::is_none")]
     pub key_usage: Option<i64>,
+    /// CertificatePem is the certificate itself as PEM. It is kept only for certificates imported from a pfx/p12 file, whose stored value is the password-protected file: the PEM is what lets such an item be re-encoded to pfx/jks or provisioned later, without the file's password. Empty otherwise.
+    #[serde(rename = "certificate_pem", skip_serializing_if = "Option::is_none")]
+    pub certificate_pem: Option<String>,
     #[serde(rename = "crl_distribution_points", skip_serializing_if = "Option::is_none")]
     pub crl_distribution_points: Option<Vec<String>>,
     #[serde(rename = "dns_names", skip_serializing_if = "Option::is_none")]
@@ -69,6 +72,7 @@ impl CertificateInfo {
         CertificateInfo {
             ext_key_usage: None,
             key_usage: None,
+            certificate_pem: None,
             crl_distribution_points: None,
             dns_names: None,
             email_addresses: None,

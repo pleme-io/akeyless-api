@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ext_key_usage** | Option<**Vec<i64>**> |  | [optional]
 **key_usage** | Option<**i64**> | KeyUsage represents the set of actions that are valid for a given key. It's a bitmap of the KeyUsage* constants. | [optional]
+**certificate_pem** | Option<**String**> | CertificatePem is the certificate itself as PEM. It is kept only for certificates imported from a pfx/p12 file, whose stored value is the password-protected file: the PEM is what lets such an item be re-encoded to pfx/jks or provisioned later, without the file's password. Empty otherwise. | [optional]
 **crl_distribution_points** | Option<**Vec<String>**> |  | [optional]
 **dns_names** | Option<**Vec<String>**> |  | [optional]
 **email_addresses** | Option<**Vec<String>**> |  | [optional]

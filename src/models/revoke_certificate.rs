@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// RevokeCertificate : RevokeCertificate is a command that revokes a certificate and adds it to the crl
+/// RevokeCertificate : RevokeCertificate is a command that revokes a certificate and adds it to the crl [Deprecated: Use clm revoke certificate command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct RevokeCertificate {
     /// The item id of the certificate to revoke
@@ -38,7 +38,7 @@ pub struct RevokeCertificate {
 }
 
 impl RevokeCertificate {
-    /// RevokeCertificate is a command that revokes a certificate and adds it to the crl
+    /// RevokeCertificate is a command that revokes a certificate and adds it to the crl [Deprecated: Use clm revoke certificate command]
     pub fn new() -> RevokeCertificate {
         RevokeCertificate {
             item_id: None,

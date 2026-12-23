@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// UpdateCertificateValue : updateCertificateValue is a command that updates a certificate. [Deprecated: Use clm update certificate command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UpdateCertificateValue {
     /// List of the new tags that will be attached to this item
@@ -61,6 +62,7 @@ pub struct UpdateCertificateValue {
 }
 
 impl UpdateCertificateValue {
+    /// updateCertificateValue is a command that updates a certificate. [Deprecated: Use clm update certificate command]
     pub fn new(name: String) -> UpdateCertificateValue {
         UpdateCertificateValue {
             add_tag: None,

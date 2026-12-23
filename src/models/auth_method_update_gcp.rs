@@ -17,6 +17,9 @@ pub struct AuthMethodUpdateGcp {
     /// Access expiration date in Unix timestamp (select 0 for access without expiry date)
     #[serde(rename = "access-expires", skip_serializing_if = "Option::is_none")]
     pub access_expires: Option<i64>,
+    /// List of the new tags that will be attached to this object
+    #[serde(rename = "add-tag", skip_serializing_if = "Option::is_none")]
+    pub add_tag: Option<Vec<String>>,
     /// limit the auth method usage for specific client types [cli,ui,gateway-admin,sdk,mobile,extension]
     #[serde(rename = "allowed-client-type", skip_serializing_if = "Option::is_none")]
     pub allowed_client_type: Option<Vec<String>>,
@@ -77,6 +80,9 @@ pub struct AuthMethodUpdateGcp {
     /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]
     #[serde(rename = "product-type", skip_serializing_if = "Option::is_none")]
     pub product_type: Option<Vec<String>>,
+    /// List of the existing tags that will be removed from this object
+    #[serde(rename = "rm-tag", skip_serializing_if = "Option::is_none")]
+    pub rm_tag: Option<Vec<String>>,
     /// ServiceAccount credentials data instead of giving a file path, base64 encoded
     #[serde(rename = "service-account-creds-data", skip_serializing_if = "Option::is_none")]
     pub service_account_creds_data: Option<String>,
@@ -99,6 +105,7 @@ impl AuthMethodUpdateGcp {
     pub fn new(audience: String, name: String, r#type: String) -> AuthMethodUpdateGcp {
         AuthMethodUpdateGcp {
             access_expires: None,
+            add_tag: None,
             allowed_client_type: None,
             audience,
             audit_logs_claims: None,
@@ -119,6 +126,7 @@ impl AuthMethodUpdateGcp {
             new_name: None,
             owner: None,
             product_type: None,
+            rm_tag: None,
             service_account_creds_data: None,
             token: None,
             r#type,

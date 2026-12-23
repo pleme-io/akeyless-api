@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// GetKubeExecCreds : getKubeExecCreds is a command that gets credentials for authentication with Kubernetes cluster based on a PKI cert issuer.
+/// GetKubeExecCreds : getKubeExecCreds is a command that gets credentials for authentication with Kubernetes cluster based on a PKI cert issuer. [Deprecated: Use clm create certificate --output-mode kube-exec-creds command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetKubeExecCreds {
     /// The Subject Alternative Names to be included in the PKI certificate (in a comma-separated list) (if CSR is supplied this flag is ignored and any DNS.* names are taken from it)
@@ -59,7 +59,7 @@ pub struct GetKubeExecCreds {
 }
 
 impl GetKubeExecCreds {
-    /// getKubeExecCreds is a command that gets credentials for authentication with Kubernetes cluster based on a PKI cert issuer.
+    /// getKubeExecCreds is a command that gets credentials for authentication with Kubernetes cluster based on a PKI cert issuer. [Deprecated: Use clm create certificate --output-mode kube-exec-creds command]
     pub fn new(cert_issuer_name: String) -> GetKubeExecCreds {
         GetKubeExecCreds {
             alt_names: None,

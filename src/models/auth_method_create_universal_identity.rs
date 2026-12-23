@@ -65,6 +65,9 @@ pub struct AuthMethodCreateUniversalIdentity {
     /// Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]
     #[serde(rename = "product-type", skip_serializing_if = "Option::is_none")]
     pub product_type: Option<Vec<String>>,
+    /// Add tags attached to this object
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<String>>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -103,6 +106,7 @@ impl AuthMethodCreateUniversalIdentity {
             name,
             owner: None,
             product_type: None,
+            tags: None,
             token: None,
             tree_length: None,
             ttl: None,

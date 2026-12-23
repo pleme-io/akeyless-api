@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// CreatePkiCertIssuer : CreatePKICertIssuer is a command that creates a new PKI certificate issuer. [Deprecated: Use clm create root-ca-issuer command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CreatePkiCertIssuer {
     /// If set, clients can request certificates for any CN
@@ -181,6 +182,7 @@ pub struct CreatePkiCertIssuer {
 }
 
 impl CreatePkiCertIssuer {
+    /// CreatePKICertIssuer is a command that creates a new PKI certificate issuer. [Deprecated: Use clm create root-ca-issuer command]
     pub fn new(name: String, ttl: String) -> CreatePkiCertIssuer {
         CreatePkiCertIssuer {
             allow_any_name: None,

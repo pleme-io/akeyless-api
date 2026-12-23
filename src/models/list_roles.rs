@@ -22,6 +22,9 @@ pub struct ListRoles {
     /// Next page reference
     #[serde(rename = "pagination-token", skip_serializing_if = "Option::is_none")]
     pub pagination_token: Option<String>,
+    /// Filter by tag
+    #[serde(rename = "tag", skip_serializing_if = "Option::is_none")]
+    pub tag: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -36,6 +39,7 @@ impl ListRoles {
             filter: None,
             json: None,
             pagination_token: None,
+            tag: None,
             token: None,
             uid_token: None,
         }

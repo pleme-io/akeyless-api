@@ -77,6 +77,9 @@ pub struct AuthMethodCreateGcp {
     /// ServiceAccount credentials data instead of giving a file path, base64 encoded
     #[serde(rename = "service-account-creds-data", skip_serializing_if = "Option::is_none")]
     pub service_account_creds_data: Option<String>,
+    /// Add tags attached to this object
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<String>>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -116,6 +119,7 @@ impl AuthMethodCreateGcp {
             owner: None,
             product_type: None,
             service_account_creds_data: None,
+            tags: None,
             token: None,
             r#type,
             uid_token: None,

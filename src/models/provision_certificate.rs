@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ProvisionCertificate : provisionCertificate is a command that provisions a certificate content to a target
+/// ProvisionCertificate : provisionCertificate is a command that provisions a certificate content to a target [Deprecated: Use clm provision target --reprovision command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ProvisionCertificate {
     /// Certificate display ID
@@ -37,7 +37,7 @@ pub struct ProvisionCertificate {
 }
 
 impl ProvisionCertificate {
-    /// provisionCertificate is a command that provisions a certificate content to a target
+    /// provisionCertificate is a command that provisions a certificate content to a target [Deprecated: Use clm provision target --reprovision command]
     pub fn new(name: String) -> ProvisionCertificate {
         ProvisionCertificate {
             display_id: None,

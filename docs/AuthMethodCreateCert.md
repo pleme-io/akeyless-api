@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **product_type** | Option<**Vec<String>**> | Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara] | [optional]
 **require_crl_dp** | Option<**bool**> | Require certificate CRL distribution points (CDP) and enforce CRL validation during authentication. | [optional]
 **revoked_cert_ids** | Option<**Vec<String>**> | A list of revoked cert ids | [optional]
+**tags** | Option<**Vec<String>**> | Add tags attached to this object | [optional]
 **token** | Option<**String**> | Authentication token (see `/auth` and `/configure`) | [optional]
 **uid_token** | Option<**String**> | The universal identity token, Required only for universal_identity authentication | [optional]
 **unique_identifier** | **String** | A unique identifier (ID) value should be configured, such as common_name or organizational_unit Whenever a user logs in with a token, these authentication types issue a \"sub claim\" that contains details uniquely identifying that user. This sub claim includes a key containing the ID value that you configured, and is used to distinguish between different users from within the same organization. | 

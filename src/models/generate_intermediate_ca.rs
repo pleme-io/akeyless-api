@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// GenerateIntermediateCa : GenerateIntermediateCA provisions an intermediate CA under an eligible parent. [Deprecated: Use clm create intermediate-ca-issuer command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GenerateIntermediateCa {
     #[serde(rename = "alg", skip_serializing_if = "Option::is_none")]
@@ -69,6 +70,7 @@ pub struct GenerateIntermediateCa {
 }
 
 impl GenerateIntermediateCa {
+    /// GenerateIntermediateCA provisions an intermediate CA under an eligible parent. [Deprecated: Use clm create intermediate-ca-issuer command]
     pub fn new(name: String) -> GenerateIntermediateCa {
         GenerateIntermediateCa {
             alg: None,

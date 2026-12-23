@@ -13,20 +13,27 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct IssuerOverviewInfo {
+    #[serde(rename = "ca_level", skip_serializing_if = "Option::is_none")]
+    pub ca_level: Option<String>,
     #[serde(rename = "certificate_authority_mode", skip_serializing_if = "Option::is_none")]
     pub certificate_authority_mode: Option<String>,
     #[serde(rename = "expiration_date", skip_serializing_if = "Option::is_none")]
     pub expiration_date: Option<chrono::DateTime<chrono::FixedOffset>>,
     #[serde(rename = "key_type", skip_serializing_if = "Option::is_none")]
     pub key_type: Option<String>,
+    /// ParentIssuerItemID is the item id of the parent issuer (set by the link operation)
+    #[serde(rename = "parent_issuer_item_id", skip_serializing_if = "Option::is_none")]
+    pub parent_issuer_item_id: Option<i64>,
 }
 
 impl IssuerOverviewInfo {
     pub fn new() -> IssuerOverviewInfo {
         IssuerOverviewInfo {
+            ca_level: None,
             certificate_authority_mode: None,
             expiration_date: None,
             key_type: None,
+            parent_issuer_item_id: None,
         }
     }
 }

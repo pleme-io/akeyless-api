@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// GetPkiCertificate : GetPKICertificate is a command that generates PKI certificate. [Deprecated: Use clm create certificate command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetPkiCertificate {
     /// The Subject Alternative Names to be included in the PKI certificate (in a comma-separated list) (if CSR is supplied this flag is ignored and any DNS.* names are taken from it)
@@ -55,6 +56,7 @@ pub struct GetPkiCertificate {
 }
 
 impl GetPkiCertificate {
+    /// GetPKICertificate is a command that generates PKI certificate. [Deprecated: Use clm create certificate command]
     pub fn new(cert_issuer_name: String) -> GetPkiCertificate {
         GetPkiCertificate {
             alt_names: None,

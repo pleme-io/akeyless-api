@@ -44,6 +44,9 @@ pub struct GatewayCreateK8SAuthConfig {
     /// The Kubernetes JWT issuer name. K8SIssuer is the claim that specifies who issued the Kubernetes token
     #[serde(rename = "k8s-issuer", skip_serializing_if = "Option::is_none")]
     pub k8s_issuer: Option<String>,
+    /// The hostname used to verify the Kubernetes API server certificate and sent as TLS SNI, instead of the host in k8s-host
+    #[serde(rename = "k8s-tls-server-name", skip_serializing_if = "Option::is_none")]
+    pub k8s_tls_server_name: Option<String>,
     /// K8S Auth config name
     #[serde(rename = "name")]
     pub name: String,
@@ -87,6 +90,7 @@ impl GatewayCreateK8SAuthConfig {
             k8s_client_key: None,
             k8s_host,
             k8s_issuer: None,
+            k8s_tls_server_name: None,
             name,
             rancher_api_key: None,
             rancher_cluster_id: None,

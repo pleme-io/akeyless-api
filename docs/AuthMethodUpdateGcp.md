@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **access_expires** | Option<**i64**> | Access expiration date in Unix timestamp (select 0 for access without expiry date) | [optional][default to 0]
+**add_tag** | Option<**Vec<String>**> | List of the new tags that will be attached to this object | [optional]
 **allowed_client_type** | Option<**Vec<String>**> | limit the auth method usage for specific client types [cli,ui,gateway-admin,sdk,mobile,extension] | [optional]
 **audience** | **String** | The audience to verify in the JWT received by the client | [default to akeyless.io]
 **audit_logs_claims** | Option<**Vec<String>**> | Subclaims to include in audit logs, e.g \"--audit-logs-claims email --audit-logs-claims username\" | [optional]
@@ -25,6 +26,7 @@ Name | Type | Description | Notes
 **new_name** | Option<**String**> | Auth Method new name | [optional]
 **owner** | Option<**String**> | Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner and pass an empty value to clear it | [optional]
 **product_type** | Option<**Vec<String>**> | Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara] | [optional]
+**rm_tag** | Option<**Vec<String>**> | List of the existing tags that will be removed from this object | [optional]
 **service_account_creds_data** | Option<**String**> | ServiceAccount credentials data instead of giving a file path, base64 encoded | [optional]
 **token** | Option<**String**> | Authentication token (see `/auth` and `/configure`) | [optional]
 **r#type** | **String** | Type of the GCP Access Rules | 

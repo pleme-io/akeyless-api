@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **name** | **String** | Role name | 
 **reverse_rbac_access** | Option<**String**> | Allow this role to view Reverse RBAC. Supported values: 'scoped', 'all'. | [optional]
 **sra_reports_access** | Option<**String**> | Allow this role to view SRA Clusters. Currently only 'none', 'scoped', 'all' values are supported. | [optional]
+**tags** | Option<**Vec<String>**> | Add tags attached to this object | [optional]
 **token** | Option<**String**> | Authentication token (see `/auth` and `/configure`) | [optional]
 **uid_token** | Option<**String**> | The universal identity token, Required only for universal_identity authentication | [optional]
 **unlock_secrets** | Option<**String**> | Allow this role to force-unlock locked secrets. Currently only 'none', 'scoped' and 'all' values are supported. | [optional]

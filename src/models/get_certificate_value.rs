@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// GetCertificateValue : getCertificateValue is a command that gets a certificate value. [Deprecated: Use clm get certificate command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetCertificateValue {
     /// The parent PKI Certificate Issuer's name of the certificate, required when used with display-id and token
@@ -19,13 +20,16 @@ pub struct GetCertificateValue {
     /// Certificate display ID
     #[serde(rename = "display-id", skip_serializing_if = "Option::is_none")]
     pub display_id: Option<String>,
-    /// Format to download the certificate in [pem/pfx/jks], pfx/jks require a password
+    /// If set, a certificate stored as pfx/p12 is returned as a PEM chain and a PEM private key instead of the stored file
+    #[serde(rename = "extract-pem", skip_serializing_if = "Option::is_none")]
+    pub extract_pem: Option<bool>,
+    /// Format to download the certificate in [pem/pfx/jks], jks requires a password, and so does pfx unless the certificate was imported as pfx and --include-private-key is set (then it is downloaded as it is, with its private key)
     #[serde(rename = "format", skip_serializing_if = "Option::is_none")]
     pub format: Option<String>,
     /// Retrieve the Secret value without checking the Gateway's cache [true/false]. This flag is only relevant when using the RestAPI
     #[serde(rename = "ignore-cache", skip_serializing_if = "Option::is_none")]
     pub ignore_cache: Option<String>,
-    /// If set, includes the private key in the pfx/jks file, only relevant when format is pfx or jks
+    /// If set, includes the private key in the pfx/jks file, only relevant when format is pfx or jks. For a certificate imported as pfx, it also lets format pfx without a password return the stored file as it is
     #[serde(rename = "include-private-key", skip_serializing_if = "Option::is_none")]
     pub include_private_key: Option<bool>,
     /// Token for getting the issued certificate
@@ -40,7 +44,7 @@ pub struct GetCertificateValue {
     /// Certificate name
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// Password to protect the pfx/jks file, required when format is pfx or jks
+    /// Password to protect the pfx/jks file, required when format is jks, and when format is pfx unless the certificate was imported as pfx and --include-private-key is set (then it is downloaded as it is, with its private key)
     #[serde(rename = "password", skip_serializing_if = "Option::is_none")]
     pub password: Option<String>,
     /// Authentication token (see `/auth` and `/configure`)
@@ -55,10 +59,12 @@ pub struct GetCertificateValue {
 }
 
 impl GetCertificateValue {
+    /// getCertificateValue is a command that gets a certificate value. [Deprecated: Use clm get certificate command]
     pub fn new() -> GetCertificateValue {
         GetCertificateValue {
             cert_issuer_name: None,
             display_id: None,
+            extract_pem: None,
             format: None,
             ignore_cache: None,
             include_private_key: None,

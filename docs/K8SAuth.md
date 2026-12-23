@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **k8s_host** | Option<**String**> | K8SHost is the url string for the kubernetes API | [optional]
 **k8s_issuer** | Option<**String**> | K8SIssuer is the claim that specifies who issued the Kubernetes token | [optional]
 **k8s_pub_keys_pem** | Option<**Vec<String>**> | K8SPublicKeysPEM is the list of public key in PEM format | [optional]
+**k8s_tls_server_name** | Option<**String**> | K8STLSServerName is the hostname used to verify the API server certificate and sent as TLS SNI, instead of the host in K8SHost | [optional]
 **k8s_token_reviewer_jwt** | Option<**String**> | K8STokenReviewerJWT is the bearer for clusterApiTypeK8s, used during TokenReview API call | [optional]
 **name** | Option<**String**> |  | [optional]
 **rancher_api_key** | Option<**String**> | RancherApiKey the bear token for clusterApiTypeRancher | [optional]

@@ -10,8 +10,34 @@ Method | HTTP request | Description
 [**account_custom_field_list**](V2Api.md#account_custom_field_list) | **POST** /account-custom-field-list | List all account custom fields.
 [**account_custom_field_update**](V2Api.md#account_custom_field_update) | **POST** /account-custom-field-update | Update a custom field.
 [**ai_connector_add**](V2Api.md#ai_connector_add) | **POST** /ai-connector-add | 
+[**ai_connector_add_aws**](V2Api.md#ai_connector_add_aws) | **POST** /ai-connector-add-aws | 
+[**ai_connector_add_azure**](V2Api.md#ai_connector_add_azure) | **POST** /ai-connector-add-azure | 
+[**ai_connector_add_cassandra**](V2Api.md#ai_connector_add_cassandra) | **POST** /ai-connector-add-cassandra | 
+[**ai_connector_add_custom**](V2Api.md#ai_connector_add_custom) | **POST** /ai-connector-add-custom | 
+[**ai_connector_add_custom_bearer_token**](V2Api.md#ai_connector_add_custom_bearer_token) | **POST** /ai-connector-add-custom-bearer-token | 
+[**ai_connector_add_custom_o_auth_auth_code**](V2Api.md#ai_connector_add_custom_o_auth_auth_code) | **POST** /ai-connector-add-custom-oauth-authorization-code | 
+[**ai_connector_add_custom_o_auth_client_creds**](V2Api.md#ai_connector_add_custom_o_auth_client_creds) | **POST** /ai-connector-add-custom-oauth-client-credentials | 
+[**ai_connector_add_eks**](V2Api.md#ai_connector_add_eks) | **POST** /ai-connector-add-eks | 
+[**ai_connector_add_gcp**](V2Api.md#ai_connector_add_gcp) | **POST** /ai-connector-add-gcp | 
+[**ai_connector_add_github**](V2Api.md#ai_connector_add_github) | **POST** /ai-connector-add-github | 
+[**ai_connector_add_gke**](V2Api.md#ai_connector_add_gke) | **POST** /ai-connector-add-gke | 
+[**ai_connector_add_hana_db**](V2Api.md#ai_connector_add_hana_db) | **POST** /ai-connector-add-hanadb | 
+[**ai_connector_add_k8s**](V2Api.md#ai_connector_add_k8s) | **POST** /ai-connector-add-k8s | 
+[**ai_connector_add_ldap**](V2Api.md#ai_connector_add_ldap) | **POST** /ai-connector-add-ldap | 
+[**ai_connector_add_linked**](V2Api.md#ai_connector_add_linked) | **POST** /ai-connector-add-linked | 
+[**ai_connector_add_mongo_db**](V2Api.md#ai_connector_add_mongo_db) | **POST** /ai-connector-add-mongodb | 
+[**ai_connector_add_ms_sql**](V2Api.md#ai_connector_add_ms_sql) | **POST** /ai-connector-add-mssql | 
+[**ai_connector_add_my_sql**](V2Api.md#ai_connector_add_my_sql) | **POST** /ai-connector-add-mysql | 
+[**ai_connector_add_oracle**](V2Api.md#ai_connector_add_oracle) | **POST** /ai-connector-add-oracle | 
+[**ai_connector_add_postgre_sql**](V2Api.md#ai_connector_add_postgre_sql) | **POST** /ai-connector-add-postgresql | 
+[**ai_connector_add_redis**](V2Api.md#ai_connector_add_redis) | **POST** /ai-connector-add-redis | 
+[**ai_connector_add_redshift**](V2Api.md#ai_connector_add_redshift) | **POST** /ai-connector-add-redshift | 
+[**ai_connector_add_snowflake**](V2Api.md#ai_connector_add_snowflake) | **POST** /ai-connector-add-snowflake | 
+[**ai_connector_add_ssh**](V2Api.md#ai_connector_add_ssh) | **POST** /ai-connector-add-ssh | 
+[**ai_connector_add_windows**](V2Api.md#ai_connector_add_windows) | **POST** /ai-connector-add-windows | 
 [**ai_connector_list**](V2Api.md#ai_connector_list) | **POST** /ai-connector-list | 
 [**ai_connector_remove**](V2Api.md#ai_connector_remove) | **POST** /ai-connector-remove | 
+[**ai_connector_update_tools**](V2Api.md#ai_connector_update_tools) | **POST** /ai-connector-update-tools | 
 [**alias_details**](V2Api.md#alias_details) | **POST** /alias-details | 
 [**assoc_role_auth_method**](V2Api.md#assoc_role_auth_method) | **POST** /assoc-role-am | 
 [**assoc_target_item**](V2Api.md#assoc_target_item) | **POST** /assoc-target-item | 
@@ -53,6 +79,33 @@ Method | HTTP request | Description
 [**certificate_discovery**](V2Api.md#certificate_discovery) | **POST** /certificate-discovery | 
 [**change_admin_account_password**](V2Api.md#change_admin_account_password) | **POST** /change-admin-account-password | 
 [**client_event**](V2Api.md#client_event) | **POST** /client-event | 
+[**clm_acme_account_deactivate**](V2Api.md#clm_acme_account_deactivate) | **POST** /clm-acme-account-deactivate | 
+[**clm_acme_account_list**](V2Api.md#clm_acme_account_list) | **POST** /clm-acme-account-list | 
+[**clm_acme_eab_generate**](V2Api.md#clm_acme_eab_generate) | **POST** /clm-acme-eab-generate | 
+[**clm_create_certificate**](V2Api.md#clm_create_certificate) | **POST** /clm-create-certificate | 
+[**clm_create_chain_of_trust**](V2Api.md#clm_create_chain_of_trust) | **POST** /clm-create-chain-of-trust | 
+[**clm_create_csr**](V2Api.md#clm_create_csr) | **POST** /clm-create-csr | 
+[**clm_create_external_ca_issuer**](V2Api.md#clm_create_external_ca_issuer) | **POST** /clm-create-external-ca-issuer | 
+[**clm_create_intermediate_ca_issuer**](V2Api.md#clm_create_intermediate_ca_issuer) | **POST** /clm-create-intermediate-ca-issuer | 
+[**clm_create_root_ca_issuer**](V2Api.md#clm_create_root_ca_issuer) | **POST** /clm-create-root-ca-issuer | 
+[**clm_create_signer_key**](V2Api.md#clm_create_signer_key) | **POST** /clm-create-signer-key | 
+[**clm_delete_certificate**](V2Api.md#clm_delete_certificate) | **POST** /clm-delete-certificate | 
+[**clm_delete_issuer**](V2Api.md#clm_delete_issuer) | **POST** /clm-delete-issuer | 
+[**clm_discover_run**](V2Api.md#clm_discover_run) | **POST** /clm-discover-run | 
+[**clm_discover_schedule**](V2Api.md#clm_discover_schedule) | **POST** /clm-discover-schedule | 
+[**clm_get_certificate**](V2Api.md#clm_get_certificate) | **POST** /clm-get-certificate | 
+[**clm_get_issuer**](V2Api.md#clm_get_issuer) | **POST** /clm-get-issuer | 
+[**clm_import_certificate**](V2Api.md#clm_import_certificate) | **POST** /clm-import-certificate | 
+[**clm_link_issuer**](V2Api.md#clm_link_issuer) | **POST** /clm-link-issuer | 
+[**clm_list_certificate**](V2Api.md#clm_list_certificate) | **POST** /clm-list-certificate | 
+[**clm_list_issuer**](V2Api.md#clm_list_issuer) | **POST** /clm-list-issuer | 
+[**clm_provision_target**](V2Api.md#clm_provision_target) | **POST** /clm-provision-target | 
+[**clm_renew_certificate**](V2Api.md#clm_renew_certificate) | **POST** /clm-renew-certificate | 
+[**clm_revoke_certificate**](V2Api.md#clm_revoke_certificate) | **POST** /clm-revoke-certificate | 
+[**clm_update_certificate**](V2Api.md#clm_update_certificate) | **POST** /clm-update-certificate | 
+[**clm_update_external_ca_issuer**](V2Api.md#clm_update_external_ca_issuer) | **POST** /clm-update-external-ca-issuer | 
+[**clm_update_intermediate_ca_issuer**](V2Api.md#clm_update_intermediate_ca_issuer) | **POST** /clm-update-intermediate-ca-issuer | 
+[**clm_update_root_ca_issuer**](V2Api.md#clm_update_root_ca_issuer) | **POST** /clm-update-root-ca-issuer | 
 [**configure**](V2Api.md#configure) | **POST** /configure | 
 [**connect**](V2Api.md#connect) | **POST** /connect | 
 [**create_artifactory_target**](V2Api.md#create_artifactory_target) | **POST** /create-artifactory-target | 
@@ -835,12 +888,714 @@ No authorization required
 > models::AiConnectorOutput ai_connector_add(ai_connector_add)
 
 
+[Deprecated: Use ai-connector-add-<type> command]
+
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **ai_connector_add** | [**AiConnectorAdd**](AiConnectorAdd.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_aws
+
+> models::AiConnectorOutput ai_connector_add_aws(ai_connector_add_aws)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_aws** | [**AiConnectorAddAws**](AiConnectorAddAws.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_azure
+
+> models::AiConnectorOutput ai_connector_add_azure(ai_connector_add_azure)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_azure** | [**AiConnectorAddAzure**](AiConnectorAddAzure.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_cassandra
+
+> models::AiConnectorOutput ai_connector_add_cassandra(ai_connector_add_cassandra)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_cassandra** | [**AiConnectorAddCassandra**](AiConnectorAddCassandra.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_custom
+
+> models::AiConnectorOutput ai_connector_add_custom(ai_connector_add_custom)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_custom** | [**AiConnectorAddCustom**](AiConnectorAddCustom.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_custom_bearer_token
+
+> models::CreateSecretOutput ai_connector_add_custom_bearer_token(ai_connector_add_custom_bearer_token)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_custom_bearer_token** | [**AiConnectorAddCustomBearerToken**](AiConnectorAddCustomBearerToken.md) |  | [required] |
+
+### Return type
+
+[**models::CreateSecretOutput**](CreateSecretOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_custom_o_auth_auth_code
+
+> models::CreateSecretOutput ai_connector_add_custom_o_auth_auth_code(ai_connector_add_custom_o_auth_auth_code)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_custom_o_auth_auth_code** | [**AiConnectorAddCustomOAuthAuthCode**](AiConnectorAddCustomOAuthAuthCode.md) |  | [required] |
+
+### Return type
+
+[**models::CreateSecretOutput**](CreateSecretOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_custom_o_auth_client_creds
+
+> models::CreateSecretOutput ai_connector_add_custom_o_auth_client_creds(ai_connector_add_custom_o_auth_client_creds)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_custom_o_auth_client_creds** | [**AiConnectorAddCustomOAuthClientCreds**](AiConnectorAddCustomOAuthClientCreds.md) |  | [required] |
+
+### Return type
+
+[**models::CreateSecretOutput**](CreateSecretOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_eks
+
+> models::AiConnectorOutput ai_connector_add_eks(ai_connector_add_eks)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_eks** | [**AiConnectorAddEks**](AiConnectorAddEks.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_gcp
+
+> models::AiConnectorOutput ai_connector_add_gcp(ai_connector_add_gcp)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_gcp** | [**AiConnectorAddGcp**](AiConnectorAddGcp.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_github
+
+> models::AiConnectorOutput ai_connector_add_github(ai_connector_add_github)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_github** | [**AiConnectorAddGithub**](AiConnectorAddGithub.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_gke
+
+> models::AiConnectorOutput ai_connector_add_gke(ai_connector_add_gke)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_gke** | [**AiConnectorAddGke**](AiConnectorAddGke.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_hana_db
+
+> models::AiConnectorOutput ai_connector_add_hana_db(ai_connector_add_hana_db)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_hana_db** | [**AiConnectorAddHanaDb**](AiConnectorAddHanaDb.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_k8s
+
+> models::AiConnectorOutput ai_connector_add_k8s(ai_connector_add_k8s)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_k8s** | [**AiConnectorAddK8s**](AiConnectorAddK8s.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_ldap
+
+> models::AiConnectorOutput ai_connector_add_ldap(ai_connector_add_ldap)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_ldap** | [**AiConnectorAddLdap**](AiConnectorAddLdap.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_linked
+
+> models::AiConnectorOutput ai_connector_add_linked(ai_connector_add_linked)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_linked** | [**AiConnectorAddLinked**](AiConnectorAddLinked.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_mongo_db
+
+> models::AiConnectorOutput ai_connector_add_mongo_db(ai_connector_add_mongo_db)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_mongo_db** | [**AiConnectorAddMongoDb**](AiConnectorAddMongoDb.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_ms_sql
+
+> models::AiConnectorOutput ai_connector_add_ms_sql(ai_connector_add_ms_sql)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_ms_sql** | [**AiConnectorAddMsSql**](AiConnectorAddMsSql.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_my_sql
+
+> models::AiConnectorOutput ai_connector_add_my_sql(ai_connector_add_my_sql)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_my_sql** | [**AiConnectorAddMySql**](AiConnectorAddMySql.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_oracle
+
+> models::AiConnectorOutput ai_connector_add_oracle(ai_connector_add_oracle)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_oracle** | [**AiConnectorAddOracle**](AiConnectorAddOracle.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_postgre_sql
+
+> models::AiConnectorOutput ai_connector_add_postgre_sql(ai_connector_add_postgre_sql)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_postgre_sql** | [**AiConnectorAddPostgreSql**](AiConnectorAddPostgreSql.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_redis
+
+> models::AiConnectorOutput ai_connector_add_redis(ai_connector_add_redis)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_redis** | [**AiConnectorAddRedis**](AiConnectorAddRedis.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_redshift
+
+> models::AiConnectorOutput ai_connector_add_redshift(ai_connector_add_redshift)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_redshift** | [**AiConnectorAddRedshift**](AiConnectorAddRedshift.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_snowflake
+
+> models::AiConnectorOutput ai_connector_add_snowflake(ai_connector_add_snowflake)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_snowflake** | [**AiConnectorAddSnowflake**](AiConnectorAddSnowflake.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_ssh
+
+> models::AiConnectorOutput ai_connector_add_ssh(ai_connector_add_ssh)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_ssh** | [**AiConnectorAddSsh**](AiConnectorAddSsh.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_add_windows
+
+> models::AiConnectorOutput ai_connector_add_windows(ai_connector_add_windows)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_add_windows** | [**AiConnectorAddWindows**](AiConnectorAddWindows.md) |  | [required] |
 
 ### Return type
 
@@ -897,6 +1652,34 @@ No authorization required
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **ai_connector_remove** | [**AiConnectorRemove**](AiConnectorRemove.md) |  | [required] |
+
+### Return type
+
+[**models::AiConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## ai_connector_update_tools
+
+> models::AiConnectorOutput ai_connector_update_tools(ai_connector_update_tools)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**ai_connector_update_tools** | [**AiConnectorUpdateTools**](AiConnectorUpdateTools.md) |  | [required] |
 
 ### Return type
 
@@ -2062,6 +2845,762 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## clm_acme_account_deactivate
+
+> serde_json::Value clm_acme_account_deactivate(clm_acme_account_deactivate)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_acme_account_deactivate** | [**ClmAcmeAccountDeactivate**](ClmAcmeAccountDeactivate.md) |  | [required] |
+
+### Return type
+
+[**serde_json::Value**](serde_json::Value.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_acme_account_list
+
+> models::ClmAcmeAccountListOutput clm_acme_account_list(clm_acme_account_list)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_acme_account_list** | [**ClmAcmeAccountList**](ClmAcmeAccountList.md) |  | [required] |
+
+### Return type
+
+[**models::ClmAcmeAccountListOutput**](ClmAcmeAccountListOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_acme_eab_generate
+
+> models::ClmAcmeEabGenerateOutput clm_acme_eab_generate(clm_acme_eab_generate)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_acme_eab_generate** | [**ClmAcmeEabGenerate**](ClmAcmeEabGenerate.md) |  | [required] |
+
+### Return type
+
+[**models::ClmAcmeEabGenerateOutput**](ClmAcmeEabGenerateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_create_certificate
+
+> models::ClmCreateCertificateOutput clm_create_certificate(clm_create_certificate)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_create_certificate** | [**ClmCreateCertificate**](ClmCreateCertificate.md) |  | [required] |
+
+### Return type
+
+[**models::ClmCreateCertificateOutput**](clmCreateCertificateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_create_chain_of_trust
+
+> models::ClmCreateChainOfTrustOutput clm_create_chain_of_trust(clm_create_chain_of_trust)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_create_chain_of_trust** | [**ClmCreateChainOfTrust**](ClmCreateChainOfTrust.md) |  | [required] |
+
+### Return type
+
+[**models::ClmCreateChainOfTrustOutput**](clmCreateChainOfTrustOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_create_csr
+
+> models::ClmCreateCsrOutput clm_create_csr(clm_create_csr)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_create_csr** | [**ClmCreateCsr**](ClmCreateCsr.md) |  | [required] |
+
+### Return type
+
+[**models::ClmCreateCsrOutput**](clmCreateCsrOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_create_external_ca_issuer
+
+> models::ClmCreateIssuerOutput clm_create_external_ca_issuer(clm_create_external_ca_issuer)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_create_external_ca_issuer** | [**ClmCreateExternalCaIssuer**](ClmCreateExternalCaIssuer.md) |  | [required] |
+
+### Return type
+
+[**models::ClmCreateIssuerOutput**](clmCreateIssuerOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_create_intermediate_ca_issuer
+
+> models::ClmCreateIntermediateOutput clm_create_intermediate_ca_issuer(clm_create_intermediate_ca_issuer)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_create_intermediate_ca_issuer** | [**ClmCreateIntermediateCaIssuer**](ClmCreateIntermediateCaIssuer.md) |  | [required] |
+
+### Return type
+
+[**models::ClmCreateIntermediateOutput**](clmCreateIntermediateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_create_root_ca_issuer
+
+> models::ClmCreateIssuerOutput clm_create_root_ca_issuer(clm_create_root_ca_issuer)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_create_root_ca_issuer** | [**ClmCreateRootCaIssuer**](ClmCreateRootCaIssuer.md) |  | [required] |
+
+### Return type
+
+[**models::ClmCreateIssuerOutput**](clmCreateIssuerOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_create_signer_key
+
+> models::ClmCreateSignerKeyOutput clm_create_signer_key(clm_create_signer_key)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_create_signer_key** | [**ClmCreateSignerKey**](ClmCreateSignerKey.md) |  | [required] |
+
+### Return type
+
+[**models::ClmCreateSignerKeyOutput**](clmCreateSignerKeyOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_delete_certificate
+
+> models::DeleteItemOutput clm_delete_certificate(clm_delete_certificate)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_delete_certificate** | [**ClmDeleteCertificate**](ClmDeleteCertificate.md) |  | [required] |
+
+### Return type
+
+[**models::DeleteItemOutput**](DeleteItemOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_delete_issuer
+
+> models::DeleteItemOutput clm_delete_issuer(clm_delete_issuer)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_delete_issuer** | [**ClmDeleteIssuer**](ClmDeleteIssuer.md) |  | [required] |
+
+### Return type
+
+[**models::DeleteItemOutput**](DeleteItemOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_discover_run
+
+> models::ClmDiscoverRunOutput clm_discover_run(clm_discover_run)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_discover_run** | [**ClmDiscoverRun**](ClmDiscoverRun.md) |  | [required] |
+
+### Return type
+
+[**models::ClmDiscoverRunOutput**](ClmDiscoverRunOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_discover_schedule
+
+> models::ClmDiscoverScheduleOutput clm_discover_schedule(clm_discover_schedule)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_discover_schedule** | [**ClmDiscoverSchedule**](ClmDiscoverSchedule.md) |  | [required] |
+
+### Return type
+
+[**models::ClmDiscoverScheduleOutput**](ClmDiscoverScheduleOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_get_certificate
+
+> models::ClmGetCertificateOutput clm_get_certificate(clm_get_certificate)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_get_certificate** | [**ClmGetCertificate**](ClmGetCertificate.md) |  | [required] |
+
+### Return type
+
+[**models::ClmGetCertificateOutput**](clmGetCertificateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_get_issuer
+
+> models::Item clm_get_issuer(clm_get_issuer)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_get_issuer** | [**ClmGetIssuer**](ClmGetIssuer.md) |  | [required] |
+
+### Return type
+
+[**models::Item**](Item.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_import_certificate
+
+> models::ClmImportCertificateOutput clm_import_certificate(clm_import_certificate)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_import_certificate** | [**ClmImportCertificate**](ClmImportCertificate.md) |  | [required] |
+
+### Return type
+
+[**models::ClmImportCertificateOutput**](clmImportCertificateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_link_issuer
+
+> models::ClmLinkIssuerOutput clm_link_issuer(clm_link_issuer)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_link_issuer** | [**ClmLinkIssuer**](ClmLinkIssuer.md) |  | [required] |
+
+### Return type
+
+[**models::ClmLinkIssuerOutput**](clmLinkIssuerOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_list_certificate
+
+> models::ListItemsInPathOutput clm_list_certificate(clm_list_certificate)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_list_certificate** | [**ClmListCertificate**](ClmListCertificate.md) |  | [required] |
+
+### Return type
+
+[**models::ListItemsInPathOutput**](ListItemsInPathOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_list_issuer
+
+> models::ListItemsInPathOutput clm_list_issuer(clm_list_issuer)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_list_issuer** | [**ClmListIssuer**](ClmListIssuer.md) |  | [required] |
+
+### Return type
+
+[**models::ListItemsInPathOutput**](ListItemsInPathOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_provision_target
+
+> models::CreateTargetItemAssocOutput clm_provision_target(clm_provision_target)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_provision_target** | [**ClmProvisionTarget**](ClmProvisionTarget.md) |  | [required] |
+
+### Return type
+
+[**models::CreateTargetItemAssocOutput**](CreateTargetItemAssocOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_renew_certificate
+
+> models::ClmRenewCertificateOutput clm_renew_certificate(clm_renew_certificate)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_renew_certificate** | [**ClmRenewCertificate**](ClmRenewCertificate.md) |  | [required] |
+
+### Return type
+
+[**models::ClmRenewCertificateOutput**](clmRenewCertificateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_revoke_certificate
+
+> serde_json::Value clm_revoke_certificate(clm_revoke_certificate)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_revoke_certificate** | [**ClmRevokeCertificate**](ClmRevokeCertificate.md) |  | [required] |
+
+### Return type
+
+[**serde_json::Value**](serde_json::Value.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_update_certificate
+
+> models::ClmUpdateCertificateOutput clm_update_certificate(clm_update_certificate)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_update_certificate** | [**ClmUpdateCertificate**](ClmUpdateCertificate.md) |  | [required] |
+
+### Return type
+
+[**models::ClmUpdateCertificateOutput**](clmUpdateCertificateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_update_external_ca_issuer
+
+> models::ClmUpdateIssuerOutput clm_update_external_ca_issuer(clm_update_external_ca_issuer)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_update_external_ca_issuer** | [**ClmUpdateExternalCaIssuer**](ClmUpdateExternalCaIssuer.md) |  | [required] |
+
+### Return type
+
+[**models::ClmUpdateIssuerOutput**](clmUpdateIssuerOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_update_intermediate_ca_issuer
+
+> models::ClmUpdateIssuerOutput clm_update_intermediate_ca_issuer(clm_update_intermediate_ca_issuer)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_update_intermediate_ca_issuer** | [**ClmUpdateIntermediateCaIssuer**](ClmUpdateIntermediateCaIssuer.md) |  | [required] |
+
+### Return type
+
+[**models::ClmUpdateIssuerOutput**](clmUpdateIssuerOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## clm_update_root_ca_issuer
+
+> models::ClmUpdateIssuerOutput clm_update_root_ca_issuer(clm_update_root_ca_issuer)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**clm_update_root_ca_issuer** | [**ClmUpdateRootCaIssuer**](ClmUpdateRootCaIssuer.md) |  | [required] |
+
+### Return type
+
+[**models::ClmUpdateIssuerOutput**](clmUpdateIssuerOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## configure
 
 > models::ConfigureOutput configure(configure)
@@ -3187,6 +4726,8 @@ No authorization required
 > models::CreateSecretOutput create_mcp_secret_bearer_token(create_mcp_secret_bearer_token)
 
 
+[Deprecated: Use ai-connector-add-custom-bearer-token command]
+
 ### Parameters
 
 
@@ -3215,6 +4756,8 @@ No authorization required
 > models::CreateSecretOutput create_mcp_secret_o_auth_auth_code(create_mcp_secret_o_auth_auth_code)
 
 
+[Deprecated: Use ai-connector-add-custom-oauth-authorization-code command]
+
 ### Parameters
 
 
@@ -3242,6 +4785,8 @@ No authorization required
 
 > models::CreateSecretOutput create_mcp_secret_o_auth_client_creds(create_mcp_secret_o_auth_client_creds)
 
+
+[Deprecated: Use ai-connector-add-custom-oauth-client-credentials command]
 
 ### Parameters
 

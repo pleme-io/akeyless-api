@@ -95,6 +95,9 @@ pub struct AuthMethodCreateOidc {
     /// A list of additional sub claims delimiters (relevant only for SAML, OIDC, OAuth2/JWT)
     #[serde(rename = "subclaims-delimiters", skip_serializing_if = "Option::is_none")]
     pub subclaims_delimiters: Option<Vec<String>>,
+    /// Add tags attached to this object
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<String>>,
     /// Authentication token (see `/auth` and `/configure`)
     #[serde(rename = "token", skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
@@ -137,6 +140,7 @@ impl AuthMethodCreateOidc {
             scim_endpoint: None,
             scim_gateway_url: None,
             subclaims_delimiters: None,
+            tags: None,
             token: None,
             uid_token: None,
             unique_identifier,

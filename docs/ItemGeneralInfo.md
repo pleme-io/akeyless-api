@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **dynamic_secret_producer_details** | Option<[**models::DynamicSecretProducerInfo**](DynamicSecretProducerInfo.md)> |  | [optional]
 **expiration_events** | Option<[**Vec<models::CertificateExpirationEvent>**](CertificateExpirationEvent.md)> |  | [optional]
 **importer_info** | Option<[**models::ImporterInfo**](ImporterInfo.md)> |  | [optional]
+**issuer_endpoints** | Option<[**models::IssuerEndpoints**](IssuerEndpoints.md)> |  | [optional]
 **issuer_overview_info** | Option<[**models::IssuerOverviewInfo**](IssuerOverviewInfo.md)> |  | [optional]
 **lock_on_read** | Option<**bool**> |  | [optional]
 **lock_ttl** | Option<**i64**> |  | [optional]
@@ -28,6 +29,10 @@ Name | Type | Description | Notes
 **secure_remote_access_details** | Option<[**models::SecureRemoteAccess**](SecureRemoteAccess.md)> |  | [optional]
 **static_secret_info** | Option<[**models::StaticSecretDetailsInfo**](StaticSecretDetailsInfo.md)> |  | [optional]
 **tokenizer_info** | Option<[**models::TokenizerInfo**](TokenizerInfo.md)> |  | [optional]
+**tool_permissions_enforced** | Option<**bool**> | ToolPermissionsEnforced is reply only and never stored: true when a gateway that enforces tool permissions describes an AI connector. Absent means the process that answered does not enforce them. | [optional]
+**tool_permissions_hash** | Option<**String**> | ToolPermissionsHash is reply only: the hash of the stored tool permissions, also when none are stored. Send it back as expected_tool_permissions_hash to refuse a save over a newer tree. | [optional]
+**tools_allowed** | Option<**i64**> | ToolsAllowed and ToolsTotal are reply only: the top-level tool counts of AgenticRules.ToolPermissions, set when a tree is stored. | [optional]
+**tools_total** | Option<**i64**> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

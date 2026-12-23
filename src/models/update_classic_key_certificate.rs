@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// UpdateClassicKeyCertificate : UpdateClassicKeyCertificate is a command that updates the certificate for a classic key
+/// UpdateClassicKeyCertificate : UpdateClassicKeyCertificate is a command that updates the certificate for a classic key [Deprecated: Use clm update certificate --signer-key-name command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UpdateClassicKeyCertificate {
     /// PEM Certificate in a Base64 format. Used for updating RSA keys' certificates.
@@ -34,7 +34,7 @@ pub struct UpdateClassicKeyCertificate {
 }
 
 impl UpdateClassicKeyCertificate {
-    /// UpdateClassicKeyCertificate is a command that updates the certificate for a classic key
+    /// UpdateClassicKeyCertificate is a command that updates the certificate for a classic key [Deprecated: Use clm update certificate --signer-key-name command]
     pub fn new(name: String) -> UpdateClassicKeyCertificate {
         UpdateClassicKeyCertificate {
             cert_file_data: None,

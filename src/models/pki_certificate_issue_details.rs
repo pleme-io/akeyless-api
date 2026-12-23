@@ -15,6 +15,9 @@ use serde::{Deserialize, Serialize};
 pub struct PkiCertificateIssueDetails {
     #[serde(rename = "acme_enabled", skip_serializing_if = "Option::is_none")]
     pub acme_enabled: Option<bool>,
+    /// AdditionalExtKeyUsages are the permitted extended key usages that have no flag of their own (emailprotection, timestamping, ocspsigning, any). nil: not given (a legacy full-replace update keeps the stored list); a non-nil empty list clears it.
+    #[serde(rename = "additional_ext_key_usages", skip_serializing_if = "Option::is_none")]
+    pub additional_ext_key_usages: Option<Vec<String>>,
     #[serde(rename = "allow_any_name", skip_serializing_if = "Option::is_none")]
     pub allow_any_name: Option<bool>,
     #[serde(rename = "allow_copy_ext_from_csr", skip_serializing_if = "Option::is_none")]
@@ -55,6 +58,9 @@ pub struct PkiCertificateIssueDetails {
     /// CreatePublicOcsp enables exposing a public OCSP endpoint on the Gateway and embedding its URL in the AIA extension of issued certificates.
     #[serde(rename = "create_public_ocsp", skip_serializing_if = "Option::is_none")]
     pub create_public_ocsp: Option<bool>,
+    /// CriticalExtKeyUsage marks the extended key usage of issued certificates critical when the request did not say so. nil: not set.
+    #[serde(rename = "critical_ext_key_usage", skip_serializing_if = "Option::is_none")]
+    pub critical_ext_key_usage: Option<bool>,
     /// DestinationPath is the destination to save generated certificates
     #[serde(rename = "destination_path", skip_serializing_if = "Option::is_none")]
     pub destination_path: Option<String>,
@@ -94,6 +100,9 @@ pub struct PkiCertificateIssueDetails {
     pub organization_list: Option<Vec<String>>,
     #[serde(rename = "organization_unit_list", skip_serializing_if = "Option::is_none")]
     pub organization_unit_list: Option<Vec<String>>,
+    /// ParentIssuerItemID is the item id of the PKI issuer that signed this issuer's CA certificate; the link-pki-cert-issuer operation sets it.
+    #[serde(rename = "parent_issuer_item_id", skip_serializing_if = "Option::is_none")]
+    pub parent_issuer_item_id: Option<i64>,
     #[serde(rename = "pki_issuer_type", skip_serializing_if = "Option::is_none")]
     pub pki_issuer_type: Option<String>,
     #[serde(rename = "postal_code", skip_serializing_if = "Option::is_none")]
@@ -126,6 +135,7 @@ impl PkiCertificateIssueDetails {
     pub fn new() -> PkiCertificateIssueDetails {
         PkiCertificateIssueDetails {
             acme_enabled: None,
+            additional_ext_key_usages: None,
             allow_any_name: None,
             allow_copy_ext_from_csr: None,
             allow_subdomains: None,
@@ -145,6 +155,7 @@ impl PkiCertificateIssueDetails {
             create_private_ocsp: None,
             create_public_crl: None,
             create_public_ocsp: None,
+            critical_ext_key_usage: None,
             destination_path: None,
             disable_wildcards: None,
             enforce_hostnames: None,
@@ -162,6 +173,7 @@ impl PkiCertificateIssueDetails {
             ocsp_next_update: None,
             organization_list: None,
             organization_unit_list: None,
+            parent_issuer_item_id: None,
             pki_issuer_type: None,
             postal_code: None,
             protect_generated_certificates: None,

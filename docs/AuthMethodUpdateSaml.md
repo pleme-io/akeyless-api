@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **access_expires** | Option<**i64**> | Access expiration date in Unix timestamp (select 0 for access without expiry date) | [optional][default to 0]
+**add_tag** | Option<**Vec<String>**> | List of the new tags that will be attached to this object | [optional]
 **allowed_client_type** | Option<**Vec<String>**> | limit the auth method usage for specific client types [cli,ui,gateway-admin,sdk,mobile,extension] | [optional]
 **allowed_redirect_uri** | Option<**Vec<String>**> | Allowed redirect URIs after the authentication | [optional]
 **audit_logs_claims** | Option<**Vec<String>**> | Subclaims to include in audit logs, e.g \"--audit-logs-claims email --audit-logs-claims username\" | [optional]
@@ -23,6 +24,7 @@ Name | Type | Description | Notes
 **new_name** | Option<**String**> | Auth Method new name | [optional]
 **owner** | Option<**String**> | Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner and pass an empty value to clear it | [optional]
 **product_type** | Option<**Vec<String>**> | Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara] | [optional]
+**rm_tag** | Option<**Vec<String>**> | List of the existing tags that will be removed from this object | [optional]
 **scim_bearer_access_id** | Option<**String**> | Access ID of the API Key auth method the IdP uses as the SCIM bearer | [optional]
 **scim_enabled** | Option<**String**> | Enable SCIM provisioning for this auth method [true/false] | [optional]
 **scim_endpoint** | Option<**String**> | Where the IdP reaches the SCIM endpoint [public/private]. public is served by Akeyless, private by your own Akeyless Gateway | [optional]

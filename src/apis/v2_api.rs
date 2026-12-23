@@ -63,6 +63,206 @@ pub enum AiConnectorAddError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`ai_connector_add_aws`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddAwsError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_azure`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddAzureError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_cassandra`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddCassandraError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_custom`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddCustomError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_custom_bearer_token`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddCustomBearerTokenError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_custom_o_auth_auth_code`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddCustomOAuthAuthCodeError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_custom_o_auth_client_creds`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddCustomOAuthClientCredsError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_eks`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddEksError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_gcp`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddGcpError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_github`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddGithubError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_gke`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddGkeError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_hana_db`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddHanaDbError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_k8s`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddK8sError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_ldap`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddLdapError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_linked`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddLinkedError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_mongo_db`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddMongoDbError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_ms_sql`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddMsSqlError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_my_sql`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddMySqlError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_oracle`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddOracleError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_postgre_sql`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddPostgreSqlError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_redis`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddRedisError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_redshift`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddRedshiftError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_snowflake`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddSnowflakeError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_ssh`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddSshError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_add_windows`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorAddWindowsError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`ai_connector_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -75,6 +275,14 @@ pub enum AiConnectorListError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum AiConnectorRemoveError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`ai_connector_update_tools`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AiConnectorUpdateToolsError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -404,6 +612,222 @@ pub enum ChangeAdminAccountPasswordError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ClientEventError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_acme_account_deactivate`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmAcmeAccountDeactivateError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_acme_account_list`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmAcmeAccountListError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_acme_eab_generate`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmAcmeEabGenerateError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_create_certificate`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmCreateCertificateError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_create_chain_of_trust`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmCreateChainOfTrustError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_create_csr`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmCreateCsrError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_create_external_ca_issuer`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmCreateExternalCaIssuerError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_create_intermediate_ca_issuer`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmCreateIntermediateCaIssuerError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_create_root_ca_issuer`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmCreateRootCaIssuerError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_create_signer_key`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmCreateSignerKeyError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_delete_certificate`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmDeleteCertificateError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_delete_issuer`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmDeleteIssuerError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_discover_run`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmDiscoverRunError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_discover_schedule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmDiscoverScheduleError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_get_certificate`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmGetCertificateError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_get_issuer`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmGetIssuerError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_import_certificate`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmImportCertificateError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_link_issuer`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmLinkIssuerError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_list_certificate`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmListCertificateError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_list_issuer`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmListIssuerError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_provision_target`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmProvisionTargetError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_renew_certificate`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmRenewCertificateError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_revoke_certificate`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmRevokeCertificateError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_update_certificate`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmUpdateCertificateError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_update_external_ca_issuer`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmUpdateExternalCaIssuerError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_update_intermediate_ca_issuer`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmUpdateIntermediateCaIssuerError {
+    DefaultResponse(models::JsonError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`clm_update_root_ca_issuer`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ClmUpdateRootCaIssuerError {
     DefaultResponse(models::JsonError),
     UnknownValue(serde_json::Value),
 }
@@ -5654,6 +6078,7 @@ pub async fn account_custom_field_update(configuration: &configuration::Configur
     }
 }
 
+/// [Deprecated: Use ai-connector-add-<type> command]
 pub async fn ai_connector_add(configuration: &configuration::Configuration, ai_connector_add: models::AiConnectorAdd) -> Result<models::AiConnectorOutput, Error<AiConnectorAddError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_ai_connector_add = ai_connector_add;
@@ -5687,6 +6112,931 @@ pub async fn ai_connector_add(configuration: &configuration::Configuration, ai_c
     } else {
         let content = resp.text().await?;
         let entity: Option<AiConnectorAddError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_aws(configuration: &configuration::Configuration, ai_connector_add_aws: models::AiConnectorAddAws) -> Result<models::AiConnectorOutput, Error<AiConnectorAddAwsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_aws = ai_connector_add_aws;
+
+    let uri_str = format!("{}/ai-connector-add-aws", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_aws);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddAwsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_azure(configuration: &configuration::Configuration, ai_connector_add_azure: models::AiConnectorAddAzure) -> Result<models::AiConnectorOutput, Error<AiConnectorAddAzureError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_azure = ai_connector_add_azure;
+
+    let uri_str = format!("{}/ai-connector-add-azure", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_azure);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddAzureError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_cassandra(configuration: &configuration::Configuration, ai_connector_add_cassandra: models::AiConnectorAddCassandra) -> Result<models::AiConnectorOutput, Error<AiConnectorAddCassandraError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_cassandra = ai_connector_add_cassandra;
+
+    let uri_str = format!("{}/ai-connector-add-cassandra", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_cassandra);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddCassandraError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_custom(configuration: &configuration::Configuration, ai_connector_add_custom: models::AiConnectorAddCustom) -> Result<models::AiConnectorOutput, Error<AiConnectorAddCustomError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_custom = ai_connector_add_custom;
+
+    let uri_str = format!("{}/ai-connector-add-custom", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_custom);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddCustomError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_custom_bearer_token(configuration: &configuration::Configuration, ai_connector_add_custom_bearer_token: models::AiConnectorAddCustomBearerToken) -> Result<models::CreateSecretOutput, Error<AiConnectorAddCustomBearerTokenError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_custom_bearer_token = ai_connector_add_custom_bearer_token;
+
+    let uri_str = format!("{}/ai-connector-add-custom-bearer-token", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_custom_bearer_token);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateSecretOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateSecretOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddCustomBearerTokenError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_custom_o_auth_auth_code(configuration: &configuration::Configuration, ai_connector_add_custom_o_auth_auth_code: models::AiConnectorAddCustomOAuthAuthCode) -> Result<models::CreateSecretOutput, Error<AiConnectorAddCustomOAuthAuthCodeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_custom_o_auth_auth_code = ai_connector_add_custom_o_auth_auth_code;
+
+    let uri_str = format!("{}/ai-connector-add-custom-oauth-authorization-code", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_custom_o_auth_auth_code);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateSecretOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateSecretOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddCustomOAuthAuthCodeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_custom_o_auth_client_creds(configuration: &configuration::Configuration, ai_connector_add_custom_o_auth_client_creds: models::AiConnectorAddCustomOAuthClientCreds) -> Result<models::CreateSecretOutput, Error<AiConnectorAddCustomOAuthClientCredsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_custom_o_auth_client_creds = ai_connector_add_custom_o_auth_client_creds;
+
+    let uri_str = format!("{}/ai-connector-add-custom-oauth-client-credentials", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_custom_o_auth_client_creds);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateSecretOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateSecretOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddCustomOAuthClientCredsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_eks(configuration: &configuration::Configuration, ai_connector_add_eks: models::AiConnectorAddEks) -> Result<models::AiConnectorOutput, Error<AiConnectorAddEksError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_eks = ai_connector_add_eks;
+
+    let uri_str = format!("{}/ai-connector-add-eks", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_eks);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddEksError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_gcp(configuration: &configuration::Configuration, ai_connector_add_gcp: models::AiConnectorAddGcp) -> Result<models::AiConnectorOutput, Error<AiConnectorAddGcpError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_gcp = ai_connector_add_gcp;
+
+    let uri_str = format!("{}/ai-connector-add-gcp", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_gcp);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddGcpError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_github(configuration: &configuration::Configuration, ai_connector_add_github: models::AiConnectorAddGithub) -> Result<models::AiConnectorOutput, Error<AiConnectorAddGithubError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_github = ai_connector_add_github;
+
+    let uri_str = format!("{}/ai-connector-add-github", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_github);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddGithubError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_gke(configuration: &configuration::Configuration, ai_connector_add_gke: models::AiConnectorAddGke) -> Result<models::AiConnectorOutput, Error<AiConnectorAddGkeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_gke = ai_connector_add_gke;
+
+    let uri_str = format!("{}/ai-connector-add-gke", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_gke);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddGkeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_hana_db(configuration: &configuration::Configuration, ai_connector_add_hana_db: models::AiConnectorAddHanaDb) -> Result<models::AiConnectorOutput, Error<AiConnectorAddHanaDbError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_hana_db = ai_connector_add_hana_db;
+
+    let uri_str = format!("{}/ai-connector-add-hanadb", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_hana_db);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddHanaDbError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_k8s(configuration: &configuration::Configuration, ai_connector_add_k8s: models::AiConnectorAddK8s) -> Result<models::AiConnectorOutput, Error<AiConnectorAddK8sError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_k8s = ai_connector_add_k8s;
+
+    let uri_str = format!("{}/ai-connector-add-k8s", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_k8s);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddK8sError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_ldap(configuration: &configuration::Configuration, ai_connector_add_ldap: models::AiConnectorAddLdap) -> Result<models::AiConnectorOutput, Error<AiConnectorAddLdapError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_ldap = ai_connector_add_ldap;
+
+    let uri_str = format!("{}/ai-connector-add-ldap", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_ldap);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddLdapError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_linked(configuration: &configuration::Configuration, ai_connector_add_linked: models::AiConnectorAddLinked) -> Result<models::AiConnectorOutput, Error<AiConnectorAddLinkedError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_linked = ai_connector_add_linked;
+
+    let uri_str = format!("{}/ai-connector-add-linked", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_linked);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddLinkedError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_mongo_db(configuration: &configuration::Configuration, ai_connector_add_mongo_db: models::AiConnectorAddMongoDb) -> Result<models::AiConnectorOutput, Error<AiConnectorAddMongoDbError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_mongo_db = ai_connector_add_mongo_db;
+
+    let uri_str = format!("{}/ai-connector-add-mongodb", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_mongo_db);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddMongoDbError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_ms_sql(configuration: &configuration::Configuration, ai_connector_add_ms_sql: models::AiConnectorAddMsSql) -> Result<models::AiConnectorOutput, Error<AiConnectorAddMsSqlError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_ms_sql = ai_connector_add_ms_sql;
+
+    let uri_str = format!("{}/ai-connector-add-mssql", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_ms_sql);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddMsSqlError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_my_sql(configuration: &configuration::Configuration, ai_connector_add_my_sql: models::AiConnectorAddMySql) -> Result<models::AiConnectorOutput, Error<AiConnectorAddMySqlError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_my_sql = ai_connector_add_my_sql;
+
+    let uri_str = format!("{}/ai-connector-add-mysql", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_my_sql);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddMySqlError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_oracle(configuration: &configuration::Configuration, ai_connector_add_oracle: models::AiConnectorAddOracle) -> Result<models::AiConnectorOutput, Error<AiConnectorAddOracleError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_oracle = ai_connector_add_oracle;
+
+    let uri_str = format!("{}/ai-connector-add-oracle", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_oracle);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddOracleError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_postgre_sql(configuration: &configuration::Configuration, ai_connector_add_postgre_sql: models::AiConnectorAddPostgreSql) -> Result<models::AiConnectorOutput, Error<AiConnectorAddPostgreSqlError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_postgre_sql = ai_connector_add_postgre_sql;
+
+    let uri_str = format!("{}/ai-connector-add-postgresql", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_postgre_sql);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddPostgreSqlError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_redis(configuration: &configuration::Configuration, ai_connector_add_redis: models::AiConnectorAddRedis) -> Result<models::AiConnectorOutput, Error<AiConnectorAddRedisError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_redis = ai_connector_add_redis;
+
+    let uri_str = format!("{}/ai-connector-add-redis", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_redis);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddRedisError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_redshift(configuration: &configuration::Configuration, ai_connector_add_redshift: models::AiConnectorAddRedshift) -> Result<models::AiConnectorOutput, Error<AiConnectorAddRedshiftError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_redshift = ai_connector_add_redshift;
+
+    let uri_str = format!("{}/ai-connector-add-redshift", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_redshift);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddRedshiftError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_snowflake(configuration: &configuration::Configuration, ai_connector_add_snowflake: models::AiConnectorAddSnowflake) -> Result<models::AiConnectorOutput, Error<AiConnectorAddSnowflakeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_snowflake = ai_connector_add_snowflake;
+
+    let uri_str = format!("{}/ai-connector-add-snowflake", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_snowflake);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddSnowflakeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_ssh(configuration: &configuration::Configuration, ai_connector_add_ssh: models::AiConnectorAddSsh) -> Result<models::AiConnectorOutput, Error<AiConnectorAddSshError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_ssh = ai_connector_add_ssh;
+
+    let uri_str = format!("{}/ai-connector-add-ssh", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_ssh);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddSshError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_add_windows(configuration: &configuration::Configuration, ai_connector_add_windows: models::AiConnectorAddWindows) -> Result<models::AiConnectorOutput, Error<AiConnectorAddWindowsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_add_windows = ai_connector_add_windows;
+
+    let uri_str = format!("{}/ai-connector-add-windows", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_add_windows);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorAddWindowsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -5761,6 +7111,43 @@ pub async fn ai_connector_remove(configuration: &configuration::Configuration, a
     } else {
         let content = resp.text().await?;
         let entity: Option<AiConnectorRemoveError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn ai_connector_update_tools(configuration: &configuration::Configuration, ai_connector_update_tools: models::AiConnectorUpdateTools) -> Result<models::AiConnectorOutput, Error<AiConnectorUpdateToolsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_ai_connector_update_tools = ai_connector_update_tools;
+
+    let uri_str = format!("{}/ai-connector-update-tools", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_ai_connector_update_tools);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AiConnectorOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AiConnectorOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AiConnectorUpdateToolsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -7282,6 +8669,1005 @@ pub async fn client_event(configuration: &configuration::Configuration, client_e
     }
 }
 
+pub async fn clm_acme_account_deactivate(configuration: &configuration::Configuration, clm_acme_account_deactivate: models::ClmAcmeAccountDeactivate) -> Result<serde_json::Value, Error<ClmAcmeAccountDeactivateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_acme_account_deactivate = clm_acme_account_deactivate;
+
+    let uri_str = format!("{}/clm-acme-account-deactivate", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_acme_account_deactivate);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmAcmeAccountDeactivateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_acme_account_list(configuration: &configuration::Configuration, clm_acme_account_list: models::ClmAcmeAccountList) -> Result<models::ClmAcmeAccountListOutput, Error<ClmAcmeAccountListError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_acme_account_list = clm_acme_account_list;
+
+    let uri_str = format!("{}/clm-acme-account-list", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_acme_account_list);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmAcmeAccountListOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmAcmeAccountListOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmAcmeAccountListError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_acme_eab_generate(configuration: &configuration::Configuration, clm_acme_eab_generate: models::ClmAcmeEabGenerate) -> Result<models::ClmAcmeEabGenerateOutput, Error<ClmAcmeEabGenerateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_acme_eab_generate = clm_acme_eab_generate;
+
+    let uri_str = format!("{}/clm-acme-eab-generate", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_acme_eab_generate);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmAcmeEabGenerateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmAcmeEabGenerateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmAcmeEabGenerateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_create_certificate(configuration: &configuration::Configuration, clm_create_certificate: models::ClmCreateCertificate) -> Result<models::ClmCreateCertificateOutput, Error<ClmCreateCertificateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_create_certificate = clm_create_certificate;
+
+    let uri_str = format!("{}/clm-create-certificate", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_create_certificate);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmCreateCertificateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmCreateCertificateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmCreateCertificateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_create_chain_of_trust(configuration: &configuration::Configuration, clm_create_chain_of_trust: models::ClmCreateChainOfTrust) -> Result<models::ClmCreateChainOfTrustOutput, Error<ClmCreateChainOfTrustError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_create_chain_of_trust = clm_create_chain_of_trust;
+
+    let uri_str = format!("{}/clm-create-chain-of-trust", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_create_chain_of_trust);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmCreateChainOfTrustOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmCreateChainOfTrustOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmCreateChainOfTrustError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_create_csr(configuration: &configuration::Configuration, clm_create_csr: models::ClmCreateCsr) -> Result<models::ClmCreateCsrOutput, Error<ClmCreateCsrError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_create_csr = clm_create_csr;
+
+    let uri_str = format!("{}/clm-create-csr", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_create_csr);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmCreateCsrOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmCreateCsrOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmCreateCsrError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_create_external_ca_issuer(configuration: &configuration::Configuration, clm_create_external_ca_issuer: models::ClmCreateExternalCaIssuer) -> Result<models::ClmCreateIssuerOutput, Error<ClmCreateExternalCaIssuerError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_create_external_ca_issuer = clm_create_external_ca_issuer;
+
+    let uri_str = format!("{}/clm-create-external-ca-issuer", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_create_external_ca_issuer);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmCreateIssuerOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmCreateIssuerOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmCreateExternalCaIssuerError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_create_intermediate_ca_issuer(configuration: &configuration::Configuration, clm_create_intermediate_ca_issuer: models::ClmCreateIntermediateCaIssuer) -> Result<models::ClmCreateIntermediateOutput, Error<ClmCreateIntermediateCaIssuerError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_create_intermediate_ca_issuer = clm_create_intermediate_ca_issuer;
+
+    let uri_str = format!("{}/clm-create-intermediate-ca-issuer", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_create_intermediate_ca_issuer);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmCreateIntermediateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmCreateIntermediateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmCreateIntermediateCaIssuerError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_create_root_ca_issuer(configuration: &configuration::Configuration, clm_create_root_ca_issuer: models::ClmCreateRootCaIssuer) -> Result<models::ClmCreateIssuerOutput, Error<ClmCreateRootCaIssuerError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_create_root_ca_issuer = clm_create_root_ca_issuer;
+
+    let uri_str = format!("{}/clm-create-root-ca-issuer", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_create_root_ca_issuer);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmCreateIssuerOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmCreateIssuerOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmCreateRootCaIssuerError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_create_signer_key(configuration: &configuration::Configuration, clm_create_signer_key: models::ClmCreateSignerKey) -> Result<models::ClmCreateSignerKeyOutput, Error<ClmCreateSignerKeyError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_create_signer_key = clm_create_signer_key;
+
+    let uri_str = format!("{}/clm-create-signer-key", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_create_signer_key);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmCreateSignerKeyOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmCreateSignerKeyOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmCreateSignerKeyError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_delete_certificate(configuration: &configuration::Configuration, clm_delete_certificate: models::ClmDeleteCertificate) -> Result<models::DeleteItemOutput, Error<ClmDeleteCertificateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_delete_certificate = clm_delete_certificate;
+
+    let uri_str = format!("{}/clm-delete-certificate", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_delete_certificate);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::DeleteItemOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::DeleteItemOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmDeleteCertificateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_delete_issuer(configuration: &configuration::Configuration, clm_delete_issuer: models::ClmDeleteIssuer) -> Result<models::DeleteItemOutput, Error<ClmDeleteIssuerError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_delete_issuer = clm_delete_issuer;
+
+    let uri_str = format!("{}/clm-delete-issuer", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_delete_issuer);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::DeleteItemOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::DeleteItemOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmDeleteIssuerError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_discover_run(configuration: &configuration::Configuration, clm_discover_run: models::ClmDiscoverRun) -> Result<models::ClmDiscoverRunOutput, Error<ClmDiscoverRunError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_discover_run = clm_discover_run;
+
+    let uri_str = format!("{}/clm-discover-run", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_discover_run);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmDiscoverRunOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmDiscoverRunOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmDiscoverRunError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_discover_schedule(configuration: &configuration::Configuration, clm_discover_schedule: models::ClmDiscoverSchedule) -> Result<models::ClmDiscoverScheduleOutput, Error<ClmDiscoverScheduleError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_discover_schedule = clm_discover_schedule;
+
+    let uri_str = format!("{}/clm-discover-schedule", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_discover_schedule);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmDiscoverScheduleOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmDiscoverScheduleOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmDiscoverScheduleError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_get_certificate(configuration: &configuration::Configuration, clm_get_certificate: models::ClmGetCertificate) -> Result<models::ClmGetCertificateOutput, Error<ClmGetCertificateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_get_certificate = clm_get_certificate;
+
+    let uri_str = format!("{}/clm-get-certificate", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_get_certificate);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmGetCertificateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmGetCertificateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmGetCertificateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_get_issuer(configuration: &configuration::Configuration, clm_get_issuer: models::ClmGetIssuer) -> Result<models::Item, Error<ClmGetIssuerError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_get_issuer = clm_get_issuer;
+
+    let uri_str = format!("{}/clm-get-issuer", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_get_issuer);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::Item`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::Item`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmGetIssuerError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_import_certificate(configuration: &configuration::Configuration, clm_import_certificate: models::ClmImportCertificate) -> Result<models::ClmImportCertificateOutput, Error<ClmImportCertificateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_import_certificate = clm_import_certificate;
+
+    let uri_str = format!("{}/clm-import-certificate", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_import_certificate);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmImportCertificateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmImportCertificateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmImportCertificateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_link_issuer(configuration: &configuration::Configuration, clm_link_issuer: models::ClmLinkIssuer) -> Result<models::ClmLinkIssuerOutput, Error<ClmLinkIssuerError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_link_issuer = clm_link_issuer;
+
+    let uri_str = format!("{}/clm-link-issuer", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_link_issuer);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmLinkIssuerOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmLinkIssuerOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmLinkIssuerError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_list_certificate(configuration: &configuration::Configuration, clm_list_certificate: models::ClmListCertificate) -> Result<models::ListItemsInPathOutput, Error<ClmListCertificateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_list_certificate = clm_list_certificate;
+
+    let uri_str = format!("{}/clm-list-certificate", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_list_certificate);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ListItemsInPathOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ListItemsInPathOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmListCertificateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_list_issuer(configuration: &configuration::Configuration, clm_list_issuer: models::ClmListIssuer) -> Result<models::ListItemsInPathOutput, Error<ClmListIssuerError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_list_issuer = clm_list_issuer;
+
+    let uri_str = format!("{}/clm-list-issuer", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_list_issuer);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ListItemsInPathOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ListItemsInPathOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmListIssuerError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_provision_target(configuration: &configuration::Configuration, clm_provision_target: models::ClmProvisionTarget) -> Result<models::CreateTargetItemAssocOutput, Error<ClmProvisionTargetError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_provision_target = clm_provision_target;
+
+    let uri_str = format!("{}/clm-provision-target", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_provision_target);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateTargetItemAssocOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateTargetItemAssocOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmProvisionTargetError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_renew_certificate(configuration: &configuration::Configuration, clm_renew_certificate: models::ClmRenewCertificate) -> Result<models::ClmRenewCertificateOutput, Error<ClmRenewCertificateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_renew_certificate = clm_renew_certificate;
+
+    let uri_str = format!("{}/clm-renew-certificate", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_renew_certificate);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmRenewCertificateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmRenewCertificateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmRenewCertificateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_revoke_certificate(configuration: &configuration::Configuration, clm_revoke_certificate: models::ClmRevokeCertificate) -> Result<serde_json::Value, Error<ClmRevokeCertificateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_revoke_certificate = clm_revoke_certificate;
+
+    let uri_str = format!("{}/clm-revoke-certificate", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_revoke_certificate);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmRevokeCertificateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_update_certificate(configuration: &configuration::Configuration, clm_update_certificate: models::ClmUpdateCertificate) -> Result<models::ClmUpdateCertificateOutput, Error<ClmUpdateCertificateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_update_certificate = clm_update_certificate;
+
+    let uri_str = format!("{}/clm-update-certificate", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_update_certificate);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmUpdateCertificateOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmUpdateCertificateOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmUpdateCertificateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_update_external_ca_issuer(configuration: &configuration::Configuration, clm_update_external_ca_issuer: models::ClmUpdateExternalCaIssuer) -> Result<models::ClmUpdateIssuerOutput, Error<ClmUpdateExternalCaIssuerError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_update_external_ca_issuer = clm_update_external_ca_issuer;
+
+    let uri_str = format!("{}/clm-update-external-ca-issuer", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_update_external_ca_issuer);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmUpdateIssuerOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmUpdateIssuerOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmUpdateExternalCaIssuerError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_update_intermediate_ca_issuer(configuration: &configuration::Configuration, clm_update_intermediate_ca_issuer: models::ClmUpdateIntermediateCaIssuer) -> Result<models::ClmUpdateIssuerOutput, Error<ClmUpdateIntermediateCaIssuerError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_update_intermediate_ca_issuer = clm_update_intermediate_ca_issuer;
+
+    let uri_str = format!("{}/clm-update-intermediate-ca-issuer", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_update_intermediate_ca_issuer);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmUpdateIssuerOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmUpdateIssuerOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmUpdateIntermediateCaIssuerError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn clm_update_root_ca_issuer(configuration: &configuration::Configuration, clm_update_root_ca_issuer: models::ClmUpdateRootCaIssuer) -> Result<models::ClmUpdateIssuerOutput, Error<ClmUpdateRootCaIssuerError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_clm_update_root_ca_issuer = clm_update_root_ca_issuer;
+
+    let uri_str = format!("{}/clm-update-root-ca-issuer", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_clm_update_root_ca_issuer);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClmUpdateIssuerOutput`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClmUpdateIssuerOutput`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ClmUpdateRootCaIssuerError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn configure(configuration: &configuration::Configuration, configure: models::Configure) -> Result<models::ConfigureOutput, Error<ConfigureError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_configure = configure;
@@ -8762,6 +11148,7 @@ pub async fn create_linked_target(configuration: &configuration::Configuration, 
     }
 }
 
+/// [Deprecated: Use ai-connector-add-custom-bearer-token command]
 pub async fn create_mcp_secret_bearer_token(configuration: &configuration::Configuration, create_mcp_secret_bearer_token: models::CreateMcpSecretBearerToken) -> Result<models::CreateSecretOutput, Error<CreateMcpSecretBearerTokenError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_create_mcp_secret_bearer_token = create_mcp_secret_bearer_token;
@@ -8799,6 +11186,7 @@ pub async fn create_mcp_secret_bearer_token(configuration: &configuration::Confi
     }
 }
 
+/// [Deprecated: Use ai-connector-add-custom-oauth-authorization-code command]
 pub async fn create_mcp_secret_o_auth_auth_code(configuration: &configuration::Configuration, create_mcp_secret_o_auth_auth_code: models::CreateMcpSecretOAuthAuthCode) -> Result<models::CreateSecretOutput, Error<CreateMcpSecretOAuthAuthCodeError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_create_mcp_secret_o_auth_auth_code = create_mcp_secret_o_auth_auth_code;
@@ -8836,6 +11224,7 @@ pub async fn create_mcp_secret_o_auth_auth_code(configuration: &configuration::C
     }
 }
 
+/// [Deprecated: Use ai-connector-add-custom-oauth-client-credentials command]
 pub async fn create_mcp_secret_o_auth_client_creds(configuration: &configuration::Configuration, create_mcp_secret_o_auth_client_creds: models::CreateMcpSecretOAuthClientCreds) -> Result<models::CreateSecretOutput, Error<CreateMcpSecretOAuthClientCredsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_create_mcp_secret_o_auth_client_creds = create_mcp_secret_o_auth_client_creds;

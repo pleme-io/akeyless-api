@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// CertificateDiscovery : CertificateDiscovery is a command that discovery certificates
+/// CertificateDiscovery : CertificateDiscovery is a command that discovery certificates [Deprecated: Use clm discover run command]
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CertificateDiscovery {
     /// Debug mode
@@ -47,7 +47,7 @@ pub struct CertificateDiscovery {
 }
 
 impl CertificateDiscovery {
-    /// CertificateDiscovery is a command that discovery certificates
+    /// CertificateDiscovery is a command that discovery certificates [Deprecated: Use clm discover run command]
     pub fn new(hosts: String, target_location: String) -> CertificateDiscovery {
         CertificateDiscovery {
             debug: None,
